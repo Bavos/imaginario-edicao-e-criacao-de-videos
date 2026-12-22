@@ -1,0 +1,16 @@
+{
+  "name": "hyperframes-studio",
+  "version": "1.0.0",
+  "description": "Motor HyperFrames do workspace meu-estudio (Reels/Shorts 9:16, cortes dinâmicos, tipografia cinética e lotes)",
+  "private": true,
+  "scripts": {
+    "doctor": "hyperframes doctor",
+    "dev": "hyperframes preview",
+    "lint": "hyperframes lint",
+    "check": "hyperframes check",
+    "render": "hyperframes render -o ../../exportacao/preview-hyperframes-9x16.mp4"
+  },
+  "dependencies": {
+    "hyperframes": "latest"
+  }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>HyperFrames Studio — meu-estudio (9:16)</title>
+    <style>
+      :root {
+        --cor-fundo: #F5F5F0;
+        --cor-primario: #1A1A1A;
+        --cor-destaque: #E63946;
+        --cor-legenda-ativa: #2563EB;
+        --fonte-titulo: "Caveat", "Plus Jakarta Sans", system-ui, sans-serif;
+        --fonte-corpo: "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--cor-fundo);
+      }
+
+      [data-composition-id="main"] {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--cor-fundo);
+        color: var(--cor-primario);
+        font-family: var(--fonte-corpo);
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      .stage {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 80px 320px;
+        text-align: center;
+      }
+
+      .hero-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        will-change: transform, opacity;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 10px 24px;
+        border: 3px solid var(--cor-primario);
+        border-radius: 999px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 32px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--fonte-titulo);
+        font-size: 128px;
+        font-weight: 700;
+        line-height: 1.02;
+        color: var(--cor-primario);
+      }
+
+      .underline-svg {
+        margin: 18px 0 32px;
+      }
+
+      .subtitle {
+        margin: 0;
+        max-width: 820px;
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #3F3F46;
+      }
+
+      .caption-layer {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 220px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 14px;
+        padding: 20px 28px;
+        border-radius: 20px;
+        background: rgba(245, 245, 240, 0.94);
+        box-shadow: 0 12px 32px rgba(26, 26, 26, 0.1);
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .caption-word {
+        padding: 4px 10px;
+        border-radius: 12px;
+        color: var(--cor-primario);
+        background: transparent;
+        transform: scale(1);
+      }
+
+      .caption-word.is-active {
+        color: #FFFFFF;
+        background: var(--cor-legenda-ativa);
+        transform: scale(1.06);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        class="clip"
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+        style="z-index: 1"
+      >
+        <div class="stage">
+          <div class="hero-card" id="hero-card">
+            <span class="tag">HyperFrames 9:16</span>
+            <h1>Meu Estúdio</h1>
+            <svg
+              class="underline-svg"
+              width="480"
+              height="26"
+              viewBox="0 0 480 26"
+            >
+              <path
+                id="accent-stroke"
+                d="M 12 16 Q 240 2 468 15"
+                fill="none"
+                stroke="#E63946"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-dasharray="460"
+                stroke-dashoffset="460"
+              />
+            </svg>
+            <p class="subtitle">
+              Reels e Shorts com cortes rápidos, tipografia cinética e legendas sincronizadas via Whisper.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="clip"
+        data-start="0"
+        data-duration="5"
+        data-track-index="1"
+        style="z-index: 10"
+      >
+        <div class="caption-layer" id="caption-layer"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const DURATION = 5;
+        const WORDS = [
+          { word: "Cortes", start: 0.2, end: 0.9 },
+          { word: "rápidos", start: 0.9, end: 1.6 },
+          { word: "no", start: 1.6, end: 1.9 },
+          { word: "HyperFrames", start: 1.9, end: 3.2 },
+          { word: "9:16!", start: 3.2, end: 4.5 },
+        ];
+
+        const heroCard = document.getElementById("hero-card");
+        const accentStroke = document.getElementById("accent-stroke");
+        const captionLayer = document.getElementById("caption-layer");
+
+        const wordEls = WORDS.map((item) => {
+          const span = document.createElement("span");
+          span.className = "caption-word";
+          span.textContent = item.word;
+          captionLayer.appendChild(span);
+          return span;
+        });
+
+        // Aproximação determinística de mola (damping: 12, stiffness: 120)
+        function springValue(t) {
+          if (t <= 0) return 0;
+          const zeta = 12 / (2 * Math.sqrt(120));
+          const wn = Math.sqrt(120);
+          const wd = wn * Math.sqrt(Math.max(0, 1 - zeta * zeta));
+          const env = Math.exp(-zeta * wn * t);
+          const value =
+            1 -
+            env *
+              (Math.cos(wd * t) +
+                ((zeta * wn) / wd) * Math.sin(wd * t));
+          return Math.min(1.08, Math.max(0, value));
+        }
+
+        function clamp01(v) {
+          return Math.max(0, Math.min(1, v));
+        }
+
+        function renderAt(timeSec) {
+          const t = Math.max(0, Math.min(DURATION, timeSec));
+          const s = springValue(t);
+          const translateY = (1 - s) * 80;
+          const scale = 0.9 + 0.1 * s;
+          heroCard.style.opacity = String(clamp01(t / 0.28));
+          heroCard.style.transform =
+            "translate3d(0," + translateY.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
+
+          const strokeProgress = clamp01((t - 0.3) / 0.9);
+          accentStroke.setAttribute(
+            "stroke-dashoffset",
+            String((460 * (1 - strokeProgress)).toFixed(2))
+          );
+
+          WORDS.forEach((item, idx) => {
+            const active = t >= item.start && t <= item.end;
+            wordEls[idx].classList.toggle("is-active", active);
+          });
+        }
+
+        const timeline = {
+          duration: function () {
+            return DURATION;
+          },
+          pause: function () {
+            return timeline;
+          },
+          seek: function (timeSec) {
+            renderAt(timeSec);
+            return timeline;
+          },
+        };
+
+        renderAt(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = timeline;
+      })();
+    </script>
+  </body>
+</html>

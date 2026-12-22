@@ -1,0 +1,24 @@
+# Dependências e builds
+node_modules/
+dist/
+build/
+.remotion/
+.cache/
+*.tsbuildinfo
+
+# Logs e sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Vídeos finais pesados renderizados (mantém a pasta via .gitkeep)
+exportacao/*.mp4
+exportacao/*.mov
+exportacao/*.webm
+exportacao/*.gif
+
+# Ambientes Python locais
+.venv/
+__pycache__/
+*.pyc
