@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>Imaginário Edição e Criação de Vídeos — Anime Anos 80 (9:16)</title>
+    <style>
+      :root {
+        --sky-top: #120d26;
+        --sky-mid: #2b194d;
+        --sky-bot: #1e1b3a;
+        --cel-cream: #f8f4e3;
+        --neon-pink: #ff3b7f;
+        --neon-cyan: #00e5ff;
+        --retro-gold: #ffb703;
+        --lineart: #1a102b;
+        --caption-blue: #2563eb;
+        --font-display: "Liberation Sans", "DejaVu Sans", system-ui, sans-serif;
+        --font-mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--sky-top);
+      }
+
+      [data-composition-id="main"] {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: linear-gradient(180deg, #120d26 0%, #241446 46%, #3c1756 76%, #180d2e 100%);
+        color: var(--cel-cream);
+        font-family: var(--font-display);
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* Background Layer */
+      .bg-layer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .starfield {
+        position: absolute;
+        inset: 0;
+      }
+
+      .horizon-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 760px;
+        overflow: hidden;
+        opacity: 0.92;
+      }
+
+      .retro-sun {
+        position: absolute;
+        left: 50%;
+        bottom: 330px;
+        width: 520px;
+        height: 520px;
+        margin-left: -260px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #ffe26a 0%, #ffb703 34%, #ff5e7e 72%, #ff3b7f 100%);
+        box-shadow:
+          0 0 90px rgba(255, 59, 127, 0.55),
+          0 0 180px rgba(255, 183, 3, 0.25);
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000 0%, #000 54%,
+          transparent 54%, transparent 57.5%,
+          #000 57.5%, #000 65%,
+          transparent 65%, transparent 69.5%,
+          #000 69.5%, #000 76.5%,
+          transparent 76.5%, transparent 82%,
+          #000 82%, #000 88%,
+          transparent 88%, transparent 94%,
+          #000 94%, #000 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          #000 0%, #000 54%,
+          transparent 54%, transparent 57.5%,
+          #000 57.5%, #000 65%,
+          transparent 65%, transparent 69.5%,
+          #000 69.5%, #000 76.5%,
+          transparent 76.5%, transparent 82%,
+          #000 82%, #000 88%,
+          transparent 88%, transparent 94%,
+          #000 94%, #000 100%
+        );
+      }
+
+      .skyline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 390px;
+        height: 220px;
+      }
+
+      .grid-floor {
+        position: absolute;
+        left: -240px;
+        right: -240px;
+        bottom: 0;
+        height: 410px;
+        background: linear-gradient(180deg, #1b0e38 0%, #0c071b 100%);
+        border-top: 4px solid var(--neon-cyan);
+        box-shadow: 0 -8px 28px rgba(0, 229, 255, 0.65);
+        overflow: hidden;
+      }
+
+      /* Speedlines SVG overlay */
+      .speedlines-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      /* HUD Top Bar */
+      .hud-top {
+        position: absolute;
+        top: 64px;
+        left: 56px;
+        right: 56px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--cel-cream);
+        text-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+        z-index: 40;
+      }
+
+      .hud-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        background: rgba(18, 13, 38, 0.78);
+        border: 2.5px solid var(--neon-cyan);
+        box-shadow: 4px 4px 0 var(--lineart), 0 0 14px rgba(0, 229, 255, 0.35);
+      }
+
+      .rec-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--neon-pink);
+        box-shadow: 0 0 12px var(--neon-pink);
+      }
+
+      /* Scene Container */
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 160px 64px 440px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Anime Display Typography */
+      .anime-kicker {
+        display: inline-block;
+        padding: 12px 28px;
+        background: var(--neon-pink);
+        color: var(--cel-cream);
+        border: 4px solid var(--lineart);
+        box-shadow: 7px 7px 0 var(--lineart), 0 0 22px rgba(255, 59, 127, 0.65);
+        font-size: 32px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        transform: skewX(-10deg);
+        margin-bottom: 34px;
+      }
+
+      .anime-mega {
+        margin: 0;
+        font-size: 168px;
+        font-weight: 900;
+        font-style: italic;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--cel-cream);
+        -webkit-text-stroke: 5px var(--lineart);
+        text-shadow:
+          -4px 0 var(--neon-cyan),
+          4px 0 var(--neon-pink),
+          10px 10px 0 var(--lineart),
+          0 0 36px rgba(255, 59, 127, 0.55);
+        text-align: center;
+      }
+
+      .anime-title {
+        margin: 0;
+        font-size: 108px;
+        font-weight: 900;
+        font-style: italic;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: var(--cel-cream);
+        -webkit-text-stroke: 4px var(--lineart);
+        text-shadow:
+          -3px 0 var(--neon-cyan),
+          3px 0 var(--neon-pink),
+          8px 8px 0 var(--lineart),
+          0 0 28px rgba(0, 229, 255, 0.45);
+        text-align: center;
+      }
+
+      .anime-sub {
+        margin: 26px 0 0;
+        padding: 16px 32px;
+        background: rgba(30, 27, 58, 0.9);
+        border: 3.5px solid var(--neon-cyan);
+        box-shadow: 7px 7px 0 var(--lineart);
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--retro-gold);
+        text-align: center;
+      }
+
+      /* Scene 2 Cel Card */
+      .studio-card {
+        width: 920px;
+        padding: 40px 44px;
+        background: linear-gradient(135deg, rgba(30, 27, 58, 0.95) 0%, rgba(18, 13, 38, 0.95) 100%);
+        border: 5px solid var(--lineart);
+        outline: 4px solid var(--neon-cyan);
+        box-shadow: 14px 14px 0 var(--lineart), 0 0 36px rgba(0, 229, 255, 0.35);
+        margin-top: 34px;
+      }
+
+      .timeline-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .track-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .track-label {
+        width: 118px;
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--cel-cream);
+      }
+
+      .track-lane {
+        flex: 1;
+        height: 44px;
+        background: #120d26;
+        border: 3px solid var(--lineart);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .track-block {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        border: 3px solid var(--lineart);
+      }
+
+      /* Scene 3 Manga Panels */
+      .manga-stack {
+        width: 930px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .manga-panel {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 32px 40px;
+        background: rgba(24, 18, 52, 0.94);
+        border: 5px solid var(--lineart);
+        box-shadow: 12px 12px 0 var(--lineart);
+        transform: skewX(-7deg);
+      }
+
+      .manga-panel-inner {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        width: 100%;
+        transform: skewX(7deg);
+      }
+
+      .panel-num {
+        font-family: var(--font-mono);
+        font-size: 64px;
+        font-weight: 900;
+        font-style: italic;
+        line-height: 1;
+        min-width: 100px;
+      }
+
+      .panel-text h3 {
+        margin: 0;
+        font-size: 52px;
+        font-weight: 900;
+        font-style: italic;
+        text-transform: uppercase;
+        color: var(--cel-cream);
+        text-shadow: 4px 4px 0 var(--lineart);
+      }
+
+      .panel-text p {
+        margin: 6px 0 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: #d6d3f0;
+      }
+
+      .sync-strip {
+        margin-top: 34px;
+        width: 930px;
+        padding: 26px 34px;
+        background: rgba(18, 13, 38, 0.95);
+        border: 4px solid var(--neon-cyan);
+        box-shadow: 10px 10px 0 var(--lineart), 0 0 28px rgba(0, 229, 255, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .sync-label {
+        font-family: var(--font-mono);
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--neon-cyan);
+        text-transform: uppercase;
+      }
+
+      .eq-bars {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+        height: 68px;
+      }
+
+      .eq-bar {
+        width: 24px;
+        background: linear-gradient(180deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+        border: 2px solid var(--lineart);
+      }
+
+      /* Scene 4 Crest & Play Button */
+      .crest-box {
+        width: 920px;
+        padding: 52px 46px;
+        background: linear-gradient(160deg, rgba(35, 22, 68, 0.96) 0%, rgba(16, 11, 34, 0.98) 100%);
+        border: 6px solid var(--lineart);
+        outline: 5px solid var(--retro-gold);
+        box-shadow:
+          16px 16px 0 var(--lineart),
+          0 0 60px rgba(255, 59, 127, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .crest-brand {
+        margin: 0;
+        font-size: 124px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--cel-cream);
+        -webkit-text-stroke: 4px var(--lineart);
+        text-shadow:
+          -4px 0 var(--neon-cyan),
+          4px 0 var(--neon-pink),
+          10px 10px 0 var(--lineart);
+      }
+
+      .crest-tagline {
+        margin: 14px 0 38px;
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--neon-cyan);
+      }
+
+      .play-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        padding: 26px 56px;
+        background: linear-gradient(90deg, #ff3b7f 0%, #ff6b35 100%);
+        color: #ffffff;
+        border: 5px solid var(--lineart);
+        box-shadow:
+          10px 10px 0 var(--lineart),
+          0 0 42px rgba(255, 59, 127, 0.85);
+        font-size: 46px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transform: skewX(-8deg);
+      }
+
+      .play-cta span {
+        transform: skewX(8deg);
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      /* Whisper Caption Layer (Safe Bottom Zone, active blue #2563EB per estilo.md) */
+      .caption-shell {
+        position: absolute;
+        left: 54px;
+        right: 54px;
+        bottom: 170px;
+        display: flex;
+        justify-content: center;
+        z-index: 50;
+      }
+
+      .caption-box {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 14px;
+        max-width: 960px;
+        padding: 20px 30px;
+        background: rgba(18, 13, 38, 0.9);
+        border: 4px solid var(--cel-cream);
+        box-shadow:
+          8px 8px 0 var(--lineart),
+          0 0 24px rgba(0, 229, 255, 0.35);
+        font-size: 46px;
+        font-weight: 900;
+        line-height: 1.25;
+      }
+
+      .cap-word {
+        padding: 4px 12px;
+        border-radius: 10px;
+        color: var(--cel-cream);
+        background: transparent;
+        transform: scale(1);
+      }
+
+      .cap-word.active {
+        color: #ffffff;
+        background: var(--caption-blue);
+        box-shadow: 0 0 18px rgba(37, 99, 235, 0.85);
+        transform: scale(1.08);
+      }
+
+      /* Analog 80s CRT Scanlines + Film Grain + Impact Flash */
+      .crt-scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.16) 0px,
+          rgba(0, 0, 0, 0.16) 2px,
+          transparent 2px,
+          transparent 6px
+        );
+        z-index: 60;
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(10, 6, 22, 0.72) 100%);
+        z-index: 61;
+      }
+
+      .impact-flash {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 70;
+      }
+
+      .letterbox-top,
+      .letterbox-bot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 28px;
+        background: #090613;
+        z-index: 65;
+      }
+      .letterbox-top { top: 0; border-bottom: 2px solid rgba(255, 59, 127, 0.45); }
+      .letterbox-bot { bottom: 0; border-top: 2px solid rgba(0, 229, 255, 0.45); }
+    </style>
+  </head>
+  <body>
+    <div
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20.8"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Persistent Retro 80s Anime Backdrop -->
+      <div class="clip" data-start="0" data-duration="20.8" data-track-index="0" style="z-index: 1">
+        <div class="bg-layer">
+          <svg class="starfield" viewBox="0 0 1080 1920" preserveAspectRatio="none" id="starfield-svg"></svg>
+
+          <div class="horizon-wrap" id="horizon-wrap">
+            <div class="retro-sun" id="retro-sun"></div>
+
+            <!-- Neo-Tokyo Cel Skyline Silhouette -->
+            <svg class="skyline" viewBox="0 0 1080 220" preserveAspectRatio="none">
+              <path
+                d="M0 220 L0 135 L58 135 L58 80 L118 80 L118 145 L175 145 L175 55 L235 55 L235 125 L300 125 L300 95 L370 95 L370 155 L440 155 L440 42 L495 42 L495 130 L570 130 L570 72 L640 72 L640 150 L710 150 L710 60 L775 60 L775 120 L845 120 L845 85 L920 85 L920 140 L995 140 L995 75 L1080 75 L1080 220 Z"
+                fill="#140d29"
+                stroke="#ff3b7f"
+                stroke-width="2"
+              />
+              <!-- Neon building windows -->
+              <g fill="#00e5ff" opacity="0.75">
+                <rect x="74" y="98" width="10" height="10" /><rect x="94" y="98" width="10" height="10" />
+                <rect x="190" y="75" width="12" height="12" /><rect x="212" y="75" width="12" height="12" />
+                <rect x="190" y="102" width="12" height="12" /><rect x="456" y="64" width="10" height="14" />
+                <rect x="472" y="88" width="10" height="14" /><rect x="590" y="92" width="14" height="10" />
+                <rect x="726" y="82" width="12" height="12" /><rect x="748" y="104" width="12" height="12" />
+                <rect x="866" y="104" width="14" height="10" /><rect x="1015" y="96" width="14" height="12" />
+              </g>
+              <g fill="#ffb703" opacity="0.85">
+                <rect x="74" y="118" width="10" height="10" /><rect x="212" y="102" width="12" height="12" />
+                <rect x="456" y="112" width="10" height="14" /><rect x="612" y="92" width="14" height="10" />
+                <rect x="726" y="104" width="12" height="12" /><rect x="1038" y="96" width="14" height="12" />
+              </g>
+            </svg>
+
+            <div class="grid-floor">
+              <svg id="grid-svg" viewBox="0 0 1560 410" width="100%" height="100%" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <!-- Radial Anime Speedlines -->
+          <svg class="speedlines-layer" id="speedlines-svg" viewBox="0 0 1080 1920"></svg>
+        </div>
+      </div>
+
+      <!-- Broadcast 80s HUD -->
+      <div class="clip" data-start="0" data-duration="20.8" data-track-index="1" style="z-index: 40">
+        <div class="hud-top">
+          <div class="hud-pill">
+            <span class="rec-dot" id="rec-dot"></span>
+            <span>REC · OVA 1988</span>
+          </div>
+          <div class="hud-pill" id="hud-tc">00:00:00:00</div>
+        </div>
+      </div>
+
+      <!-- CENA 1: 0.00s - 3.25s ("Olá! Chegou o Imaginário,") -->
+      <div class="clip" data-start="0" data-duration="3.25" data-track-index="2" style="z-index: 10">
+        <div class="scene" id="scene-1">
+          <div class="anime-kicker" id="s1-kicker">ESTÚDIO PROGRAMÁTICO</div>
+          <h1 class="anime-mega" id="s1-ola">OLÁ!</h1>
+          <div id="s1-brand-wrap" style="margin-top: 34px; display: flex; flex-direction: column; align-items: center">
+            <div class="anime-title" style="font-size: 98px; color: #ffb703">CHEGOU O</div>
+            <div class="anime-title" style="font-size: 122px; margin-top: 6px">IMAGINÁRIO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENA 2: 3.25s - 8.35s ("onde a edição e a criação de vídeos ganham vida com velocidade cinematográfica.") -->
+      <div class="clip" data-start="3.25" data-duration="5.10" data-track-index="2" style="z-index: 12">
+        <div class="scene" id="scene-2">
+          <div class="anime-kicker" style="background: #00e5ff; color: #120d26">VELOCIDADE CINEMATOGRÁFICA</div>
+          <h2 class="anime-title" id="s2-title">EDIÇÃO &amp;<br />CRIAÇÃO</h2>
+
+          <div class="studio-card" id="s2-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #ff3b7f; padding-bottom: 18px">
+              <div style="display: flex; align-items: center; gap: 18px">
+                <!-- Cel-shaded Clapperboard SVG -->
+                <svg width="78" height="72" viewBox="0 0 78 72">
+                  <g id="clapper-top" transform="rotate(-14 8 24)">
+                    <rect x="6" y="8" width="66" height="16" fill="#f8f4e3" stroke="#1a102b" stroke-width="4" />
+                    <polygon points="18,8 28,8 22,24 12,24" fill="#ff3b7f" />
+                    <polygon points="40,8 50,8 44,24 34,24" fill="#00e5ff" />
+                    <polygon points="60,8 70,8 64,24 54,24" fill="#ffb703" />
+                  </g>
+                  <rect x="6" y="24" width="66" height="42" fill="#2b194d" stroke="#1a102b" stroke-width="4" />
+                  <line x1="16" y1="38" x2="62" y2="38" stroke="#00e5ff" stroke-width="4" />
+                  <line x1="16" y1="52" x2="48" y2="52" stroke="#ffb703" stroke-width="4" />
+                </svg>
+                <div>
+                  <div style="font-size: 32px; font-weight: 900; letter-spacing: 0.06em; color: #f8f4e3">HYPERFRAMES ENGINE</div>
+                  <div style="font-family: var(--font-mono); font-size: 22px; color: #00e5ff">9:16 VERTICAL · 30 FPS · CEL SHADED</div>
+                </div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 28px; font-weight: 900; color: #ffb703">LIVE ▶</div>
+            </div>
+
+            <div class="timeline-bars">
+              <div class="track-row">
+                <span class="track-label">VÍDEO</span>
+                <div class="track-lane">
+                  <div class="track-block" id="tb-1" style="left: 2%; width: 0%; background: #ff3b7f"></div>
+                  <div class="track-block" id="tb-2" style="left: 48%; width: 0%; background: #ffb703"></div>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">ANIME FX</span>
+                <div class="track-lane">
+                  <div class="track-block" id="tb-3" style="left: 12%; width: 0%; background: #00e5ff"></div>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">VOZ+SFX</span>
+                <div class="track-lane">
+                  <div class="track-block" id="tb-4" style="left: 4%; width: 0%; background: #2563eb"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENA 3: 8.35s - 15.05s ("Roteiro, estilo visual e cortes dinâmicos, tudo sincronizado frame a frame.") -->
+      <div class="clip" data-start="8.35" data-duration="6.70" data-track-index="2" style="z-index: 14">
+        <div class="scene" id="scene-3">
+          <div class="manga-stack">
+            <div class="manga-panel" id="p1" style="border-left: 16px solid #00e5ff">
+              <div class="manga-panel-inner">
+                <div class="panel-num" style="color: #00e5ff">01</div>
+                <div class="panel-text">
+                  <h3>ROTEIRO</h3>
+                  <p>Narrativa afiada e storyboard aprovado</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="manga-panel" id="p2" style="border-left: 16px solid #ff3b7f">
+              <div class="manga-panel-inner">
+                <div class="panel-num" style="color: #ff3b7f">02</div>
+                <div class="panel-text">
+                  <h3>ESTILO VISUAL</h3>
+                  <p>9 presets de direção de arte em código</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="manga-panel" id="p3" style="border-left: 16px solid #ffb703">
+              <div class="manga-panel-inner">
+                <div class="panel-num" style="color: #ffb703">03</div>
+                <div class="panel-text">
+                  <h3>CORTES DINÂMICOS</h3>
+                  <p>Ritmo cinematográfico e tipografia viva</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sync-strip" id="sync-strip">
+            <div class="sync-label">▸ SINCRONIZADO FRAME A FRAME ◂</div>
+            <div class="eq-bars" id="eq-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENA 4: 15.05s - 20.80s ("Sua próxima ideia começa agora. Imaginário, aperte o play!") -->
+      <div class="clip" data-start="15.05" data-duration="5.75" data-track-index="2" style="z-index: 16">
+        <div class="scene" id="scene-4">
+          <div class="anime-kicker" id="s4-kicker" style="background: #ffb703; color: #120d26">SUA PRÓXIMA IDEIA COMEÇA AGORA</div>
+          <div class="crest-box" id="s4-crest">
+            <h2 class="crest-brand">IMAGINÁRIO</h2>
+            <div class="crest-tagline">Edição e Criação de Vídeos</div>
+            <div class="play-cta" id="s4-play">
+              <span>▶ APERTE O PLAY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Word-by-word Synced Caption Layer -->
+      <div class="clip" data-start="0" data-duration="20.8" data-track-index="3" style="z-index: 50">
+        <div class="caption-shell">
+          <div class="caption-box" id="caption-box" style="opacity: 0"></div>
+        </div>
+      </div>
+
+      <!-- Retro 80s Post-processing Overlays -->
+      <div class="crt-scanlines"></div>
+      <div class="vignette"></div>
+      <div class="letterbox-top"></div>
+      <div class="letterbox-bot"></div>
+      <div class="impact-flash" id="impact-flash"></div>
+    </div>
+
+    <script>
+      (function () {
+        const DURATION = 20.8;
+        const WORDS = [
+          { word: "Olá!", start: 0.85, end: 1.3 },
+          { word: "Chegou", start: 1.85, end: 2.233 },
+          { word: "o", start: 2.233, end: 2.361 },
+          { word: "Imaginário,", start: 2.361, end: 3.0 },
+          { word: "onde", start: 3.35, end: 3.606 },
+          { word: "a", start: 3.606, end: 3.734 },
+          { word: "edição", start: 3.734, end: 4.119 },
+          { word: "e", start: 4.119, end: 4.247 },
+          { word: "a", start: 4.247, end: 4.375 },
+          { word: "criação", start: 4.375, end: 4.823 },
+          { word: "de", start: 4.823, end: 4.952 },
+          { word: "vídeos", start: 4.952, end: 5.4 },
+          { word: "ganham", start: 5.8, end: 6.173 },
+          { word: "vida", start: 6.173, end: 6.422 },
+          { word: "com", start: 6.422, end: 6.608 },
+          { word: "velocidade", start: 6.608, end: 7.23 },
+          { word: "cinematográfica.", start: 7.23, end: 8.1 },
+          { word: "Roteiro,", start: 8.5, end: 9.2 },
+          { word: "estilo", start: 9.2, end: 9.8 },
+          { word: "visual", start: 10.25, end: 10.764 },
+          { word: "e", start: 10.764, end: 10.936 },
+          { word: "cortes", start: 10.936, end: 11.45 },
+          { word: "dinâmicos,", start: 11.45, end: 12.05 },
+          { word: "tudo", start: 12.55, end: 12.857 },
+          { word: "sincronizado", start: 12.857, end: 13.779 },
+          { word: "frame", start: 13.779, end: 14.162 },
+          { word: "a", start: 14.162, end: 14.316 },
+          { word: "frame.", start: 14.316, end: 14.7 },
+          { word: "Sua", start: 15.4, end: 15.612 },
+          { word: "próxima", start: 15.612, end: 16.108 },
+          { word: "ideia", start: 16.108, end: 16.462 },
+          { word: "começa", start: 16.462, end: 16.888 },
+          { word: "agora.", start: 16.888, end: 17.1 },
+          { word: "Imaginário,", start: 17.35, end: 18.0 },
+          { word: "aperte", start: 18.3, end: 18.725 },
+          { word: "o", start: 18.725, end: 18.867 },
+          { word: "play!", start: 18.867, end: 19.15 },
+        ];
+
+        // Group captions cleanly by natural phrases (3-5 words max per box)
+        const CAPTION_GROUPS = [
+          [0, 3],
+          [4, 7],
+          [8, 11],
+          [12, 16],
+          [17, 22],
+          [23, 27],
+          [28, 32],
+          [33, 36],
+        ];
+
+        // Deterministic PRNG for stars & speedlines (never Math.random)
+        function mulberry32(seed) {
+          let a = seed >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        // Build Starfield SVG
+        const starSvg = document.getElementById("starfield-svg");
+        const rng = mulberry32(1988);
+        const stars = [];
+        for (let i = 0; i < 62; i++) {
+          const x = Math.round(rng() * 1080);
+          const y = Math.round(rng() * 1120);
+          const r = 1.5 + rng() * 3.5;
+          const phase = rng() * Math.PI * 2;
+          const color = i % 5 === 0 ? "#00e5ff" : i % 7 === 0 ? "#ffb703" : "#f8f4e3";
+          const el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          el.setAttribute("cx", String(x));
+          el.setAttribute("cy", String(y));
+          el.setAttribute("r", r.toFixed(1));
+          el.setAttribute("fill", color);
+          starSvg.appendChild(el);
+          stars.push({ el, phase });
+        }
+
+        // Build Radial Speedlines SVG
+        const speedSvg = document.getElementById("speedlines-svg");
+        const speedLines = [];
+        const cx = 540;
+        const cy = 820;
+        for (let i = 0; i < 48; i++) {
+          const angle = (i / 48) * Math.PI * 2;
+          const innerR = 340 + (i % 3) * 55;
+          const outerR = 1280;
+          const x1 = cx + Math.cos(angle) * innerR;
+          const y1 = cy + Math.sin(angle) * innerR;
+          const x2 = cx + Math.cos(angle) * outerR;
+          const y2 = cy + Math.sin(angle) * outerR;
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", x1.toFixed(1));
+          line.setAttribute("y1", y1.toFixed(1));
+          line.setAttribute("x2", x2.toFixed(1));
+          line.setAttribute("y2", y2.toFixed(1));
+          line.setAttribute("stroke", i % 3 === 0 ? "#ff3b7f" : i % 3 === 1 ? "#00e5ff" : "#ffb703");
+          line.setAttribute("stroke-width", i % 2 === 0 ? "5" : "2.5");
+          line.setAttribute("stroke-linecap", "round");
+          speedSvg.appendChild(line);
+          speedLines.push(line);
+        }
+
+        // Build Perspective Neon Grid SVG
+        const gridSvg = document.getElementById("grid-svg");
+        const gridHLines = [];
+        for (let i = -8; i <= 8; i++) {
+          const vline = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          vline.setAttribute("x1", String(780 + i * 52));
+          vline.setAttribute("y1", "0");
+          vline.setAttribute("x2", String(780 + i * 240));
+          vline.setAttribute("y2", "410");
+          vline.setAttribute("stroke", "rgba(0, 229, 255, 0.52)");
+          vline.setAttribute("stroke-width", "2.5");
+          gridSvg.appendChild(vline);
+        }
+        for (let j = 0; j < 10; j++) {
+          const hline = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          hline.setAttribute("x1", "0");
+          hline.setAttribute("x2", "1560");
+          hline.setAttribute("stroke", "rgba(255, 59, 127, 0.65)");
+          hline.setAttribute("stroke-width", "2.5");
+          gridSvg.appendChild(hline);
+          gridHLines.push(hline);
+        }
+
+        // Build EQ bars for Scene 3
+        const eqWrap = document.getElementById("eq-bars");
+        const eqBars = [];
+        for (let i = 0; i < 20; i++) {
+          const bar = document.createElement("div");
+          bar.className = "eq-bar";
+          bar.style.height = "16px";
+          eqWrap.appendChild(bar);
+          eqBars.push(bar);
+        }
+
+        // DOM references
+        const hudTc = document.getElementById("hud-tc");
+        const recDot = document.getElementById("rec-dot");
+        const impactFlash = document.getElementById("impact-flash");
+        const captionBox = document.getElementById("caption-box");
+        const retroSun = document.getElementById("retro-sun");
+
+        const scene1 = document.getElementById("scene-1");
+        const s1Kicker = document.getElementById("s1-kicker");
+        const s1Ola = document.getElementById("s1-ola");
+        const s1Brand = document.getElementById("s1-brand-wrap");
+
+        const scene2 = document.getElementById("scene-2");
+        const s2Title = document.getElementById("s2-title");
+        const s2Card = document.getElementById("s2-card");
+        const clapperTop = document.getElementById("clapper-top");
+        const tb1 = document.getElementById("tb-1");
+        const tb2 = document.getElementById("tb-2");
+        const tb3 = document.getElementById("tb-3");
+        const tb4 = document.getElementById("tb-4");
+
+        const scene3 = document.getElementById("scene-3");
+        const p1 = document.getElementById("p1");
+        const p2 = document.getElementById("p2");
+        const p3 = document.getElementById("p3");
+        const syncStrip = document.getElementById("sync-strip");
+
+        const scene4 = document.getElementById("scene-4");
+        const s4Kicker = document.getElementById("s4-kicker");
+        const s4Crest = document.getElementById("s4-crest");
+        const s4Play = document.getElementById("s4-play");
+
+        function clamp(v, lo, hi) {
+          return Math.max(lo, Math.min(hi, v));
+        }
+
+        function spring(t) {
+          if (t <= 0) return 0;
+          const damping = 12;
+          const stiffness = 120;
+          const wn = Math.sqrt(stiffness);
+          const zeta = damping / (2 * wn);
+          const wd = wn * Math.sqrt(Math.max(0.001, 1 - zeta * zeta));
+          const env = Math.exp(-zeta * wn * t);
+          return clamp(1 - env * (Math.cos(wd * t) + ((zeta * wn) / wd) * Math.sin(wd * t)), 0, 1.15);
+        }
+
+        function formatTC(t) {
+          const totalFrames = Math.floor(t * 30);
+          const ff = totalFrames % 30;
+          const ss = Math.floor(totalFrames / 30) % 60;
+          const mm = Math.floor(totalFrames / 1800);
+          const pad = (n) => String(n).padStart(2, "0");
+          return "00:" + pad(mm) + ":" + pad(ss) + ":" + pad(ff);
+        }
+
+        let lastGroupKey = "";
+        let activeSpans = [];
+
+        function renderCaptions(t) {
+          let groupIdx = -1;
+          for (let g = 0; g < CAPTION_GROUPS.length; g++) {
+            const [sIdx, eIdx] = CAPTION_GROUPS[g];
+            const gStart = WORDS[sIdx].start - 0.12;
+            const gEnd = WORDS[eIdx].end + 0.35;
+            if (t >= gStart && t <= gEnd) {
+              groupIdx = g;
+              break;
+            }
+          }
+
+          if (groupIdx === -1) {
+            captionBox.style.opacity = "0";
+            return;
+          }
+
+          captionBox.style.opacity = "1";
+          const [sIdx, eIdx] = CAPTION_GROUPS[groupIdx];
+          const key = sIdx + "-" + eIdx;
+          if (key !== lastGroupKey) {
+            lastGroupKey = key;
+            captionBox.innerHTML = "";
+            activeSpans = [];
+            for (let i = sIdx; i <= eIdx; i++) {
+              const sp = document.createElement("span");
+              sp.className = "cap-word";
+              sp.textContent = WORDS[i].word;
+              captionBox.appendChild(sp);
+              activeSpans.push({ el: sp, word: WORDS[i] });
+            }
+          }
+
+          let activeIdx = -1;
+          for (let i = 0; i < activeSpans.length; i++) {
+            const w = activeSpans[i].word;
+            if (t >= w.start && t < w.end) {
+              activeIdx = i;
+              break;
+            }
+          }
+          for (let i = 0; i < activeSpans.length; i++) {
+            activeSpans[i].el.classList.toggle("active", i === activeIdx);
+          }
+        }
+
+        function renderAt(timeSec) {
+          const t = clamp(timeSec, 0, DURATION);
+          // Classic 80s cel animation in "twos" (15fps quantization for graphic bursts)
+          const tTwos = Math.floor(t * 15) / 15;
+
+          // HUD
+          hudTc.textContent = formatTC(t);
+          recDot.style.opacity = Math.floor(t * 2) % 2 === 0 ? "1" : "0.25";
+
+          // Twinkle stars
+          for (let i = 0; i < stars.length; i++) {
+            const op = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tTwos * 3.5 + stars[i].phase));
+            stars[i].el.setAttribute("opacity", op.toFixed(2));
+          }
+
+          // Scroll retro perspective grid continuously
+          const scroll = (t * 0.85) % 1;
+          for (let j = 0; j < gridHLines.length; j++) {
+            const p = (j + scroll) / gridHLines.length;
+            const y = Math.pow(p, 2.25) * 410;
+            gridHLines[j].setAttribute("y1", y.toFixed(1));
+            gridHLines[j].setAttribute("y2", y.toFixed(1));
+          }
+
+          // Subtle sun pulse
+          const sunScale = 1 + 0.025 * Math.sin(t * 2.2);
+          retroSun.style.transform = "scale(" + sunScale.toFixed(4) + ")";
+
+          // Impact flashes (2-frame anime bursts at key beats)
+          const impactTimes = [0.85, 3.25, 8.35, 15.05, 18.3];
+          let flashOp = 0;
+          for (let k = 0; k < impactTimes.length; k++) {
+            const dt = t - impactTimes[k];
+            if (dt >= 0 && dt < 0.09) {
+              flashOp = Math.max(flashOp, (1 - dt / 0.09) * 0.72);
+            }
+          }
+          impactFlash.style.opacity = flashOp.toFixed(3);
+
+          // Radial speedlines active in Scene 1 burst and Scene 4 climax
+          let speedOp = 0;
+          if (t >= 0.75 && t < 3.25) speedOp = 0.55;
+          else if (t >= 15.05) speedOp = 0.68;
+          else if (t >= 5.8 && t < 8.35) speedOp = 0.25;
+          speedSvg.style.opacity = speedOp.toFixed(2);
+          const rotDeg = ((Math.floor(t * 15) * 7) % 360);
+          speedSvg.style.transform = "rotate(" + rotDeg + "deg) scale(1.12)";
+
+          // ---------- SCENE 1 (0.00s - 3.25s) ----------
+          if (t < 3.25) {
+            scene1.style.opacity = "1";
+            const kSpr = spring(t - 0.1);
+            s1Kicker.style.opacity = String(clamp(t / 0.25, 0, 1));
+            s1Kicker.style.transform = "skewX(-10deg) translateY(" + ((1 - kSpr) * -50).toFixed(1) + "px)";
+
+            const olaSpr = spring(t - 0.78);
+            const olaScale = 0.35 + 0.65 * olaSpr;
+            s1Ola.style.opacity = String(clamp((t - 0.72) / 0.16, 0, 1));
+            s1Ola.style.transform = "scale(" + olaScale.toFixed(4) + ")";
+
+            const bSpr = spring(t - 1.75);
+            s1Brand.style.opacity = String(clamp((t - 1.72) / 0.22, 0, 1));
+            s1Brand.style.transform = "translateY(" + ((1 - bSpr) * 90).toFixed(1) + "px) scale(" + (0.85 + 0.15 * bSpr).toFixed(4) + ")";
+          } else {
+            scene1.style.opacity = "0";
+          }
+
+          // ---------- SCENE 2 (3.25s - 8.35s) ----------
+          if (t >= 3.25 && t < 8.35) {
+            const lt = t - 3.25;
+            scene2.style.opacity = "1";
+            // Whip-pan entrance + slow cinematic zoom-in
+            const whipX = lt < 0.22 ? (1 - lt / 0.22) * 320 : 0;
+            const zoom = 1 + clamp(lt / 5.1, 0, 1) * 0.06;
+            scene2.style.transform = "translate3d(" + whipX.toFixed(1) + "px,0,0) scale(" + zoom.toFixed(4) + ")";
+
+            const tSpr = spring(lt - 0.05);
+            s2Title.style.transform = "scale(" + (0.86 + 0.14 * tSpr).toFixed(4) + ")";
+
+            const cSpr = spring(lt - 0.35);
+            s2Card.style.opacity = String(clamp((lt - 0.25) / 0.25, 0, 1));
+            s2Card.style.transform = "translateY(" + ((1 - cSpr) * 70).toFixed(1) + "px)";
+
+            // Clapperboard snaps shut in twos at lt = 1.2s
+            const clapAngle = lt < 1.1 ? -18 : lt < 1.3 ? -18 * (1 - (lt - 1.1) / 0.2) : 0;
+            clapperTop.setAttribute("transform", "rotate(" + clapAngle.toFixed(1) + " 8 24)");
+
+            // Animated timeline tracks drawing across
+            tb1.style.width = (clamp((lt - 0.5) / 0.8, 0, 1) * 42).toFixed(1) + "%";
+            tb2.style.width = (clamp((lt - 1.4) / 0.8, 0, 1) * 48).toFixed(1) + "%";
+            tb3.style.width = (clamp((lt - 1.8) / 1.0, 0, 1) * 78).toFixed(1) + "%";
+            tb4.style.width = (clamp((lt - 0.7) / 1.4, 0, 1) * 90).toFixed(1) + "%";
+          } else {
+            scene2.style.opacity = "0";
+          }
+
+          // ---------- SCENE 3 (8.35s - 15.05s) ----------
+          if (t >= 8.35 && t < 15.05) {
+            scene3.style.opacity = "1";
+
+            const sP1 = spring(t - 8.45);
+            p1.style.opacity = String(clamp((t - 8.4) / 0.2, 0, 1));
+            p1.style.transform = "skewX(-7deg) translateX(" + ((1 - sP1) * -280).toFixed(1) + "px)";
+
+            const sP2 = spring(t - 9.35);
+            p2.style.opacity = String(clamp((t - 9.3) / 0.2, 0, 1));
+            p2.style.transform = "skewX(-7deg) translateX(" + ((1 - sP2) * 280).toFixed(1) + "px)";
+
+            const sP3 = spring(t - 10.8);
+            p3.style.opacity = String(clamp((t - 10.75) / 0.2, 0, 1));
+            p3.style.transform = "skewX(-7deg) translateX(" + ((1 - sP3) * -280).toFixed(1) + "px)";
+
+            const sSync = spring(t - 12.5);
+            syncStrip.style.opacity = String(clamp((t - 12.45) / 0.25, 0, 1));
+            syncStrip.style.transform = "scale(" + (0.88 + 0.12 * sSync).toFixed(4) + ")";
+
+            for (let i = 0; i < eqBars.length; i++) {
+              const wave = 0.25 + 0.75 * Math.abs(Math.sin(tTwos * 9.5 + i * 0.55));
+              eqBars[i].style.height = Math.round(14 + wave * 52) + "px";
+            }
+          } else {
+            scene3.style.opacity = "0";
+          }
+
+          // ---------- SCENE 4 (15.05s - 20.80s) ----------
+          if (t >= 15.05) {
+            const lt = t - 15.05;
+            scene4.style.opacity = "1";
+            const zoom4 = 1 + clamp(lt / 5.75, 0, 1) * 0.08;
+            scene4.style.transform = "scale(" + zoom4.toFixed(4) + ")";
+
+            const k4 = spring(lt - 0.1);
+            s4Kicker.style.opacity = String(clamp(lt / 0.25, 0, 1));
+            s4Kicker.style.transform = "skewX(-10deg) translateY(" + ((1 - k4) * -45).toFixed(1) + "px)";
+
+            const c4 = spring(lt - 0.45);
+            s4Crest.style.opacity = String(clamp((lt - 0.3) / 0.25, 0, 1));
+            s4Crest.style.transform = "scale(" + (0.82 + 0.18 * c4).toFixed(4) + ")";
+
+            // Play CTA pulses dramatically right when voice says "aperte o play!" (18.30s)
+            const playBeat = t >= 18.25 ? 1 + 0.09 * Math.sin((t - 18.25) * 14) * Math.exp(-(t - 18.25) * 1.8) : 1;
+            const playGlow = t >= 18.25 ? "0 0 65px rgba(255, 59, 127, 1)" : "0 0 36px rgba(255, 59, 127, 0.7)";
+            s4Play.style.transform = "skewX(-8deg) scale(" + playBeat.toFixed(4) + ")";
+            s4Play.style.boxShadow = "10px 10px 0 #1a102b, " + playGlow;
+          } else {
+            scene4.style.opacity = "0";
+          }
+
+          renderCaptions(t);
+        }
+
+        const timeline = {
+          duration: function () {
+            return DURATION;
+          },
+          pause: function () {
+            return timeline;
+          },
+          seek: function (timeSec) {
+            renderAt(timeSec);
+            return timeline;
+          },
+        };
+
+        renderAt(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = timeline;
+      })();
+    </script>
+  </body>
+</html>
