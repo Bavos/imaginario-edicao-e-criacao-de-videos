@@ -7,8 +7,8 @@ import {
 import { ESTILO_PADRAO } from "./theme";
 
 const defaultProps: StarterWhiteboardProps = {
-  titulo: "Meu Estúdio Programático",
-  subtitulo: "Remotion Studio pronto — estilo Quadro Branco + Whisper Sync",
+  titulo: "Imaginário",
+  subtitulo: "Edição e Criação de Vídeos — Remotion Studio + Whisper Sync",
 };
 
 export const RemotionRoot: React.FC = () => {

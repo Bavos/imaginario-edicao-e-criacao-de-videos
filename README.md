@@ -1,6 +1,6 @@
-# meu-estudio
+# Imaginário Edição e Criação de Vídeos (`meu-estudio`)
 
-Workspace de produção de vídeo programático para **Google Antigravity**, integrando **Remotion**, **HyperFrames**, **Edge TTS**, **Whisper** e **FFmpeg**.
+Workspace oficial da ferramenta **Imaginário Edição e Criação de Vídeos** para produção de vídeo programático no **Google Antigravity**, integrando **Remotion**, **HyperFrames**, **Edge TTS**, **Whisper** e **FFmpeg**.
 
 ## Estrutura do Workspace
 
