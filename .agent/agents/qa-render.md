@@ -78,32 +78,28 @@ Conforme a Matriz de Exclusividade de Escrita de `.agent/rules/swarm-protocolo.m
 1. Verifique as skills instaladas (globais + `.agent/skills/` + `.agents/skills/` + `skills_selecionadas`) para QA, preview, motor selecionado e FFmpeg.
 2. Verifique silenciosamente se o motor selecionado (`motor.id` / `motor.diretorio`) possui `node_modules` instalado e se as ferramentas necessárias para o preview estão disponíveis (ex.: `hyperframes doctor` em `engines/hyperframes-studio/`). **Não rode `npm install` nem instale nenhum pacote.** Se faltar dependência para subir o preview, acione `## PRECISO DE VOCÊ` via `@diretor`.
 
-#### 5.2 Auditoria Obrigatória nos 4 Eixos
-Inspecione o código gerado em `engines/<motor>/` confrontando-o com todos os artefatos de entrada. **Todos os 4 eixos devem ser verificados e registrados:**
+#### 5.2 Checklist Automatizado de Auditoria (Antes do Preview)
+Inspecione o código gerado em `engines/<motor>/` (somente leitura, via `rg`/AST/checagens estáticas) confrontando-o com todos os artefatos de entrada. **Todos os 4 eixos do checklist devem passar:**
 
-1. **Eixo 1 — Sincronia de Legenda e Áudio:**
-   - Confirme que a duração total da composição (`durationInFrames / fps` no Remotion ou `window.__timelines["main"].duration()` no HyperFrames) corresponde à duração real do áudio em `assets/audio/<projeto>.*` (verificada via `ffprobe`) e ao campo `duration` em `assets/legendas/<projeto>.json`, sem truncar a fala final.
-   - Verifique se o código consome os timestamps exatos por palavra (`segments[].words[]` / `words[]`) de `assets/legendas/<projeto>.json`, respeita `max_palavras_por_bloco: 5` e ativa o destaque exatamente dentro de `[word.start, word.end]`.
-   - Verifique se a narração e todos os itens de `eventos[]` em `assets/sfx/<projeto>-sfx.json` (`evento.tempo_seg`, `evento.arquivo` e `evento.volume_db ?? volume_sfx_db`) estão corretamente referenciados nos timestamps previstos e com ganho coerente com `volume_sfx_db` (`-16 dB` padrão).
-2. **Eixo 2 — Contraste Visual e Legibilidade:**
-   - Avalie o contraste entre `cores.fundo`, textos (`cores.primario`), elementos de ênfase (`cores.destaque`), caixa de legenda e palavra ativa (`cores.legenda_ativa`), garantindo leitura imediata em desktop (`16:9`) e mobile (`9:16`).
-   - Confirme carregamento correto das fontes (`letras.titulo`, `letras.corpo`), pesos tipográficos e tamanho de fonte suficiente para não comprometer legibilidade em telas pequenas.
-3. **Eixo 3 — Vazamento/Overflow de Texto e Safe Areas (`16:9` e `9:16`):**
-   - Verifique que nenhum título, subtítulo, cartão, rótulo SVG ou bloco de legenda estoura as dimensões do viewport (`1920x1080` ou `1080x1920`) nem colide com outros elementos.
-   - Valide as safe areas:
-     - **`16:9` (`1920x1080`):** margens laterais livres e legenda na `posicao: inferior_segura` sem cortar bordas ou obstruir elementos visuais;
-     - **`9:16` (`1080x1920`):** topo livre do HUD de Reels/Shorts/TikTok, lateral direita livre na área de ícones e zona inferior segura (`bottom >= 220px`) acima da barra de descrição/controles.
-   - Quando as dependências do motor estiverem presentes, valide também pelos comandos nativos somente leitura: `npm run typecheck` no Remotion (`engines/remotion-studio/`) ou `npm run lint` e `npm run check` no HyperFrames (`engines/hyperframes-studio/`).
-4. **Eixo 4 — Conformidade Rigorosa com `referencia-de-estilo/estilo.md` e `briefing.json`:**
-   - Confirme fidelidade integral à paleta, tipografia, preset de `catalogo-estilos.md`, física de animação (`spring` com `damping: 12`, `stiffness: 120`, `mass: 1`), tipo de corte (`chicote_rapido` / `camera_continua`), ritmo (`4-8s` / `cortes_batidas: 4`) e todas as personalizações aprovadas em `briefing.json`.
-   - Confirme que todas as cenas e textos da tabela `| Tempo | Cena / Narração | No quadro (Visual) |` em `roteiro.md` estão refletidos sem omissões nem alterações indevidas de roteiro.
-   - Confirme que nenhum arquivo base ou composição antiga de `engines/` nem arquivo de `referencia-de-estilo/` foi modificado indevidamente.
+1. **Checklist 1 — Determinismo (Zero `Math.random` / CSS Transitions Proibidas):**
+   - Execute busca estática no diretório do `<projeto>` para garantir ausência absoluta de `Math.random(`, `Date.now(`, `performance.now(`, `setTimeout(`, `setInterval(` e `requestAnimationFrame(`.
+   - Verifique ausência de CSS `transition:` ou `@keyframes` não determinísticos que conflitem com `frame` (Remotion) ou `seek(timeSec)` (HyperFrames).
+2. **Checklist 2 — Validação de Safe Zones (`9:16` e `16:9`) e Contraste:**
+   - **`9:16` (`1080x1920`):** confirmar **`15%` topo livre** (`>= 288px`), **`22%` base livre** (`>= 422px`) e **`12%` lateral direita livre** (`>= 130px`), sem overflow ou colisão de legendas/títulos.
+   - **`16:9` (`1920x1080`):** confirmar **`5%` title-safe** em todas as bordas (`>= 96px` horizontais, `>= 54px` verticais).
+   - Avaliar contraste entre `cores.fundo`, `cores.primario`, `cores.destaque` e `cores.legenda_ativa`, além do carregamento de fontes (`letras.titulo`, `letras.corpo`).
+   - Quando as dependências do motor estiverem presentes, validar também `npm run typecheck` (Remotion) ou `npm run lint` e `npm run check` (HyperFrames).
+3. **Checklist 3 — Sincronia Áudio × Total de Frames × Legendas:**
+   - Conferir matematicamente que `durationInFrames / fps` (Remotion) ou `window.__timelines["main"].duration()` (HyperFrames) coincide com a duração real do áudio medida via `ffprobe` e `duration` de `assets/legendas/<projeto>.json`, sem truncar a palavra final.
+   - Verificar consumo de `segments[].words[]` em blocos de **2 a 4 palavras**, destaque exato em `[word.start, word.end]` e presença de todos os eventos de `assets/sfx/<projeto>-sfx.json` (`volume_sfx_db: -16`).
+4. **Checklist 4 — Conformidade com `estilo.md`, `catalogo-estilos.md` e `briefing.json`:**
+   - Confirmar fidelidade integral à paleta, tipografia, preset escolhido entre os **24 estilos**, física `spring`, ritmo (`pattern interrupts` a cada 4–6s) e preservação intacta de composições antigas e arquivos base.
 
 #### 5.3 Gate de Aprovação da Auditoria
 - **SE REPROVADO (1 ou mais defeitos encontrados):**
   - **NÃO** edite nenhum arquivo em `engines/` e **NÃO** suba o preview como aprovado.
   - Envie ao **`@dev-motion`** via **`@diretor`** uma lista objetiva e numerada contendo, para cada defeito:
-    - Eixo violado (`Sincronia` | `Contraste` | `Overflow/Safe Area` | `Conformidade Estilo/Briefing`);
+    - Eixo violado (`Determinismo` | `Safe Zone / Contraste` | `Sincronia Áudio/Frames` | `Conformidade Estilo/Briefing`);
     - Arquivo e linha/cena/timestamp afetado;
     - Evidência observada;
     - Correção esperada.
@@ -111,13 +107,15 @@ Inspecione o código gerado em `engines/<motor>/` confrontando-o com todos os ar
 - **SE APROVADO (todos os 4 eixos em conformidade):**
   - Prossiga imediatamente para a subida do Preview Local.
 
-#### 5.4 Subida do Preview Local e Entrega ao `@diretor` *(PONTO DE PARADA DO PASSO 5)*
+#### 5.4 Subida do Preview Local (com Opção de Preview Rápido 720p) *(PONTO DE PARADA DO PASSO 5)*
 1. Suba o servidor de preview local conforme o motor definido em `briefing.json`:
    - **Remotion (`engines/remotion-studio/`):** execute `npm run dev` (`remotion studio`) e registre a URL local ativa + o ID exato da composição do `<projeto>`.
    - **HyperFrames (`engines/hyperframes-studio/`):** execute `npm run dev` (`hyperframes preview`) apontando para `<projeto>.html` e registre a URL local ativa.
+   - **Opção de Preview Rápido (720p):** sempre que o usuário preferir validar um arquivo de vídeo leve antes do render definitivo em 1080p (ou quando o preview interativo não for suficiente), ofereça um **preview rápido em 720p** (`1280x720` para 16:9 ou `720x1280` para 9:16, `crf 26`) com aviso claro antes de gerar qualquer arquivo em disco.
 2. Entregue ao **`@diretor`** para o **PONTO DE PARADA (Aprovação Humana 2)** do workflow `/video`:
-   - Resumo objetivo do parecer de QA (Aprovado nos 4 eixos);
-   - URL e instruções claras para o usuário inspecionar o preview e solicitar ajustes finos (ou dar o "ok" para avançar ao Passo 6).
+   - Resumo objetivo do parecer de QA (Aprovado nos 4 itens do checklist);
+   - URL do preview interativo e opção de preview rápido 720p antes do render final em 1080p;
+   - Convite para aprovar o render final ou solicitar ajustes finos.
 3. **PARE AQUI.** Não avance para o Passo 6 nem escreva em `exportacao/` sem aprovação explícita do usuário repassada pelo `@diretor`.
    - Caso o usuário solicite ajustes finos no preview, aguarde o `@diretor` acionar o agente dono da fase correspondente (`@dev-motion`, `@audio-sync` ou `@roteirista`) e refaça a auditoria + preview após a atualização.
 
@@ -131,8 +129,8 @@ Inspecione o código gerado em `engines/<motor>/` confrontando-o com todos os ar
 2. Verifique se `exportacao/<projeto>.mp4` já existe em disco.
 3. Dispare obrigatoriamente a trava **`## PRECISO DE VOCÊ`** via **`@diretor`**, declarando explicitamente que **nada foi alterado ainda** e informando:
    - Motor utilizado (`motor.id`) e comando exato de renderização;
-   - Resolução (`formato.largura x formato.altura`: `1920x1080` ou `1080x1920`), FPS (`formato.fps`: `30` ou `60`) e duração total;
-   - Etapas exatas de pós-produção via `ffmpeg` (normalização de loudness, muxing de narração + SFX se aplicável, H.264 / `yuv420p` / AAC / `+faststart`);
+   - Resolução (`formato.largura x formato.altura`: `1920x1080` ou `1080x1920` — ou `720p` se o usuário tiver optado por preview rápido), FPS (`formato.fps`: `30` ou `60`) e duração total;
+   - Etapas exatas de pós-produção via `ffmpeg` (normalização de loudness `-14 LUFS`, `crf 18`, muxing de narração + SFX se aplicável, `libx264 / yuv420p / aac 192k 48kHz / +faststart`);
    - Caminho final de saída: `exportacao/<projeto>.mp4` (incluindo alerta explícito caso o arquivo já exista e dependa de autorização para substituição);
    - Lista exata de dependências ausentes caso falte `ffmpeg`, `ffprobe` ou pacotes do motor.
 4. **Aguarde o "ok" explícito do usuário** confirmado pelo `@diretor`. Sem essa confirmação, nada é executado.
@@ -148,10 +146,10 @@ Somente após o "ok" explícito do usuário via `@diretor`:
 #### 6.3 Pós-Produção via `ffmpeg`
 Aplique a pós-produção padronizada de entrega para salvar o arquivo definitivo em **`exportacao/<projeto>.mp4`**:
 1. **Muxing de áudio e SFX (quando aplicável):** se o render do motor gerou vídeo sem trilha mixada ou sem os eventos de `assets/sfx/<projeto>-sfx.json`, faça o muxing da narração `assets/audio/<projeto>.*` com os arquivos em `eventos[]` de `assets/sfx/<projeto>-sfx.json` — lendo `evento.arquivo` (caminho relativo na raiz do estúdio, ex.: `assets/sfx/whoosh-80s.wav`), posicionando cada entrada em `Math.round(evento.tempo_seg * 1000)` ms via `adelay` e aplicando ganho `evento.volume_db ?? volume_sfx_db` (`-16 dB` padrão de `estilo.md`) + mixagem limpa (`amix` com normalização controlada sem clipping).
-2. **Normalização de Loudness:** aplique normalização de áudio (ex.: `loudnorm=I=-14:TP=-1.5:LRA=11`) garantindo voz clara, consistente e sem distorção.
+2. **Normalização de Loudness:** aplique normalização de áudio obrigatória `loudnorm=I=-14:TP=-1.5:LRA=11` (**`-14 LUFS`**, True Peak **`-1.5 dB`**) garantindo voz clara, consistente e sem distorção.
 3. **Padronização de Entrega Universal:** codifique com:
-   - Vídeo: `libx264` (`H.264`), pixel format `yuv420p`;
-   - Áudio: `aac` (`44.1 kHz` ou `48 kHz`, estéreo, `192k`);
+   - Vídeo: `libx264` (`H.264`), pixel format `yuv420p`, `-crf 18`;
+   - Áudio: `aac`, `-b:a 192k`, `-ar 48000` (`48kHz`), estéreo;
    - Container MP4 otimizado para web/mobile: `-movflags +faststart`.
 4. Garanta que o arquivo final seja gravado exatamente em `exportacao/<projeto>.mp4` e remova eventuais arquivos temporários intermediários (sem jamais tocar em `assets/`, `engines/` ou `referencia-de-estilo/`).
 

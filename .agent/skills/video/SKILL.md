@@ -60,6 +60,35 @@ Em toda trava, o aviso **DEVE declarar explicitamente que nada foi alterado aind
 
 ---
 
+## Padrões Técnicos Obrigatórios (Melhores Práticas)
+
+Todos os agentes do Swarm (`/video`) devem aplicar rigorosamente os 4 padrões abaixo na concepção, engenharia, auditoria e entrega de qualquer vídeo:
+
+### 1. Determinismo Obrigatório
+- **Proibido nas cenas:** `Math.random()`, `Date.now()`, `performance.now()`, `setTimeout`, `setInterval` e `requestAnimationFrame` para conduzir estado visual.
+- **Exigido no Remotion:** usar `random(seed)` (nativo do Remotion) para qualquer variação pseudoaleatória e animações puramente guiadas por `frame` via `interpolate(frame, inputRange, outputRange, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })` e `spring({ frame, fps, config })`.
+- **Exigido no HyperFrames:** toda propriedade animada (transform, opacidade, `stroke-dashoffset`, legenda ativa) deve ser função pura de `timeSec` via `window.__timelines["main"].seek(timeSec)`.
+
+### 2. Safe Zones (Zonas Seguras por Plataforma)
+- **Formato `9:16` (`1080x1920` — Reels / TikTok / YouTube Shorts):**
+  - **Topo livre:** mínimo **`15%`** (`>= 288px`) reservado para cabeçalho/status/câmera;
+  - **Base livre:** mínimo **`22%`** (`>= 422px`) reservado para descrição, áudio e barra de navegação (legendas devem ficar acima dessa faixa ou na transição segura sem colidir com a UI);
+  - **Lateral direita livre:** mínimo **`12%`** (`>= 130px`) na metade inferior/média para ícones de curtida, comentário, compartilhamento e perfil.
+- **Formato `16:9` (`1920x1080` — YouTube / LinkedIn / Apresentações):**
+  - **Title-safe:** margem mínima de **`5%`** em todos os lados (`>= 96px` horizontais e `>= 54px` verticais) para títulos, gráficos e legendas.
+
+### 3. Padrão de Entrega FFmpeg
+- **Vídeo:** codec `libx264`, pixel format `yuv420p`, qualidade `crf 18`, container MP4 com `-movflags +faststart`.
+- **Áudio:** codec `aac`, bitrate `192k`, sample rate `48000` Hz (`48kHz`), estéreo.
+- **Loudness:** normalização obrigatória via filtro `loudnorm=I=-14:TP=-1.5:LRA=11` (**`-14 LUFS`** integrados, True Peak **`-1.5 dB`**).
+
+### 4. Legendas Dinâmicas
+- **Agrupamento:** exibir **2 a 4 palavras por bloco** (sobrescrevendo com segurança o limite máximo quando necessário para leitura instantânea em mobile).
+- **Sincronia por palavra:** destaque na palavra ativa sincronizado ao JSON do Whisper (`assets/legendas/<projeto>.json`) no intervalo exato `[word.start, word.end]`.
+- **Legibilidade mobile:** alto contraste (pill escuro/claro ou contorno/sombra sólida), fonte sem serifa pesada (`700`–`800`), tamanho legível em telas de celular (`>= 48px` em `1080x1920`) e posicionamento estrito dentro das Safe Zones.
+
+---
+
 ## Execução dos 6 Passos do `/video`
 
 ### Passo 1 — Entrevista, Levantamento de Skills e `briefing.json` (`@diretor`)

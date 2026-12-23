@@ -174,17 +174,21 @@ Mapeia os pontos exatos de entrada de efeitos sonoros cruzando as indicações d
 4. **Produção ou validação do áudio da narração:**
    - **Se `narracao.modo == "edge-tts"`:** extraia exclusivamente o texto da seção `(a) Texto Limpo da Narração` de `roteiro.md` e gere `assets/audio/<projeto>.mp3` com `edge-tts` usando `voz`, `taxa` e `tom` do `briefing.json` (padrão `pt-BR-AntonioNeural` ou `pt-BR-FranciscaNeural`).
    - **Se `narracao.modo == "audio_proprio"`:** valide o arquivo original via `ffprobe` (formato/codec, duração exata, sample rate, número de canais, integridade). Se o arquivo estiver ausente, ilegível ou corrompido, pare e acione `## PRECISO DE VOCÊ` via `@diretor`. Nunca sobrescreva o arquivo original do usuário.
-5. **Medição de metadados reais (`ffprobe`):**
-   - Obtenha a duração exata em segundos, sample rate, bitrate e canais do áudio final/validado para registrar em `duration` e verificar coerência com `duracao_segundos` de `briefing.json`.
-6. **Transcrição com `word_timestamps` (`whisper`):**
-   - Execute `whisper` sobre o áudio com idioma `pt` e `word_timestamps` habilitado.
+5. **Pipeline de Pós-Processamento de Áudio via FFmpeg:**
+   - **Remoção de silêncios excessivos (ritmo dinâmico):** quando `briefing.json` indicar ritmo dinâmico/9:16 ou pausas longas indesejadas, remova silêncios acima de **`0.35s`** via filtro `silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-40dB` (antes de rodar o Whisper, garantindo que os timestamps reflitam o áudio final).
+   - **Normalização de Loudness (`-14 LUFS`):** aplique `loudnorm=I=-14:TP=-1.5:LRA=11` com saída em `48000 Hz` (`48kHz`) estéreo.
+   - **Sidechain / Ducking de trilha sonora (`-18 dB`):** quando houver trilha musical de fundo (`music_bg` em `briefing.json` / `assets/sfx/`), aplique `sidechaincompress` ou automação de ganho reduzindo a música em **`-18 dB`** durante toda a fala da narração.
+6. **Medição de metadados reais (`ffprobe`):**
+   - Obtenha a duração exata em segundos, sample rate (`48000 Hz`), bitrate e canais do áudio final/validado para registrar em `duration` e verificar coerência com `duracao_segundos` de `briefing.json`.
+7. **Transcrição com `word_timestamps` (`whisper`) e validação sem sobreposição:**
+   - Execute `whisper` sobre o áudio já pós-processado com idioma `pt` e `word_timestamps` habilitado.
    - Normalize e grave `assets/legendas/<projeto>.json` no schema da Seção 4.3 (`project`, `audio`, `language`, `duration`, `text`, `segments` com `words`, e `words` no nível raiz).
-   - Confira se todas as palavras estão dentro de `[0, duration]`, se os tempos são crescentes e se a transcrição cobre integralmente o roteiro aprovado (ajustando apenas eventuais erros pontuais de ortografia/pontuação sem distorcer timestamps e sem editar `roteiro.md`).
-7. **Mapeamento de SFX (`assets/sfx/<projeto>-sfx.json`):**
-   - Cruze cada transição (`chicote_rapido` / troca de cena), destaque e momento de impacto descrito na coluna `No quadro (Visual)` de `roteiro.md` com os timestamps reais das palavras e pausas em `assets/legendas/<projeto>.json`.
+   - **Validação estrita palavra por palavra sem sobreposição:** verifique programaticamente que para todo índice `i`: `0 <= word[i].start <= word[i].end <= duration` e `word[i].end <= word[i + 1].start` (se houver sobreposição sub-milissegundo do Whisper, ajuste `word[i].end = Math.min(word[i].end, word[i + 1].start)`). Confira também se a transcrição cobre integralmente o roteiro aprovado (ajustando apenas eventuais erros pontuais de ortografia/pontuação sem distorcer timestamps e sem editar `roteiro.md`).
+8. **Mapeamento de SFX (`assets/sfx/<projeto>-sfx.json`):**
+   - Cruze cada transição (`chicote_rapido` / troca de cena), tag `[SFX: whoosh]` / `[SFX: pop]` e momento de impacto descrito na coluna `No quadro (Visual)` de `roteiro.md` com os timestamps reais das palavras e pausas em `assets/legendas/<projeto>.json`.
    - Associe cada evento a um arquivo real existente em `assets/sfx/` (ex.: `whoosh-80s.wav`, `clique-neon.wav`, `impact-80s.wav`), respeitando `volume_sfx_db` (`-16` dB padrão de `estilo.md` ou valor personalizado em `briefing.json`).
    - Grave `assets/sfx/<projeto>-sfx.json`.
-8. **Verificação final e passagem de bastão:**
+9. **Verificação final e passagem de bastão:**
    - Valide que todos os JSONs gerados são válidos e bem formatados e que nenhum arquivo fora de `assets/audio/`, `assets/legendas/` e `assets/sfx/<projeto>-sfx.json` foi tocado.
    - Reporte ao `@diretor` o resumo dos artefatos gerados.
 

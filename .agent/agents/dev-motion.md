@@ -138,41 +138,45 @@ Todos os artefatos abaixo devem existir e estar válidos em disco antes da escri
 
 ### Etapa 3 — Implementação no Motor Escolhido
 
+> **Determinismo Obrigatório (Regra para Ambos os Motores):**
+> - **Proibido:** `Math.random()`, `Date.now()`, `performance.now()`, `setTimeout`, `setInterval`, `requestAnimationFrame` e CSS `transition`/`@keyframes` baseadas em relógio real.
+> - **Obrigatório:** toda variação pseudoaleatória deve usar `random(seed)` (Remotion) ou hash determinístico de `timeSec`; toda interpolação deve usar `interpolate(..., { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })` e `spring({ frame, fps, config })`.
+
 #### Caminho A — Remotion (`engines/remotion-studio/`)
 Referência real de scripts em `engines/remotion-studio/package.json`: `dev` (`remotion studio`), `build` (`remotion bundle`), `typecheck` (`tsc --noEmit`), `render:horizontal`, `render:vertical`. O `remotion.config.ts` já define `Config.setPublicDir("../../assets")` e `Config.setOverwriteOutput(false)`.
 
-1. **Estrutura modular:** crie `src/projects/<projeto>/` (cenas, tema resolvido, adaptador de legendas/SFX e composição principal) e registre a nova `<Composition>` em `src/Root.tsx` com `id`, `width`, `height`, `fps` e `durationInFrames = Math.ceil(duration * fps)`.
-2. **Cenas e ritmo:** mapeie cada linha da tabela `| Tempo | Cena / Narração | No quadro (Visual) |` de `roteiro.md` usando `<Sequence>` alinhados aos timestamps reais das palavras em `assets/legendas/<projeto>.json`, mantendo troca de ideia visual a cada `4-8s` (`cortes_batidas: 4`).
-3. **Animações e transições:**
-   - Utilize `spring({ frame, fps, config: { damping: 12, stiffness: 120, mass: 1 } })` (ou parâmetros do preset/personalização) para entradas elásticas determinísticas;
-   - Implemente desenho progressivo SVG com `stroke-dasharray`/`stroke-dashoffset` quando aplicável (ex.: `quadro_branco`);
-   - Implemente transições fiéis a `estilo.md`: **chicote rápido** (`chicote_rapido`, 6–10 frames com deslocamento e motion blur direcional) ou **câmera contínua** (`camera_continua`, pan/zoom suave sobre canvas amplo).
-4. **Legendas palavra por palavra:**
+1. **Componentização limpa e tokens:** crie `src/projects/<projeto>/` com separação clara entre `theme.ts` (tokens importados de `referencia-de-estilo/estilo.md` + preset do catálogo entre os **24 estilos** + overrides do `briefing.json`), `scenes/` (um componente isolado por cena, ex.: `Cena01Gancho.tsx`), `Captions.tsx` e `index.tsx`, registrando a nova `<Composition>` em `src/Root.tsx` com `id`, `width`, `height`, `fps` e `durationInFrames = Math.ceil(duration * fps)`.
+2. **Pré-carregamento de fontes:** carregue as fontes (`letras.titulo`, `letras.corpo`) via `@remotion/google-fonts` ou `delayRender()` / `document.fonts.ready` antes do primeiro frame para evitar FOUT/salto de layout no render.
+3. **Orquestração de cenas com `<Series>` / `<Sequence>`:** mapeie cada linha da tabela `| Tempo | Cena / Narração | No quadro (Visual) |` de `roteiro.md` usando `<Series>` ou `<Sequence from={...} durationInFrames={...}>` alinhados aos timestamps reais das palavras em `assets/legendas/<projeto>.json`, mantendo *pattern interrupts* visuais a cada **4–6s**.
+4. **Animações, câmera suave e suporte aos 24 estilos:**
+   - Utilize `spring({ frame, fps, config: { damping: 12, stiffness: 120, mass: 1 } })` e `interpolate` com `clamp` para entradas determinísticas;
+   - Implemente animações de câmera suave (`camera_continua`: pan/zoom interpolado continuamente via `frame` sobre canvas amplo) e cortes em chicote (`chicote_rapido`: 6–10 frames);
+   - Aplique fielmente a técnica em código (SVG filters, cel shading, halftones, glassmorphism, grid 3D, CRT scanlines, etc.) correspondente ao preset selecionado entre os **24 estilos** de `referencia-de-estilo/catalogo-estilos.md`.
+5. **Legendas dinâmicas (2 a 4 palavras por bloco):**
    - Consuma diretamente `assets/legendas/<projeto>.json` (achatando `segments[].words[]`);
-   - Agrupe em blocos de no máximo `max_palavras_por_bloco: 5` palavras (conforme `estilo.md`);
-   - Destaque a palavra ativa no intervalo `currentTime >= word.start && currentTime <= word.end` com a cor `legenda_ativa` (padrão `#2563EB`), alto contraste de texto e leve escala (`1.06`).
-5. **Áudio e SFX:**
-   - Insira a narração via `<Audio src={staticFile(audioPath.replace(/^assets\//, ""))} />` (ex.: `staticFile("audio/<projeto>.mp3")`, removendo o prefixo `"assets/"` porque `remotion.config.ts` já define `Config.setPublicDir("../../assets")`);
-   - Consuma exatamente o array `eventos[]` de `assets/sfx/<projeto>-sfx.json`: para cada `evento`, adicione `<Sequence from={Math.round(evento.tempo_seg * fps)}>` com `<Audio src={staticFile(evento.arquivo.replace(/^assets\//, ""))} volume={gainLinear} />`, convertendo `const db = evento.volume_db ?? sfxMap.volume_sfx_db` (`-16 dB` → `Math.pow(10, db / 20) ≈ 0.158`) para ganho linear.
+   - Agrupe em blocos de **2 a 4 palavras** por vez para leitura instantânea em mobile;
+   - Destaque a palavra ativa no intervalo `currentTime >= word.start && currentTime <= word.end` com `legenda_ativa` (padrão `#2563EB`), alto contraste e leve escala (`1.06`).
+6. **Áudio e SFX:**
+   - Insira a narração via `<Audio src={staticFile(audioPath.replace(/^assets\//, ""))} />` (removendo `"assets/"` porque `remotion.config.ts` já define `Config.setPublicDir("../../assets")`);
+   - Consuma exatamente `eventos[]` de `assets/sfx/<projeto>-sfx.json`: para cada `evento`, adicione `<Sequence from={Math.round(evento.tempo_seg * fps)}>` com `<Audio src={staticFile(evento.arquivo.replace(/^assets\//, ""))} volume={gainLinear} />`, convertendo `const db = evento.volume_db ?? sfxMap.volume_sfx_db` (`-16 dB` → `Math.pow(10, db / 20) ≈ 0.158`).
 
 #### Caminho B — HyperFrames (`engines/hyperframes-studio/`)
 Referência real de scripts em `engines/hyperframes-studio/package.json`: `doctor` (`hyperframes doctor`), `dev` (`hyperframes preview`), `lint` (`hyperframes lint`), `check` (`hyperframes check`), `render` (`hyperframes render ...`), além do utilitário `render_local.py`.
 
-1. **Estrutura isolada:** crie `engines/hyperframes-studio/<projeto>.html` (e subcomposições opcionais em `compositions/<projeto>/` montáveis via `data-composition-src`) com `data-composition-id="main"`, `data-start="0"`, `data-duration="<duration>"`, `data-width` (`1080` ou `1920`) e `data-height` (`1920` ou `1080`).
-2. **Timeline 100% determinística:** exponha `window.__timelines["main"]` com os métodos `duration()`, `pause()` e `seek(timeSec)`. Todo estado visual (opacidade, transformações, SVG `stroke-dashoffset`, transições, palavra ativa da legenda) deve ser função pura de `timeSec` — **nunca** use `requestAnimationFrame`, `setInterval` ou `Date.now()` para conduzir animações.
-3. **Física elástica e transições:** implemente curva de mola determinística (`springValue(t)` calibrada para `damping: 12`, `stiffness: 120`, `mass: 1`, salvo override do estilo/briefing) e transições `chicote_rapido` / `camera_continua` sincronizadas aos cortes do storyboard.
-4. **Legendas sincronizadas:** carregue ou embuta de forma sincronizada os dados exatos de `assets/legendas/<projeto>.json` (`segments[].words[]`), renderizando blocos de até `max_palavras_por_bloco: 5` palavras e alternando a classe ativa (`is-active`) exatamente em `timeSec >= word.start && timeSec <= word.end`.
-5. **Vinculação de Áudio e SFX:** referencie claramente a narração (`assets/audio/<projeto>.mp3`) e os itens de `eventos[]` de `assets/sfx/<projeto>-sfx.json` (`evento.tempo_seg`, `evento.arquivo` e `evento.volume_db ?? volume_sfx_db`, padrão `-16 dB`) em tags/metadados estruturados da composição (ex.: atributos `data-audio-src` e `data-sfx-map`) para que o preview e a pós-produção/muxing do `@qa-render` consumam a mesma fonte de verdade.
+1. **Estrutura modular e tokens:** crie `engines/hyperframes-studio/<projeto>.html` e subcomposições por cena em `compositions/<projeto>/` montáveis via `data-composition-src`, com `data-composition-id="main"`, `data-start="0"`, `data-duration="<duration>"`, `data-width` (`1080` ou `1920`) e `data-height` (`1920` ou `1080`), importando os tokens de `estilo.md` e aplicando qualquer um dos **24 estilos** de `catalogo-estilos.md`.
+2. **Pré-carregamento de fontes e timeline 100% determinística:** aguarde `document.fonts.ready` na inicialização e exponha `window.__timelines["main"]` com `duration()`, `pause()` e `seek(timeSec)`. Todo estado visual (câmera suave, opacidade, SVG `stroke-dashoffset`, transições, palavra ativa da legenda) deve ser função pura de `timeSec` — **nunca** use `Math.random()`, `requestAnimationFrame`, `setInterval`, `setTimeout`, `Date.now()` ou CSS `transition` para conduzir animações.
+3. **Física elástica e transições:** implemente curva de mola determinística (`springValue(t)` calibrada para `damping: 12`, `stiffness: 120`, `mass: 1`) e transições `chicote_rapido` / `camera_continua` sincronizadas aos cortes do storyboard.
+4. **Legendas dinâmicas (2 a 4 palavras por bloco):** carregue ou embuta os dados exatos de `assets/legendas/<projeto>.json` (`segments[].words[]`), renderizando blocos de **2 a 4 palavras** e alternando a classe ativa (`is-active`) exatamente em `timeSec >= word.start && timeSec <= word.end`.
+5. **Vinculação de Áudio e SFX:** referencie claramente a narração (`assets/audio/<projeto>.mp3`) e os itens de `eventos[]` de `assets/sfx/<projeto>-sfx.json` (`evento.tempo_seg`, `evento.arquivo` e `evento.volume_db ?? volume_sfx_db`, padrão `-16 dB`) em atributos estruturados (`data-audio-src`, `data-sfx-map`) para consumo idêntico no preview e no `@qa-render`.
 
-### Etapa 4 — Respeito Rigoroso às Safe Areas e Tipografia
-- **Formato `16:9` (`1920x1080`):**
-  - Margens laterais livres mínimas: `64px`–`96px`;
-  - Legendas em `posicao: inferior_segura` (`bottom >= 80px–96px`), largura limitada com quebra limpa (`flex-wrap`) e sem sobrepor gráficos, rodapés ou títulos;
-  - Contraste elevado entre fundo, texto principal e pill/cor de destaque da palavra ativa.
-- **Formato `9:16` (`1080x1920` — Reels/Shorts/TikTok):**
-  - Zona superior segura livre para cabeçalhos de plataforma: `>= 180px–220px`;
-  - Margem direita segura livre para ícones de curtida/comentário na metade inferior: `>= 120px`;
-  - Zona inferior segura para legendas (`posicao: inferior_segura`): `bottom >= 220px–260px`, mantendo o palco visual principal (`stage`) acima da faixa de legendas (`padding-bottom >= 320px`) para eliminar colisões e overflow.
+### Etapa 4 — Respeito Rigoroso às Safe Zones e Tipografia
+- **Formato `16:9` (`1920x1080` — YouTube / LinkedIn):**
+  - **Title-safe:** margem mínima de **`5%`** em todos os lados (`>= 96px` horizontais e `>= 54px` verticais);
+  - Legendas em `posicao: inferior_segura` (`bottom >= 80px–96px`), largura limitada com quebra limpa (`flex-wrap`) e sem sobrepor gráficos ou títulos.
+- **Formato `9:16` (`1080x1920` — Reels / Shorts / TikTok):**
+  - **Topo livre (`15%`):** mínimo **`288px`** livres para cabeçalho/status/câmera;
+  - **Lateral direita livre (`12%`):** mínimo **`130px`** livres na metade inferior/média para ícones de curtida, comentário e compartilhamento;
+  - **Base livre (`22%`):** mínimo **`422px`** livres para descrição, áudio e barra de navegação — legendas em `posicao: inferior_segura` devem ficar posicionadas logo acima dessa zona ou com `padding-bottom` seguro, mantendo o palco visual principal livre de colisões e overflow.
 
 ### Etapa 5 — Checagens Estáticas Leves (Sem Instalar Pacotes)
 Antes de encerrar o Passo 4, verifique se as dependências do motor **já estão instaladas** localmente (`node_modules` presente no diretório do motor):

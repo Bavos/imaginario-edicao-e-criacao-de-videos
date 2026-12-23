@@ -62,16 +62,17 @@ O arquivo `roteiro.md` **DEVE** seguir estritamente a estrutura abaixo com 3 blo
 1. **Metadados do Projeto:** bloco estruturado no topo contendo obrigatoriamente `projeto`, `formato`, `motor`, `duracao_alvo`, `estilo_base` e `ritmo` (além de contagem estimada de palavras, cadência em ppm e skills aplicadas).
 2. **(a) Texto Limpo da Narração:**
    - Texto pronto para síntese direta no **Edge TTS** (ou leitura limpa em gravação própria);
-   - **Proibido incluir:** rubricas técnicas, indicações entre colchetes `[pausa]`, parênteses de câmera `(zoom in)`, asteriscos de formatação (`**`, `*`), timestamps ou rótulos de cena;
+   - **Proibido incluir:** rubricas técnicas, indicações entre colchetes `[pausa]` ou `[SFX: ...]`, parênteses de câmera `(zoom in)`, asteriscos de formatação (`**`, `*`), timestamps ou rótulos de cena;
    - **Pontuação natural:** use vírgulas, pontos finais, interrogações, exclamações e parágrafos curtos para controlar a entonação e pausas naturais em português;
-   - **Calibragem de ritmo:** calcule o volume de palavras para **~130–160 palavras por minuto** (~2,2 a 2,6 palavras/seg), ajustado ao `ritmo` e ao formato definidos no `briefing.json` (ex.: ~135 ppm para explicativo calmo `16:9`; ~145 ppm para ritmo padrão `1x`; ~155–160 ppm para Reels/Shorts `9:16` dinâmicos);
+   - **Calibragem de ritmo (pt-BR):** calcule o volume de palavras para **145 a 165 palavras por minuto** (~2,4 a 2,75 palavras/seg), ajustado ao `ritmo` e ao formato definidos no `briefing.json` (ex.: ~145 ppm para explicativo didático `16:9`; ~155 ppm para ritmo padrão dinâmico; ~165 ppm para Reels/Shorts/TikTok `9:16` de alta energia);
+   - **Estrutura narrativa obrigatória (5 atos):** estruture toda história na sequência **Gancho (0–3s)** → **Problema / Contexto** → **Desenvolvimento** → **Clímax** → **CTA (Chamada para Ação)**;
    - **Correspondência 1:1:** cada frase do texto limpo deve corresponder exatamente (na mesma ordem e redação) aos trechos distribuídos na coluna `Cena / Narração` da tabela de storyboard.
 3. **(b) Tabela de Storyboard:**
    - Deve usar **exatamente** o cabeçalho:
      `| Tempo | Cena / Narração | No quadro (Visual) |`
-   - **Coluna `Tempo`:** intervalos contínuos em `MM:SS - MM:SS` (ex.: `00:00 - 00:05`), respeitando a troca de ideia a cada **4 a 8 segundos** (`troca_de_ideia_seg`) e totalizando `duracao_alvo`.
-   - **Coluna `Cena / Narração`:** rótulo da cena (`Cena 01 — Gancho:`) seguido do trecho exato do Texto Limpo da Narração correspondente àquele intervalo.
-   - **Coluna `No quadro (Visual)`:** descreve elementos visuais fiéis ao preset de `estilo.md` / `catalogo-estilos.md`, safe areas do formato (`16:9` ou `9:16`), paleta/tipografia de destaque, **sugestões de transições** (`chicote_rapido` / `camera_continua`), **destaques** (cor, animação `spring`, sublinhado, número-chave) e **sugestões de SFX** (`whoosh`, `clique_baixo`, `impact`) — **sempre isolados nesta coluna, sem poluir o Texto Limpo da Narração**.
+   - **Coluna `Tempo`:** intervalos contínuos em `MM:SS - MM:SS` (ex.: `00:00 - 00:05`), aplicando **pattern interrupts** (mudança visual, troca de ângulo, zoom, card ou elemento novo) obrigatoriamente a cada **4 a 6 segundos** (`[PATTERN INTERRUPT]`) e totalizando `duracao_alvo`.
+   - **Coluna `Cena / Narração`:** rótulo da cena com o ato narrativo (`Cena 01 — Gancho (0–3s):`, `Cena 02 — Problema/Contexto:`, `Cena 03 — Desenvolvimento:`, `Cena 04 — Clímax:`, `Cena 05 — CTA:`) seguido do trecho exato do Texto Limpo da Narração correspondente àquele intervalo.
+   - **Coluna `No quadro (Visual)`:** descreve elementos visuais fiéis ao preset de `estilo.md` / `catalogo-estilos.md`, safe areas da plataforma (`16:9` ou `9:16`), paleta/tipografia de destaque, **marcação de pattern interrupt** a cada 4–6s, **sugestões de transições** (`chicote_rapido` / `camera_continua`), **destaques** (cor, animação `spring`, sublinhado, número-chave) e **sugestões explícitas de SFX no roteiro** usando tags padronizadas como `[SFX: whoosh]`, `[SFX: pop]`, `[SFX: clique]` ou `[SFX: impact]` — **sempre isolados nesta coluna, sem poluir o Texto Limpo da Narração**.
 
 #### Modelo estrutural obrigatório de `roteiro.md`
 
@@ -80,19 +81,21 @@ O arquivo `roteiro.md` **DEVE** seguir estritamente a estrutura abaixo com 3 blo
 
 ## Metadados do Projeto
 - **projeto:** `<projeto>`
+- **plataforma_destino:** `youtube` | `tiktok` | `reels` | `linkedin`
 - **formato:** `16:9 (1920x1080)` ou `9:16 (1080x1920)`
 - **motor:** `remotion` ou `hyperframes`
 - **duracao_alvo:** `60s`
 - **estilo_base:** `quadro_branco`
-- **ritmo:** `1x (troca de ideia a cada 4-8s; cortes a cada 4 batidas; corte principal: chicote_rapido)`
-- **narracao_calibragem:** `~145 palavras/min (~145 palavras totais)`
+- **ritmo:** `1x (pattern interrupt a cada 4-6s; cortes a cada 4 batidas; corte principal: chicote_rapido)`
+- **narracao_calibragem:** `~155 palavras/min (~155 palavras totais, calculado para pt-BR)`
+- **estrutura_narrativa:** `Gancho (0-3s) → Problema/Contexto → Desenvolvimento → Clímax → CTA`
 - **skills_aplicadas:** `<lista de skills instaladas utilizadas ou "procedimento padrão">`
 
 ---
 
 ## (a) Texto Limpo da Narração
 
-<!-- Pronto para síntese direta no Edge TTS: sem rubricas, sem marcas de cena, sem formatação Markdown no corpo falado. -->
+<!-- Pronto para síntese direta no Edge TTS: sem rubricas, sem tags [SFX: ...], sem marcas de cena, sem formatação Markdown no corpo falado. -->
 
 Texto corrido em português natural, com pontuação clara para respiração e ritmo.
 
@@ -104,8 +107,8 @@ Segundo parágrafo dando continuidade à narrativa, mantendo correspondência ex
 
 | Tempo | Cena / Narração | No quadro (Visual) |
 | :--- | :--- | :--- |
-| `00:00 - 00:05` | **Cena 01 — Gancho:** Texto exato correspondente ao primeiro trecho da narração. | Fundo `#F5F5F0` em estilo `quadro_branco`. Título em `Caveat` desenhado com `stroke-dashoffset` e entrada `spring`; palavra-chave sublinhada em `#E63946`. Safe area inferior livre para legenda. **Destaque:** círculo vermelho no conceito principal. **SFX:** `clique_baixo` na entrada do título. **Transição de saída:** `chicote_rapido` + **SFX:** `whoosh`. |
-| `00:05 - 00:11` | **Cena 02 — Desenvolvimento:** Texto exato correspondente ao segundo trecho da narração. | Câmera desliza (`camera_continua`) revelando diagrama em 3 passos com traço `#1A1A1A`. Ícones entram em cascata com mola elástica. **Destaque:** badge numérico em `#E63946`. **SFX:** `clique_baixo` em cada passo. **Transição de saída:** `chicote_rapido` + **SFX:** `whoosh`. |
+| `00:00 - 00:04` | **Cena 01 — Gancho:** Texto exato correspondente ao primeiro trecho da narração. | Fundo `#F5F5F0` em estilo `quadro_branco`. Título em `Caveat` desenhado com `stroke-dashoffset` e entrada `spring`; palavra-chave sublinhada em `#E63946`. Safe area respeitada. **Destaque:** círculo vermelho no conceito principal. `[SFX: pop]` na entrada do título. **Transição de saída:** `chicote_rapido` + `[SFX: whoosh]`. |
+| `00:04 - 00:09` | **Cena 02 — Problema/Contexto:** Texto exato correspondente ao segundo trecho da narração. | **[PATTERN INTERRUPT]** Câmera desliza (`camera_continua`) revelando diagrama em 3 passos com traço `#1A1A1A`. Ícones entram em cascata com mola elástica. **Destaque:** badge numérico em `#E63946`. `[SFX: pop]` em cada passo. **Transição de saída:** `chicote_rapido` + `[SFX: whoosh]`. |
 ```
 
 ---
@@ -117,19 +120,19 @@ Segundo parágrafo dando continuidade à narrativa, mantendo correspondência ex
    - Confirme que `briefing.json` existe e possui todos os campos obrigatórios. Se estiver ausente ou incompleto, **pare** e dispare `## PRECISO DE VOCÊ` via `@diretor`.
    - Verifique se `roteiro.md` já existe em disco. Se já existir com conteúdo/edições manuais e você **não** estiver executando uma revisão expressamente autorizada pelo usuário no Passo 2, **pare** e dispare `## PRECISO DE VOCÊ` via `@diretor`.
 3. **Carregar direção de arte:** leia `referencia-de-estilo/estilo.md` e a entrada do preset escolhido em `referencia-de-estilo/catalogo-estilos.md`.
-4. **Calcular orçamento de tempo e palavras:**
-   - Defina o alvo de palavras por minuto entre `130` e `160` ppm coerente com `personalizacao.ritmo.velocidade` e `formato.proporcao`.
-   - Calcule `palavras_alvo = Math.round((duracao_segundos / 60) * wpm_alvo)`.
-   - Planeje blocos de cena de `4` a `8` segundos (gancho forte nos primeiros 3–5s, desenvolvimento em blocos visuais claros, fechamento/CTA).
+4. **Calcular orçamento automático de tempo e palavras (pt-BR):**
+   - Defina o alvo de palavras por minuto entre **`145` e `165` ppm** coerente com `personalizacao.ritmo.velocidade`, `plataforma_destino` e `formato.proporcao` (`145` ppm explicativo 16:9; `155` ppm padrão; `165` ppm Reels/Shorts/TikTok 9:16).
+   - Calcule `palavras_alvo = Math.round((duracao_segundos / 60) * wpm_alvo)` e `duracao_estimada_seg = Math.round((total_palavras / wpm_alvo) * 60)`.
+   - Estruture nos **5 atos narrativos** (**Gancho 0–3s → Problema/Contexto → Desenvolvimento → Clímax → CTA**) com blocos visuais de **`4` a `6` segundos** (*pattern interrupts* contínuos para retenção).
 5. **Redigir `roteiro.md`:**
    - Escreva os **Metadados do Projeto** completos;
-   - Redija **(a) Texto Limpo da Narração** (zero rubricas técnicas, pontuação orgânica, dentro da janela de 130–160 ppm);
-   - Construa **(b) Tabela de Storyboard** no formato exato `| Tempo | Cena / Narração | No quadro (Visual) |`, garantindo que a soma das falas nas linhas coincida literalmente com o texto limpo da seção `(a)` e que todas as marcações de transições, destaques e SFX fiquem restritas à coluna `No quadro (Visual)`.
+   - Redija **(a) Texto Limpo da Narração** (zero rubricas técnicas, pontuação orgânica, dentro da janela de `145–165` ppm);
+   - Construa **(b) Tabela de Storyboard** no formato exato `| Tempo | Cena / Narração | No quadro (Visual) |`, garantindo que a soma das falas nas linhas coincida literalmente com o texto limpo da seção `(a)` e que todas as marcações de *pattern interrupts*, transições, destaques e tags `[SFX: whoosh]` / `[SFX: pop]` fiquem restritas à coluna `No quadro (Visual)`.
 6. **Auditoria interna antes de gravar:**
-   - Confirmar ausência total de rubricas técnicas ou marcações Markdown na seção `(a)`;
-   - Confirmar cabeçalho exato da tabela na seção `(b)`;
+   - Confirmar ausência total de rubricas técnicas, tags `[SFX: ...]` ou marcações Markdown na seção `(a)`;
+   - Confirmar cabeçalho exato da tabela na seção `(b)` e presença dos 5 atos narrativos com *pattern interrupts* a cada 4–6s;
    - Confirmar aderência ao estilo visual e ao motor (`Remotion` vs `HyperFrames`) definidos em `briefing.json`;
-   - Confirmar duração coerente com `duracao_segundos`.
+   - Confirmar duração calculada (`145–165` ppm) coerente com `duracao_segundos`.
 7. **Gravar e reportar:** grave `roteiro.md` na raiz do projeto atual e devolva o bastão exclusivamente ao `@diretor`.
 8. **Ciclo de revisão (quando solicitado no Passo 2):** caso o usuário solicite ajustes via `@diretor`, aplique as correções mantendo a sincronia literal entre `(a)` e `(b)`, atualize `roteiro.md` e devolva novamente ao `@diretor`.
 

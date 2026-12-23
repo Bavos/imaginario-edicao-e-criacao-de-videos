@@ -1,177 +1,445 @@
-# Catálogo Técnico de Estilos Visuais — `meu-estudio`
+# Catálogo Técnico de Estilos Visuais (24 Presets) — `meu-estudio`
 
-Referência de implementação em código (Remotion e HyperFrames) para todos os presets visuais suportados pelo estúdio. Cada entrada especifica **paleta de cores**, **traço/SVG/CSS**, **tipografia** e **tipo de movimento**.
+Referência completa de implementação em código (**Remotion** e **HyperFrames**) para os **24 presets visuais profissionais** suportados pelo estúdio, organizados em **4 categorias**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec` e `random(seed)`), **Técnica em Código (CSS/SVG/Canvas/Filter)** e **Melhor uso**.
 
 ---
 
-## 1. Quadro Branco (Whiteboard)
+## Categoria A — Explicativo & Técnico (6 estilos)
+
+### 1. Quadro Branco (Whiteboard)
 - **Identificador (`estilo_base`)**: `quadro_branco`
-- **Paleta de cores**:
-  - Fundo: `#F5F5F0` (papel off-white com granulação sutil)
+- **Paleta (Hex)**:
+  - Fundo: `#F5F5F0` (papel off-white fosco)
   - Primário (tinta): `#1A1A1A`
-  - Secundário (rascunho/grade): `#D8D6CE`
-  - Destaque: `#E63946` (marcador vermelho) e `#2563EB` (marcador azul/legenda ativa)
-- **Traço / SVG / CSS**:
-  - Contornos SVG com `stroke: #1A1A1A`, `stroke-width: 3` a `4`, `stroke-linecap: "round"`, `stroke-linejoin: "round"`, `fill: "none"`.
-  - Textura orgânica opcional via filtro SVG `<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" />` + `<feDisplacementMap scale="1.5" />` para aspecto de traço manual.
-  - Desenho progressivo via `stroke-dasharray` e `stroke-dashoffset` interpolado de `length` até `0`.
+  - Secundário (grade/rascunho): `#D8D6CE`
+  - Destaque: `#E63946` (marcador vermelho) e `#2563EB` (marcador azul / legenda ativa)
 - **Tipografia**:
-  - Título: `"Caveat"` (700) ou sans-serif bold (`"Plus Jakarta Sans"` 800)
+  - Título: `"Caveat"` (700) ou `"Plus Jakarta Sans"` (800)
   - Corpo: `"Inter"` (500)
-- **Movimento**:
-  - Entradas com mola (`spring({ damping: 12, stiffness: 120 })`).
-  - Câmera 2D contínua (`translate3d` + `scale`) passeando por um canvas amplo, ou cortes em chicote rápido (`whip-pan` de 6–8 frames com leve `filter: blur()`).
+- **Física/Movimento**:
+  - Entradas com mola (`spring({ frame, fps, config: { damping: 12, stiffness: 120, mass: 1 } })`).
+  - Câmera 2D contínua (`translate3d` + `scale`) passeando por canvas amplo, ou cortes em chicote rápido (`chicote_rapido`, 6–8 frames).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Contornos SVG com `stroke: #1A1A1A`, `stroke-width: 3`–`4`, `stroke-linecap: "round"`, `fill: "none"`.
+  - Desenho progressivo via `stroke-dasharray` e `stroke-dashoffset` interpolado com `clamp` de `length` até `0`.
+  - Textura orgânica sutil com `<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" />` + `<feDisplacementMap scale="1.5" />`.
+- **Melhor uso**: Vídeos educacionais, explicação de conceitos passo a passo, aulas e storytelling didático no YouTube (`16:9`).
 
 ---
 
-## 2. Isométrico
+### 2. Planta Técnica (Blueprint / CAD)
+- **Identificador (`estilo_base`)**: `planta_tecnica`
+- **Paleta (Hex)**:
+  - Fundo: `#0A2463` (azul cobalto profundo)
+  - Grade/Subgrade: `#1E3A8A` e `#1D4ED8`
+  - Primário (linhas CAD): `#E0F2FE` (branco-azulado técnico)
+  - Destaque (cotas/alertas): `#38BDF8` (ciano) e `#FACC15` (amarelo engenharia)
+- **Tipografia**:
+  - Título: `"Space Grotesk"` ou `"Rajdhani"` (700, caixa alta, tracking `0.06em`)
+  - Corpo / cotas: `"JetBrains Mono"` (500, `font-variant-numeric: tabular-nums`)
+- **Física/Movimento**:
+  - Traçado técnico preciso com desaceleração linear/exponencial (`interpolate(..., { extrapolateRight: 'clamp' })`), sem quiques exagerados.
+  - Varredura de régua/eixo XY e zoom-in cirúrgico em nós estruturais.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Grade milimetrada em CSS com `background-image: linear-gradient(rgba(224,242,254,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(224,242,254,0.08) 1px, transparent 1px)` em múltiplos de `20px` e `100px`.
+  - Linhas de cota SVG com `stroke-dasharray: 6 4`, marcadores `<marker>` de seta técnica e desenho progressivo via `stroke-dashoffset`.
+- **Melhor uso**: Arquitetura de sistemas, engenharia, diagramas de infraestrutura, tutoriais técnicos e análises de hardware/software.
+
+---
+
+### 3. Isométrico 2.5D
 - **Identificador (`estilo_base`)**: `isometrico`
-- **Paleta de cores**:
+- **Paleta (Hex)**:
   - Fundo: `#EEF2F7` (claro técnico) ou `#0F172A` (dark mode arquitetônico)
-  - Primário (face topo): `#FFFFFF` / `#38BDF8`
-  - Secundário (face esquerda/direita): `#CBD5E1` / `#94A3B8` (luz vindo de 45° superior esquerdo)
+  - Face topo: `#FFFFFF` / `#38BDF8`
+  - Faces laterais (esquerda/direita): `#CBD5E1` / `#94A3B8` (luz a 45° superior esquerdo)
   - Destaque: `#6366F1` (índigo) e `#F59E0B` (âmbar)
-- **Traço / SVG / CSS**:
-  - Projeção isométrica em CSS (`transform: rotateX(60deg) rotateZ(-45deg)`) ou vetores SVG em grade de `30°` (`cos(30°) = 0.866`, `sin(30°) = 0.5`).
-  - Três tons fixos por bloco sólido (topo mais claro, lateral esquerda média, lateral direita sombreada) + `stroke-width: 1.5` nítido.
-  - Sombra projetada suave no plano base (`filter: drop-shadow(0 18px 20px rgba(15, 23, 42, 0.14))`).
 - **Tipografia**:
   - Título: `"Space Grotesk"` ou `"Plus Jakarta Sans"` (700)
-  - Corpo / labels técnicos: `"Inter"` (500) e `"JetBrains Mono"` para métricas
-- **Movimento**:
-  - Construção modular em cascata (stagger de 3–5 frames): blocos descem no eixo Z (`translateY` de `-40px` a `0`) com `spring({ damping: 16, stiffness: 140 })`.
-  - Flutuação sutil contínua (`Math.sin(frame / 20) * 4px`) em ícones ou nós destacados.
+  - Corpo / métricas: `"Inter"` (500) e `"JetBrains Mono"` (500)
+- **Física/Movimento**:
+  - Construção modular em cascata (stagger determinístico de 3–5 frames): blocos descem no eixo Z (`translateY` de `-40px` a `0`) com `spring({ damping: 16, stiffness: 140 })`.
+  - Flutuação senoidal determinística (`Math.sin(frame / 20) * 4px`) em nós elevados.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Projeção isométrica em CSS (`transform: rotateX(60deg) rotateZ(-45deg)`) ou vetores SVG em grade de `30°` (`cos(30°) = 0.866`, `sin(30°) = 0.5`).
+  - Três tons fixos por bloco sólido + `filter: drop-shadow(0 18px 20px rgba(15, 23, 42, 0.14))`.
+- **Melhor uso**: Fluxos de dados em nuvem, arquitetura de microsserviços, logística, cadeias produtivas e comparativos de infraestrutura.
 
 ---
 
-## 3. Papel Recortado (Papercut)
+### 4. Desmontado (Exploded View / Engenharia)
+- **Identificador (`estilo_base`)**: `desmontado`
+- **Paleta (Hex)**:
+  - Fundo: `#F8FAFC` (estúdio limpo) ou `#111827` (cinza grafite)
+  - Primário (peças): `#1E293B` / `#E2E8F0`
+  - Secundário (eixos/linhas guia): `#94A3B8`
+  - Destaque (componente ativo): `#F97316` (laranja industrial) e `#0EA5E9` (azul ciano)
+- **Tipografia**:
+  - Título: `"Plus Jakarta Sans"` (800)
+  - Rótulos / callouts: `"JetBrains Mono"` (600, caixa alta)
+- **Física/Movimento**:
+  - Expansão axial sincronizada: camadas se afastam ao longo de vetores diagonais (`translate3d(dx * p, dy * p, 0)`) com `spring({ damping: 18, stiffness: 110 })`, seguida de destaque sequencial de cada peça.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Camadas empilhadas com `perspective(1200px)` + `transform-style: preserve-3d`.
+  - Linhas tracejadas de alinhamento (`stroke-dasharray: 4 4`) conectando cada peça à sua posição de montagem + callouts numerados com `stroke-dashoffset`.
+- **Melhor uso**: Demonstração de produtos, anatomia de hardware/software, decomposição de camadas (camadas de segurança, stack de IA).
+
+---
+
+### 5. Infográfico Editorial (Estilo Vox / Kurzgesagt)
+- **Identificador (`estilo_base`)**: `infografico_editorial`
+- **Paleta (Hex)**:
+  - Fundo: `#FFFDF7` (creme editorial) ou `#0D1B2A` (azul noturno profundo)
+  - Primário: `#1B263B` / `#F8FAFC`
+  - Destaques harmônicos: `#FF595E` (coral), `#FFCA3A` (amarelo), `#8AC926` (verde), `#1982C4` (azul)
+- **Tipografia**:
+  - Título: `"Outfit"` ou `"Plus Jakarta Sans"` (800, tracking `-0.02em`)
+  - Corpo / dados: `"Inter"` (500/600) e `"JetBrains Mono"` para eixos
+- **Física/Movimento**:
+  - Morphing suave de gráficos (barras, linhas, pizza), contadores numéricos interpolados com `clamp` e entradas com `spring({ damping: 14, stiffness: 130 })`.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Vetores flat geométricos com bordas arredondadas (`rx`, `ry`), sombras suaves por gradiente linear (`<linearGradient>`) e gráficos SVG animados via `stroke-dashoffset` e `scaleY` ancorado na base (`transform-origin: bottom`).
+- **Melhor uso**: Vídeo-ensaios, jornalismo de dados, ciência, economia e storytelling explicativo de alta retenção.
+
+---
+
+### 6. Lousa Escolar (Chalkboard)
+- **Identificador (`estilo_base`)**: `lousa_escolar`
+- **Paleta (Hex)**:
+  - Fundo: `#1B3022` (verde-musgo lousa) ou `#1C1F24` (ardósia escura)
+  - Giz principal: `#F1F5F9`
+  - Giz colorido: `#FDE047` (amarelo), `#FCA5A5` (rosa giz), `#7DD3FC` (azul giz)
+- **Tipografia**:
+  - Título: `"Fredericka the Great"` ou `"Caveat"` (700)
+  - Corpo: `"Patrick Hand"` ou `"Inter"` (500)
+- **Física/Movimento**:
+  - Desenho à mão livre em ritmo didático (`stroke-dashoffset`), sublinhados duplos e apagamento por varredura horizontal (`clip-path: inset(...)`).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Textura de pó de giz no fundo via `<feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" />` com baixa opacidade (`0.08`).
+  - Traços SVG com `<feTurbulence baseFrequency="0.08" />` + `<feDisplacementMap scale="2.2" />` para simular porosidade do giz na lousa.
+- **Melhor uso**: Aulas rápidas, matemática, finanças pessoais, física e explicações estilo professor particular.
+
+---
+
+## Categoria B — Arte & Ilustração (6 estilos)
+
+### 7. Papel Recortado (Papercut / Camadas com Sombra)
 - **Identificador (`estilo_base`)**: `papel_recortado`
-- **Paleta de cores**:
+- **Paleta (Hex)**:
   - Fundo: `#FAF3E0` (papel creme)
   - Camadas de papel: `#E76F51` (terracota), `#2A9D8F` (verde-petróleo), `#E9C46A` (mostarda), `#264653` (azul profundo)
-  - Primário (texto): `#1F2933`
-- **Traço / SVG / CSS**:
-  - Sem contorno preto (`stroke: none`); profundidade construída exclusivamente por sobreposição de camadas (`z-index`) e sombras múltiplas.
-  - Sombra de espessura de papel: `filter: drop-shadow(0 4px 6px rgba(0,0,0,0.16)) drop-shadow(0 12px 24px rgba(0,0,0,0.12))`.
-  - Textura de fibra de papel via overlay SVG noise (`opacity: 0.06`, `mix-blend-mode: multiply`) e borda interna clara (`inset 0 1px 0 rgba(255,255,255,0.45)`).
+  - Texto primário: `#1F2933`
 - **Tipografia**:
-  - Título: `"Fraunces"` ou `"Outfit"` (800, formas arredondadas e expressivas)
+  - Título: `"Fraunces"` ou `"Outfit"` (800)
   - Corpo: `"DM Sans"` ou `"Inter"` (500)
-- **Movimento**:
-  - Efeito paralaxe entre camadas (`translateX/Y` em velocidades proporcionais à profundidade).
+- **Física/Movimento**:
+  - Paralaxe determinística entre camadas (`translateX/Y` proporcional ao `z-index`).
   - Entrada tipo pop-up de livro infantil (`rotateX` / `scale` partindo da base com `spring({ damping: 14, stiffness: 110 })`).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Sem contorno preto (`stroke: none`); profundidade exclusivamente por camadas e `filter: drop-shadow(0 4px 6px rgba(0,0,0,0.16)) drop-shadow(0 12px 24px rgba(0,0,0,0.12))`.
+  - Fibra de papel via overlay SVG noise (`opacity: 0.06`, `mix-blend-mode: multiply`) + borda clara (`inset 0 1px 0 rgba(255,255,255,0.45)`).
+- **Melhor uso**: Storytelling institucional, marcas sustentáveis, fábulas, cultura e narrativas humanizadas.
 
 ---
 
-## 4. Nanquim
+### 8. Nanquim (Sumi-e / Traço Orgânico)
 - **Identificador (`estilo_base`)**: `nanquim`
-- **Paleta de cores**:
-  - Fundo: `#F4EFE6` (papel arroz / pergaminho claro)
-  - Primário (tinta sumi-e): `#111111` e lavagens em `#3A3A3A` / `#7A7A7A`
+- **Paleta (Hex)**:
+  - Fundo: `#F4EFE6` (papel arroz)
+  - Tinta principal: `#111111` e lavagens `#3A3A3A` / `#7A7A7A`
   - Destaque (selo hanko): `#C1121F` (vermelho vermelhão)
-- **Traço / SVG / CSS**:
-  - Traços SVG de espessura variável (pinceladas caligráficas como `<path>` preenchidos, em vez de stroke uniforme).
-  - Filtros SVG combinando `<feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" />` + `<feDisplacementMap scale="4" />` para bordas borradas/secas de pincel.
-  - Manchas de aguada com `radial-gradient` irregular e `mix-blend-mode: multiply`.
 - **Tipografia**:
-  - Título: `"Shippori Mincho"` ou `"Playfair Display"` (700/800, serifada de alto contraste)
+  - Título: `"Shippori Mincho"` ou `"Playfair Display"` (700/800)
   - Corpo: `"Noto Serif"` ou `"Inter"` (400/500)
-- **Movimento**:
-  - Revelação fluida por máscara (`clip-path` / `<mask>` SVG imitando pincelada contínua) usando easing desacelerado (`cubic-bezier(0.22, 1, 0.36, 1)`).
-  - Sem quiques abruptos; pausas dramáticas (respiro de 8–12 frames) seguidas de golpes rápidos de tinta.
+- **Física/Movimento**:
+  - Revelação fluida por máscara (`clip-path` / `<mask>` SVG) com desaceleração orgânica (`Easing.bezier(0.22, 1, 0.36, 1)`).
+  - Pausas dramáticas de 8–12 frames seguidas de golpes rápidos de pincel.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Pinceladas caligráficas como `<path>` preenchidos com espessura variável.
+  - Filtro SVG `<feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" />` + `<feDisplacementMap scale="4" />` + manchas de aguada com `radial-gradient` e `mix-blend-mode: multiply`.
+- **Melhor uso**: Filosofia, história, artes marciais, documentários reflexivos e narrativas poéticas.
 
 ---
 
-## 5. Anime Anos 80
-- **Identificador (`estilo_base`)**: `anime_anos_80`
-- **Paleta de cores**:
-  - Fundo (céu noturno/neoclássico): `#120D26` a `#2B194D`
-  - Primário (highlights/cel): `#F8F4E3`
-  - Destaques: `#FF3B7F` (magenta neon), `#00E5FF` (ciano elétrico), `#FFB703` (dourado retrô)
-  - Sombras cel: `#1E1B3A` (nunca preto puro)
-- **Traço / SVG / CSS**:
-  - Lineart fino escuro (`#1A102B`, `stroke-width: 1.5`–`2`) com **cel shading** rígido (2 níveis de sombra sem gradiente suave).
-  - Pós-processamento retrô em CSS/SVG: leve bloom (`drop-shadow(0 0 12px rgba(255,59,127,0.55))`), aberração cromática sutil (`text-shadow: -1.5px 0 #00E5FF, 1.5px 0 #FF3B7F`), linhas de velocidade radiais (speedlines) e granulação de película 35mm (`opacity: 0.08`).
-- **Tipografia**:
-  - Título: `"Chakra Petch"` ou `"Barlow Condensed"` (800, itálico, caixa alta, com contorno escuro e sombra dura deslocada)
-  - Corpo: `"Inter"` ou `"Plus Jakarta Sans"` (600, caixa limpa com borda fina)
-- **Movimento**:
-  - Animação em "twos" (quantização opcional a `12fps`/`15fps` em ilustrações para cadência clássica de cel animation), contrastada com câmera suave a `30fps`.
-  - Impact frames curtos (1–2 frames de alto contraste/flash branco) e zoom-in dramático (`scale: 1 -> 1.12`) em momentos de clímax.
-
----
-
-## 6. Vitral
+### 9. Vitral (Stained Glass)
 - **Identificador (`estilo_base`)**: `vitral`
-- **Paleta de cores**:
-  - Fundo / chumbo estrutural: `#141418`
-  - Vidros translúcidos (joias): `#1D4ED8` (safira), `#DC2626` (rubi), `#D97706` (âmbar), `#059669` (esmeralda), `#7C3AED` (ametista)
-  - Luz incidente: `#FEF3C7` (dourado suave)
-- **Traço / SVG / CSS**:
-  - Divisão da cena em células geométricas/orgânicas (Voronoi ou arcos góticos) separadas por linhas espessas de chumbo (`stroke: #141418`, `stroke-width: 5`–`8`).
-  - Cada peça usa `linear-gradient`/`radial-gradient` translúcido interno + textura sutil de vidro martelado (`feTurbulence` + `feSpecularLighting` ou overlay suave).
-  - Feixes de luz atravessando o quadro via `mix-blend-mode: screen` e `opacity: 0.25`.
+- **Paleta (Hex)**:
+  - Chumbo estrutural: `#141418`
+  - Vidros translúcidos: `#1D4ED8` (safira), `#DC2626` (rubi), `#D97706` (âmbar), `#059669` (esmeralda), `#7C3AED` (ametista)
+  - Luz incidente: `#FEF3C7`
 - **Tipografia**:
   - Título: `"Cinzel"` ou `"Playfair Display"` (700, tracking `0.06em`)
-  - Corpo: `"Inter"` ou `"Lora"` (500, sempre dentro de medalhões/placas escuras com borda dourada `#D97706` para legibilidade)
-- **Movimento**:
-  - Acendimento progressivo de painéis (iluminação traseira subindo `brightness(0.4)` -> `brightness(1.15)` em sequência).
-  - Varredura lenta de raios solares cruzando o vitral (`translateX` lento em easing linear/senoidal).
+  - Corpo: `"Inter"` ou `"Lora"` (500, dentro de medalhões escuros com borda `#D97706`)
+- **Física/Movimento**:
+  - Acendimento sequencial de painéis (`brightness(0.4)` → `brightness(1.15)`).
+  - Varredura lenta de raios solares cruzando o quadro via `translateX` interpolado.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Células Voronoi/arcos góticos separadas por `stroke: #141418`, `stroke-width: 5`–`8`.
+  - Gradientes translúcidos internos + feixes de luz em `mix-blend-mode: screen` (`opacity: 0.25`).
+- **Melhor uso**: Mitologia, lore de jogos, arte sacra/medieval, lançamentos épicos e intros cinematográficas.
 
 ---
 
-## 7. Polígonos (Low Poly)
-- **Identificador (`estilo_base`)**: `poligonos`
-- **Paleta de cores**:
-  - Fundo: `#0B132B` (escuro geométrico) ou `#F1F5F9` (claro editorial)
-  - Facetas primárias: escala monocromática ou análoga com 5–6 degraus de luminosidade (`#3A506B`, `#5BC0BE`, `#6FFFE9`)
-  - Destaque: `#FF6B6B` (coral geométrico) ou `#FACC15` (amarelo vivo)
-- **Traço / SVG / CSS**:
-  - Malhas de `<polygon>` triangulares trianguladas (Delaunay) com preenchimento plano (`flat shading`) e `shape-rendering: "crispEdges"` (ou `stroke` da mesma cor com `0.5px` para evitar frestas subpixel).
-  - Cartões e containers com `clip-path: polygon(...)` em cantos chanfrados (ângulos de `45°`).
+### 10. Tinta a Óleo / Pincelada Texturizada
+- **Identificador (`estilo_base`)**: `tinta_oleo`
+- **Paleta (Hex)**:
+  - Fundo tela: `#231F20` ou `#EDE0D4`
+  - Pigmentos ricos: `#9B2226` (carmim), `#CA6702` (ocre), `#005F73` (azul prússia), `#E9D8A6` (creme luz)
 - **Tipografia**:
-  - Título: `"Syne"` ou `"Montserrat"` (800, geométrica)
-  - Corpo: `"Inter"` (500)
-- **Movimento**:
-  - Montagem por triangulação: facetas entram rotacionando/escalando do centro (`scale(0) rotate(18deg)` -> `scale(1) rotate(0)`) com stagger rápido e `spring({ damping: 15, stiffness: 160 })`.
-  - Cintilação angular sutil de luz trocando levemente a luminosidade de facetas vizinhas.
+  - Título: `"Cormorant Garamond"` ou `"Playfair Display"` (700, itálico expressivo)
+  - Corpo: `"Lora"` ou `"Inter"` (500)
+- **Física/Movimento**:
+  - Transições lentas e majestosas (cross-dissolve pictórico, `pan` suave de 2%–5% em imagens/camadas com `clamp`).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Textura de tela de linho + relevo de impasto simulado com `<feTurbulence baseFrequency="0.04" numOctaves="3" />` + `<feSpecularLighting lighting-color="#FFF8E7" specularExponent="20">` e `contrast(1.12) saturate(1.18)`.
+- **Melhor uso**: Biografias, história da arte, storytelling clássico, marca pessoal de luxo e ensaios culturais.
 
 ---
 
-## 8. Holograma
+### 11. Anime Anos 80 / Retro Cel-Shading
+- **Identificador (`estilo_base`)**: `anime_anos_80`
+- **Paleta (Hex)**:
+  - Fundo noturno: `#120D26` a `#2B194D`
+  - Highlights cel: `#F8F4E3`
+  - Destaques: `#FF3B7F` (magenta neon), `#00E5FF` (ciano elétrico), `#FFB703` (dourado retrô)
+  - Sombras cel: `#1E1B3A`
+- **Tipografia**:
+  - Título: `"Chakra Petch"` ou `"Barlow Condensed"` (800, itálico, caixa alta, contorno escuro)
+  - Corpo: `"Inter"` ou `"Plus Jakarta Sans"` (600)
+- **Física/Movimento**:
+  - Animação em "twos" (quantização determinística `Math.floor(frame / 2) * 2` a `12fps`/`15fps` para ilustrações) sobre câmera a `30fps`.
+  - Impact frames curtos (1–2 frames de flash) e zoom-in dramático (`scale: 1 -> 1.12`).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Lineart `#1A102B` (`stroke-width: 1.5`–`2`) + cel shading rígido em 2 níveis.
+  - Bloom (`drop-shadow(0 0 12px rgba(255,59,127,0.55))`), aberração cromática (`text-shadow: -1.5px 0 #00E5FF, 1.5px 0 #FF3B7F`), speedlines radiais SVG e grão 35mm (`opacity: 0.08`).
+- **Melhor uso**: Cultura pop, games, tecnologia nostálgica, músicas/trailers e ganchos virais de alta energia.
+
+---
+
+### 12. HQ / Quadrinhos Pop Art (Halftone)
+- **Identificador (`estilo_base`)**: `hq_pop_art`
+- **Paleta (Hex)**:
+  - Fundo papel: `#FFFDF0`
+  - Tinta nanquim: `#0F0F0F`
+  - Cores primárias vibrantes: `#FF2A54` (vermelho pop), `#FFD60A` (amarelo), `#0077FF` (azul cobalto)
+- **Tipografia**:
+  - Título / onomatopeias: `"Bangers"` ou `"Anton"` (caixa alta, leve rotação `-3deg`, sombra dura `#0F0F0F`)
+  - Balões / corpo: `"Comic Neue"` ou `"Plus Jakarta Sans"` (700)
+- **Física/Movimento**:
+  - Entrada em impacto seco (`spring({ damping: 10, stiffness: 220 })`) com leve overshoot de escala (`1.08 -> 1.0`) e painéis entrando como quadros de revista.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Padrão de retícula (halftone) com `radial-gradient(#0F0F0F 1.5px, transparent 1.5px)` e `background-size: 8px 8px`.
+  - Bordas grossas (`border: 4px solid #0F0F0F`) e sombra dura deslocada (`box-shadow: 6px 6px 0px #0F0F0F`).
+- **Melhor uso**: Entretenimento, reviews dinâmicos, listas rápidas, anúncios criativos e Shorts/Reels humorísticos.
+
+---
+
+## Categoria C — Tech, UI & Futurista (6 estilos)
+
+### 13. UI Dark Mode / Simulação de App (Estilo Antigravity/Linear)
+- **Identificador (`estilo_base`)**: `ui_dark_mode`
+- **Paleta (Hex)**:
+  - Fundo: `#09090B` (obsidian) e superfície `#18181B`
+  - Borda sutil: `#27272A`
+  - Primário (texto): `#FAFAFA` e secundário `#A1A1AA`
+  - Destaque: `#6366F1` (índigo) e `#10B981` (esmeralda sucesso)
+- **Tipografia**:
+  - Título: `"Inter"` ou `"Plus Jakarta Sans"` (700, tracking `-0.03em`)
+  - Corpo / código: `"Inter"` (500) e `"JetBrains Mono"` (500)
+- **Física/Movimento**:
+  - Micro-interações precisas (`spring({ damping: 20, stiffness: 180 })`), cursor simulado clicando em botões e transições limpas de janelas/modais.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Cards com `border: 1px solid rgba(255,255,255,0.08)`, `background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01))` e brilho radial sutil atrás do componente ativo.
+- **Melhor uso**: Demos de SaaS, tutoriais de IA, lançamentos de software, changelogs e vídeos de produto B2B.
+
+---
+
+### 14. Holograma / Wireframe Neon
 - **Identificador (`estilo_base`)**: `holograma`
-- **Paleta de cores**:
-  - Fundo: `#030712` (preto espacial profundo)
-  - Primário (projeção): `#00F0FF` (ciano holográfico) e `#38BDF8`
-  - Secundário (grade/HUD): `#0EA5E9` a `20%` de opacidade
-  - Destaque (alerta/foco): `#A855F7` (violeta) ou `#F43F5E` (magenta alerta)
-- **Traço / SVG / CSS**:
-  - Wireframes e diagramas em `fill: rgba(0, 240, 255, 0.08)`, `stroke: #00F0FF`, `stroke-width: 1.5`.
-  - Scanlines horizontais (`repeating-linear-gradient(0deg, rgba(0,240,255,0.08) 0px, rgba(0,240,255,0.08) 1px, transparent 1px, transparent 4px)`).
-  - Brilho aditivo (`mix-blend-mode: screen`, `filter: drop-shadow(0 0 8px rgba(0,240,255,0.75))`), bordas de mira HUD (`corner brackets`) e gradiente de desvanecimento na base da projeção.
+- **Paleta (Hex)**:
+  - Fundo: `#030712` (preto espacial)
+  - Projeção primária: `#00F0FF` (ciano holográfico) e `#38BDF8`
+  - Grade/HUD: `#0EA5E9` a `20%` de opacidade
+  - Alerta/foco: `#A855F7` (violeta) ou `#F43F5E` (magenta)
 - **Tipografia**:
   - Título: `"Orbitron"` ou `"Space Grotesk"` (700, tracking `0.08em`, caixa alta)
-  - Corpo / telemetria: `"JetBrains Mono"` ou `"Inter"` (500)
-- **Movimento**:
-  - Ligamento holográfico: expansão horizontal rápida (`scaleX: 0 -> 1`, `scaleY: 0.05 -> 1`) com flicker de opacidade nos primeiros 6 frames.
-  - Micro-glitch controlado em transições (`clip-path: inset(...)` com deslocamento RGB de `2px`–`4px` por 2–3 frames) e órbita suave de elementos 3D/HUD.
+  - Telemetria: `"JetBrains Mono"` (500)
+- **Física/Movimento**:
+  - Ligamento holográfico (`scaleX: 0 -> 1`, `scaleY: 0.05 -> 1`) com flicker determinístico baseado em `random(seed + frame)` nos primeiros 6 frames e micro-glitch em cortes.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Wireframes em `fill: rgba(0,240,255,0.08)`, `stroke: #00F0FF`, `stroke-width: 1.5`.
+  - Scanlines (`repeating-linear-gradient(0deg, rgba(0,240,255,0.08) 0 1px, transparent 1px 4px)`), `mix-blend-mode: screen` e `drop-shadow(0 0 8px rgba(0,240,255,0.75))`.
+- **Melhor uso**: Conceitos de IA avançada, cibersegurança, ficção científica, hardware futurista e dashboards espaciais.
 
 ---
 
-## 9. Térmico (Thermal Vision)
+### 15. Térmico (Thermal Vision / Mapa de Calor)
 - **Identificador (`estilo_base`)**: `termico`
-- **Paleta de cores (mapa de calor Ironbow / FLIR)**:
-  - Frio extremo (fundo): `#08041C` (preto-violeta)
-  - Frio: `#2D0A6E` (roxo profundo) -> `#1E3A8A` (azul térmico)
-  - Morno: `#B5179E` (magenta) -> `#E63946` (vermelho quente)
-  - Quente (foco): `#FB8500` (laranja intenso) -> `#FFD60A` (amarelo)
-  - Pico de calor (destaque máximo): `#FFFFFF` (branco incandescente)
-- **Traço / SVG / CSS**:
-  - Mapeamento de luminosidade para gradiente térmico usando `radial-gradient` em camadas com `filter: blur(...)` + `<feColorMatrix>` ou `<feComponentTransfer>` (tabela discreta RGB de mapa de calor) em SVG.
-  - Curvas de nível isotérmicas (`stroke: rgba(255,255,255,0.28)`, `stroke-dasharray: 4 4`) e overlay técnico de câmera térmica (retículo central `+`, barra lateral de escala `°C` com gradiente Ironbow e código de tempo).
+- **Paleta (Hex)**:
+  - Frio extremo (fundo): `#08041C`
+  - Frio: `#2D0A6E` → `#1E3A8A`
+  - Morno: `#B5179E` → `#E63946`
+  - Quente / Pico: `#FB8500` → `#FFD60A` → `#FFFFFF`
 - **Tipografia**:
-  - Título: `"JetBrains Mono"` ou `"Space Grotesk"` (700, caixa alta, branco `#FFFFFF` com sombra escura `#08041C`)
-  - Corpo / leituras HUD: `"JetBrains Mono"` (500, números tabulares `font-variant-numeric: tabular-nums`)
-- **Movimento**:
-  - Pulso térmico orgânico (expansão suave de focos quentes com `scale` e deslocamento de stops de gradiente em ondas senoidais).
-  - Travamento de alvo tipo câmera IR (retículo faz snap rápido com `spring({ damping: 18, stiffness: 200 })` e exibe leitura numérica incremental até o valor final).
+  - Título: `"JetBrains Mono"` ou `"Space Grotesk"` (700, caixa alta, `#FFFFFF`)
+  - Leituras HUD: `"JetBrains Mono"` (500, `tabular-nums`)
+- **Física/Movimento**:
+  - Pulso térmico senoidal determinístico (`Math.sin(frame / 18)`) expandindo focos quentes e retículo IR travando no alvo com `spring({ damping: 18, stiffness: 200 })`.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Camadas `radial-gradient` com `filter: blur(...)` + `<feComponentTransfer>` SVG mapeando luminosidade para a paleta Ironbow, curvas isotérmicas tracejadas e barra lateral de escala `°C`.
+- **Melhor uso**: Análise de performance/gargalos, mapas de calor de atenção, energia, ciência e ganchos visuais de alto impacto.
+
+---
+
+### 16. Terminal Hacker / CLI Retro (CRT Scanlines)
+- **Identificador (`estilo_base`)**: `terminal_hacker`
+- **Paleta (Hex)**:
+  - Fundo CRT: `#050A06`
+  - Fósforo primário: `#00FF66` (verde fósforo) ou `#FFB000` (âmbar clássico)
+  - Secundário: `#064E3B`
+  - Erro/Alerta: `#EF4444`
+- **Tipografia**:
+  - Título e corpo: `"JetBrains Mono"` ou `"Fira Code"` (500/700, monoespaçada estrita)
+- **Física/Movimento**:
+  - Digitação determinística caractere por caractere (`text.slice(0, Math.floor(interpolate(frame, ...)))`), cursor piscante por módulo de frame (`frame % 30 < 15`) e scroll discreto por linha.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - `text-shadow: 0 0 8px rgba(0,255,102,0.65)`, scanlines horizontais + vinheta escura nas bordas (`radial-gradient(circle, transparent 60%, rgba(0,0,0,0.75) 100%)`) simulando curvatura de tubo CRT.
+- **Melhor uso**: Tutoriais de CLI/DevOps, automação, segurança ofensiva/defensiva, logs em tempo real e storytelling dev.
+
+---
+
+### 17. Glassmorphism / Clean Tech (Estilo Apple)
+- **Identificador (`estilo_base`)**: `glassmorphism`
+- **Paleta (Hex)**:
+  - Fundo gradiente suave: `#F8FAFC` → `#E2E8F0` (claro) ou `#0F172A` → `#1E1B4B` (escuro)
+  - Vidro fosco: `rgba(255, 255, 255, 0.65)` (claro) / `rgba(15, 23, 42, 0.55)` (escuro)
+  - Primário (texto): `#0F172A` / `#F8FAFC`
+  - Destaque (orbes de fundo): `#3B82F6` (azul), `#8B5CF6` (violeta), `#06B6D4` (ciano)
+- **Tipografia**:
+  - Título: `"Plus Jakarta Sans"` ou `"Inter"` (700/800, tracking `-0.025em`)
+  - Corpo: `"Inter"` (400/500)
+- **Física/Movimento**:
+  - Movimentação fluida e sedosa (`spring({ damping: 24, stiffness: 90, mass: 1.2 })`), orbes de luz deslizando lentamente atrás de painéis translúcidos.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - `backdrop-filter: blur(20px) saturate(160%)`, borda especular `1px solid rgba(255,255,255,0.35)` e sombra difusa de elevação (`0 24px 48px -12px rgba(0,0,0,0.18)`).
+- **Melhor uso**: Apresentações executivas, lançamentos de apps mobile, fintech, IA corporativa e produtos premium.
+
+---
+
+### 18. Polígonos (Low Poly Geométrico)
+- **Identificador (`estilo_base`)**: `poligonos`
+- **Paleta (Hex)**:
+  - Fundo: `#0B132B` (escuro geométrico) ou `#F1F5F9` (claro editorial)
+  - Facetas: `#1C2541`, `#3A506B`, `#5BC0BE`, `#6FFFE9`
+  - Destaque: `#FF6B6B` (coral) ou `#FACC15` (amarelo vivo)
+- **Tipografia**:
+  - Título: `"Syne"` ou `"Montserrat"` (800)
+  - Corpo: `"Inter"` (500)
+- **Física/Movimento**:
+  - Montagem por triangulação: facetas escalam e rotacionam do centro (`scale(0) rotate(18deg)` → `scale(1) rotate(0)`) com stagger rápido e `spring({ damping: 15, stiffness: 160 })`.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Malhas de `<polygon>` trianguladas com preenchimento plano (`flat shading`), `shape-rendering: "crispEdges"` e containers com `clip-path: polygon(...)` em cantos chanfrados a `45°`.
+- **Melhor uso**: Jogos, blockchain/Web3, visualização abstrata de redes, arquitetura moderna e aberturas dinâmicas.
+
+---
+
+## Categoria D — Viral, Cinema & Editorial (6 estilos)
+
+### 19. Tipografia Cinética Brutalista (Reels / Shorts)
+- **Identificador (`estilo_base`)**: `tipografia_brutalista`
+- **Paleta (Hex)**:
+  - Fundo de alto contraste: `#000000` (preto puro) ou `#FFE600` (amarelo ácido)
+  - Texto primário: `#FFFFFF` / `#000000`
+  - Destaque choque: `#FF2E00` (laranja-vermelho) ou `#00FF85` (verde neon)
+- **Tipografia**:
+  - Título / foco: `"Anton"` ou `"Archivo Black"` (900, caixa alta, `line-height: 0.92`, tracking `-0.04em`)
+  - Apoio: `"Inter"` (800)
+- **Física/Movimento**:
+  - Cortes secos no beat, escalas agressivas (`scale: 1.4 -> 1.0` em 4 frames com `clamp`), inversão instantânea de cores (preto↔amarelo) em palavras de impacto.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Palavras ocupando `70%–85%` da largura útil dentro das safe zones `9:16`, máscaras `overflow: hidden` revelando texto de baixo para cima (`translateY(105%) -> 0%`) e stretch tipográfico controlado.
+- **Melhor uso**: Reels, TikTok e YouTube Shorts de retenção extrema, ganchos de 3s, opiniões fortes e cortes rápidos.
+
+---
+
+### 20. Documentário Noir / Arquivo Histórico
+- **Identificador (`estilo_base`)**: `documentario_noir`
+- **Paleta (Hex)**:
+  - Fundo película: `#141210` (preto quente)
+  - Papel arquivo / sépia claro: `#D6C7B2`
+  - Meios-tons: `#78716C` e `#44403C`
+  - Destaque editorial (grifo/carimbo): `#B91C1C` (vermelho arquivo)
+- **Tipografia**:
+  - Título: `"Playfair Display"` ou `"Cormorant Garamond"` (700)
+  - Corpo / legendas de arquivo: `"IBM Plex Mono"` ou `"Lora"` (500)
+- **Física/Movimento**:
+  - Efeito Ken Burns lento (`scale: 1.0 -> 1.08` + `translateX` suave), marca-texto vermelho revelando trechos de documentos com `clip-path` horizontal.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - `filter: grayscale(100%) sepia(22%) contrast(1.18)` + vinheta escura, granulação de filme determinística (`random(seed + frame)`) e linhas de risco vertical sutis.
+- **Melhor uso**: True crime, documentários históricos, mistérios, investigações e storytelling jornalístico no YouTube.
+
+---
+
+### 21. Colagem Punk / Zine
+- **Identificador (`estilo_base`)**: `colagem_punk`
+- **Paleta (Hex)**:
+  - Fundo papel jornal: `#EAE6DF` ou `#18181B`
+  - Recortes: `#F43F5E` (rosa choque), `#FACC15` (amarelo xerox), `#FFFFFF`, `#09090B`
+- **Tipografia**:
+  - Título: mistura de `"Bebas Neue"`, `"Permanent Marker"` e `"Courier Prime"` (letras estilo recorte de revista)
+  - Corpo: `"IBM Plex Mono"` (700)
+- **Física/Movimento**:
+  - Cadência **stop-motion 12fps** (quantização `Math.floor(frame / (fps / 12))`) com micro-rotações aleatórias determinísticas (`random(seed) * 6 - 3deg`) em cada batida.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Bordas serrilhadas via `clip-path: polygon(...)`, faixas de fita adesiva translúcida (`rgba(255,248,220,0.65)`) nos cantos e contraste xerox (`contrast(1.4) grayscale(100%)`).
+- **Melhor uso**: Cultura urbana, música, moda, críticas ácidas, conteúdo alternativo e Reels criativos.
+
+---
+
+### 22. Minimalismo Suíço (International Typographic Style)
+- **Identificador (`estilo_base`)**: `minimalismo_suico`
+- **Paleta (Hex)**:
+  - Fundo: `#F4F4F0` (branco suíço)
+  - Primário: `#111111` (preto tipográfico)
+  - Cores primárias de acento: `#E11D48` (vermelho suíço), `#2563EB` (azul), `#EAB308` (amarelo)
+- **Tipografia**:
+  - Título e corpo: `"Inter"` ou `"Helvetica Neue"` / `"Plus Jakarta Sans"` (700/900 para títulos, 400/500 para corpo, alinhamento estrito à esquerda)
+- **Física/Movimento**:
+  - Deslizamento geométrico preciso ao longo de trilhos de grid (`Easing.bezier(0.16, 1, 0.3, 1)`), sem efeitos de brilho ou sombras difusas.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Grid assimétrico visível (`1px solid rgba(17,17,17,0.12)`), blocos sólidos de cor geométrica (círculos, retângulos) e hierarquia tipográfica extrema entre título gigante e micro-texto técnico.
+- **Melhor uso**: Design, arquitetura, apresentações de marca, manifestos, LinkedIn e vídeos corporativos modernos.
+
+---
+
+### 23. Cyberpunk / Synthwave
+- **Identificador (`estilo_base`)**: `cyberpunk_synthwave`
+- **Paleta (Hex)**:
+  - Fundo céu/asfalto: `#090218` → `#1E0B36`
+  - Neon primário: `#FF007F` (magenta) e `#00F5D4` (ciano)
+  - Sol retrô gradiente: `#FFBE0B` → `#FB5607` → `#FF006E`
+- **Tipografia**:
+  - Título: `"Orbitron"` ou `"Chakra Petch"` (800, itálico, brilho neon)
+  - Corpo: `"Space Grotesk"` ou `"JetBrains Mono"` (500)
+- **Física/Movimento**:
+  - Avanço contínuo sobre grid em perspectiva 3D (`translateY` cíclico determinístico via `frame % loopFrames`), pulsos de luz sincronizados a batidas e cortes em glitch RGB.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Plano inferior com `transform: perspective(400px) rotateX(65deg)` + linhas neon em `linear-gradient`, sol fatiado por linhas horizontais crescentes e `box-shadow` / `drop-shadow` em camadas magenta/ciano.
+- **Melhor uso**: Games, música eletrônica, Web3/IA futurista, aberturas de canal e trailers de alta energia.
+
+---
+
+### 24. Cartão 3D / Bento Grid Animado
+- **Identificador (`estilo_base`)**: `bento_grid_3d`
+- **Paleta (Hex)**:
+  - Fundo: `#0B0F19` (escuro SaaS) ou `#F8FAFC` (claro SaaS)
+  - Cartões: `#111827` (borda `#1F2937`) / `#FFFFFF` (borda `#E2E8F0`)
+  - Destaques: `#6366F1` (índigo), `#10B981` (verde métrica), `#F59E0B` (âmbar)
+- **Tipografia**:
+  - Título: `"Plus Jakarta Sans"` (800, tracking `-0.03em`)
+  - Métricas / labels: `"Inter"` (500) e `"JetBrains Mono"` (600, `tabular-nums`)
+- **Física/Movimento**:
+  - Entrada em cascata dos módulos do grid (`spring({ damping: 16, stiffness: 140 })`), inclinação 3D suave (`rotateX`/`rotateY` de `±6deg`) e zoom focado no cartão ativo enquanto os demais recuam em opacidade (`0.45`).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - CSS Grid responsivo (`display: grid`, `gap: 16px`, `border-radius: 20px`) dentro de container `perspective(1200px)`, bordas com gradiente sutil e gráficos/KPIs internos animados por `frame`/`timeSec`.
+- **Melhor uso**: Apresentações comerciais, pitch decks em vídeo, lançamentos de SaaS, comparativos de features e vídeos de produto no LinkedIn/YouTube.

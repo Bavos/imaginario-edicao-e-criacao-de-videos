@@ -56,7 +56,7 @@ Conforme a matriz de propriedade de escrita definida em `.agent/rules/swarm-prot
 ### 4.1 Entradas obrigatórias
 - Solicitação inicial do usuário acionando `/video`;
 - `referencia-de-estilo/estilo.md` (tokens ativos do estúdio — padrão `quadro_branco`, voz padrão `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, `volume_sfx_db: -16`, `max_palavras_por_bloco: 5`);
-- `referencia-de-estilo/catalogo-estilos.md` (os 9 presets visuais: `quadro_branco`, `isometrico`, `papel_recortado`, `nanquim`, `anime_anos_80`, `vitral`, `poligonos`, `holograma`, `termico`);
+- `referencia-de-estilo/catalogo-estilos.md` (os **24 presets visuais profissionais** divididos em 4 categorias: Explicativo & Técnico, Arte & Ilustração, Tech/UI & Futurista, Viral/Cinema & Editorial);
 - Inventário real de skills instaladas (globais e locais);
 - Nas fases subsequentes: `roteiro.md` (Passo 2), resumo de artefatos de `@audio-sync` (Passo 3), status técnico de `@dev-motion` (Passo 4), URL de preview e auditoria de `@qa-render` (Passo 5) e relatório `ffprobe` de `@qa-render` (Passo 6).
 
@@ -72,14 +72,22 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
     "assunto": "Explicar em linguagem acessível como funciona o fluxo de vídeo programático em 6 passos.",
     "objetivo": "Educar criadores e demonstrar ganho de produtividade com controle humano.",
     "publico_alvo": "Criadores de conteúdo, educadores e desenvolvedores interessados em vídeo programático.",
+    "gancho_3s": "Pergunta ou afirmação de alto impacto nos primeiros 3 segundos para retenção imediata.",
     "cta": "Inscreva-se para ver o próximo episódio do estúdio."
   },
+  "plataforma_destino": "youtube",
   "duracao_segundos": 60,
   "formato": {
     "proporcao": "16:9",
     "largura": 1920,
     "altura": 1080,
-    "fps": 30
+    "fps": 30,
+    "safe_zone": {
+      "topo_pct": 5,
+      "base_pct": 5,
+      "esquerda_pct": 5,
+      "direita_pct": 5
+    }
   },
   "motor": {
     "id": "remotion",
@@ -176,21 +184,26 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
 1. **Inspeção prévia de estilo e skills:**
    - Leia `referencia-de-estilo/estilo.md` e `referencia-de-estilo/catalogo-estilos.md`.
    - Verifique silenciosamente as skills instaladas (globais em `~/.gemini/skills/`, `~/.gemini/config/skills/` e plugins ativos; locais em `.agent/skills/` e `.agents/skills/`) compatíveis com todas as fases do `/video`.
-2. **Entrevista obrigatória (6 eixos):**
-   - Reconheça o que o usuário já informou no comando inicial e faça de forma numerada, clara e objetiva apenas as perguntas pendentes entre os 6 itens abaixo:
-     1. **Tema, objetivo e público-alvo:** qual é o tema central, o objetivo principal do vídeo, o público-alvo e o nome curto/slug `<projeto>` desejado?
+2. **Entrevista obrigatória (7 eixos):**
+   - Reconheça o que o usuário já informou no comando inicial e faça de forma numerada, clara e objetiva apenas as perguntas pendentes entre os itens abaixo:
+     1. **Tema, objetivo, público-alvo e gancho de 3s:** qual é o tema central, o objetivo principal do vídeo, o público-alvo, o gancho de impacto nos primeiros **3 segundos** (`gancho_3s`) e o nome curto/slug `<projeto>` desejado?
      2. **Duração aproximada:** qual a duração-alvo do vídeo (ex.: `30s`, `60s`, `3 min`)?
-     3. **Formato:** horizontal `16:9` (`1920x1080`, YouTube/aulas) ou vertical `9:16` (`1080x1920`, Reels/Shorts/TikTok)?
-     4. **Estilo visual:** deseja manter o padrão ativo em `referencia-de-estilo/estilo.md` (`quadro_branco`) ou escolher outro preset de `referencia-de-estilo/catalogo-estilos.md` (`isometrico`, `papel_recortado`, `nanquim`, `anime_anos_80`, `vitral`, `poligonos`, `holograma`, `termico`)?
+     3. **Plataforma de destino e formato:** qual é a plataforma principal (**YouTube**, **TikTok**, **Reels**, **LinkedIn**) e o formato (`16:9` horizontal `1920x1080` ou `9:16` vertical `1080x1920`)?
+        - **Validação automática de Safe Zone:**
+          - **TikTok / Reels / YouTube Shorts (`9:16`):** aplicar `topo_pct: 15`, `base_pct: 22`, `direita_pct: 12`, `esquerda_pct: 5`;
+          - **YouTube / LinkedIn (`16:9`):** aplicar title-safe `5%` em todas as bordas (`topo_pct: 5`, `base_pct: 5`, `esquerda_pct: 5`, `direita_pct: 5`).
+     4. **Estilo visual:** deseja manter o padrão ativo em `referencia-de-estilo/estilo.md` (`quadro_branco`) ou escolher um dos **24 presets** de `referencia-de-estilo/catalogo-estilos.md` (Categorias: *Explicativo & Técnico*, *Arte & Ilustração*, *Tech, UI & Futurista* ou *Viral, Cinema & Editorial*)?
      5. **Narração:** gerar voz via **`edge-tts`** (padrão `pt-BR-AntonioNeural` masculina ou `pt-BR-FranciscaNeural` feminina, podendo ajustar taxa/tom) ou utilizar um **áudio próprio** já gravado (informando o caminho do arquivo)?
      6. **Personalização:** deseja manter os padrões do estilo escolhido ou ajustar **cores**, **letras (fontes)** e **ritmo** (velocidade, frequência de cortes, `chicote_rapido` vs `camera_continua`)?
-3. **Recomendação e confirmação explícita do motor:**
+     7. **Aprovação de roteiro:** confirma que deseja revisar o roteiro e a tabela de storyboard antes de sintetizarmos o áudio e gerarmos o código?
+3. **Validação de gancho (3s) e recomendação explícita do motor:**
+   - Valide se `gancho_3s` está claro, direto e capaz de prender atenção antes dos 3 segundos iniciais.
    - Com base nas respostas, recomende o motor adequado explicando brevemente o motivo:
      - **Remotion (`engines/remotion-studio/`):** recomendar para **`16:9`**, vídeos explicativos complexos, gráficos/visualização de dados, componentes React ricos e cenas longas;
      - **HyperFrames (`engines/hyperframes-studio/`):** recomendar para **`9:16`**, Reels, Shorts, TikTok e vídeos curtos/dinâmicos de alto ritmo e tipografia cinética.
    - Confirme explicitamente com o usuário o motor escolhido antes de gravar `briefing.json`.
-4. **Declaração obrigatória de skills instaladas:**
-   - **Antes** de gravar `briefing.json`, liste brevemente ao usuário quais skills instaladas foram detectadas e serão usadas em cada fase daquele vídeo (ou indique explicitamente se alguma fase rodará apenas com as instruções nativas do agente).
+4. **Mapeamento e declaração explícita de skills instaladas:**
+   - **Antes** de gravar `briefing.json`, mapeie explicitamente e liste ao usuário quais skills instaladas (globais + `.agent/skills/` + `.agents/skills/`) serão usadas em cada fase (`diretor`, `roteirista`, `audio_sync`, `dev_motion`, `qa_render`), registrando tudo em `skills_selecionadas` no `briefing.json`.
 5. **Verificação de sobrescrita e gravação:**
    - Se já existir um `briefing.json` na raiz do projeto atual, acione `## PRECISO DE VOCÊ` (informando que nada foi alterado ainda) antes de sobrescrevê-lo.
    - Grave `briefing.json` completo conforme o schema da Seção 4.2 e passe o bastão para o **`@roteirista`** (Passo 2).
