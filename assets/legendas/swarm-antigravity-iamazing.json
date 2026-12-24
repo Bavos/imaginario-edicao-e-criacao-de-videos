@@ -1,0 +1,1118 @@
+{
+ "project": "swarm-antigravity-iamazing",
+ "audio": "assets/audio/swarm-antigravity-iamazing.wav",
+ "language": "pt",
+ "duration": 39.33,
+ "method": "alinhamento por envelope de energia + sílabas (sem Whisper: rede indisponível)",
+ "text": "Ainda perde horas editando ou pedindo tudo pra uma única IA? Transformamos o Antigravity em uma produtora de vídeo usando Swarm: cinco agentes especialistas trabalhando em linha de montagem. Você digita apenas barra vídeo. O Diretor entrevista você. O Roteirista cria o gancho. O Áudio-Sync gera a voz e legenda no Whisper. E o Dev-Motion programa as animações em Remotion. São vinte e quatro estilos em código, do quadro branco ao cyberpunk, com zonas seguras e trava de aprovação antes de renderizar. O QA-Render audita tudo e exporta em alta qualidade. Escala profissional em um comando. Iamazing School. IA de verdade.",
+ "segments": [
+  {
+   "id": 0,
+   "start": 0.24,
+   "end": 3.92,
+   "text": "Ainda perde horas editando ou pedindo tudo pra uma única IA?",
+   "words": [
+    {
+     "word": "Ainda",
+     "start": 0.24,
+     "end": 0.56
+    },
+    {
+     "word": "perde",
+     "start": 0.56,
+     "end": 0.89
+    },
+    {
+     "word": "horas",
+     "start": 0.89,
+     "end": 1.21
+    },
+    {
+     "word": "editando",
+     "start": 1.21,
+     "end": 1.79
+    },
+    {
+     "word": "ou",
+     "start": 1.79,
+     "end": 1.98
+    },
+    {
+     "word": "pedindo",
+     "start": 1.98,
+     "end": 2.44
+    },
+    {
+     "word": "tudo",
+     "start": 2.44,
+     "end": 2.76
+    },
+    {
+     "word": "pra",
+     "start": 2.76,
+     "end": 2.95
+    },
+    {
+     "word": "uma",
+     "start": 2.95,
+     "end": 3.27
+    },
+    {
+     "word": "única",
+     "start": 3.27,
+     "end": 3.73
+    },
+    {
+     "word": "IA?",
+     "start": 3.73,
+     "end": 3.92
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "start": 4.33,
+   "end": 11.56,
+   "text": "Transformamos o Antigravity em uma produtora de vídeo usando Swarm: cinco agentes especialistas trabalhando em linha de montagem.",
+   "words": [
+    {
+     "word": "Transformamos",
+     "start": 4.33,
+     "end": 4.94
+    },
+    {
+     "word": "o",
+     "start": 4.94,
+     "end": 5.15
+    },
+    {
+     "word": "Antigravity",
+     "start": 5.15,
+     "end": 5.76
+    },
+    {
+     "word": "em",
+     "start": 5.76,
+     "end": 5.97
+    },
+    {
+     "word": "uma",
+     "start": 5.97,
+     "end": 6.31
+    },
+    {
+     "word": "produtora",
+     "start": 6.31,
+     "end": 6.92
+    },
+    {
+     "word": "de",
+     "start": 6.92,
+     "end": 7.13
+    },
+    {
+     "word": "vídeo",
+     "start": 7.13,
+     "end": 7.47
+    },
+    {
+     "word": "usando",
+     "start": 7.47,
+     "end": 7.94
+    },
+    {
+     "word": "Swarm:",
+     "start": 7.94,
+     "end": 8.15
+    },
+    {
+     "word": "cinco",
+     "start": 8.15,
+     "end": 8.49
+    },
+    {
+     "word": "agentes",
+     "start": 8.49,
+     "end": 8.97
+    },
+    {
+     "word": "especialistas",
+     "start": 8.97,
+     "end": 9.72
+    },
+    {
+     "word": "trabalhando",
+     "start": 9.72,
+     "end": 10.33
+    },
+    {
+     "word": "em",
+     "start": 10.33,
+     "end": 10.54
+    },
+    {
+     "word": "linha",
+     "start": 10.54,
+     "end": 10.88
+    },
+    {
+     "word": "de",
+     "start": 10.88,
+     "end": 11.08
+    },
+    {
+     "word": "montagem.",
+     "start": 11.08,
+     "end": 11.56
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 11.88,
+   "end": 13.74,
+   "text": "Você digita apenas barra vídeo.",
+   "words": [
+    {
+     "word": "Você",
+     "start": 11.88,
+     "end": 12.2
+    },
+    {
+     "word": "digita",
+     "start": 12.2,
+     "end": 12.65
+    },
+    {
+     "word": "apenas",
+     "start": 12.65,
+     "end": 13.1
+    },
+    {
+     "word": "barra",
+     "start": 13.1,
+     "end": 13.42
+    },
+    {
+     "word": "vídeo.",
+     "start": 13.42,
+     "end": 13.74
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 14.14,
+   "end": 15.66,
+   "text": "O Diretor entrevista você.",
+   "words": [
+    {
+     "word": "O",
+     "start": 14.14,
+     "end": 14.33
+    },
+    {
+     "word": "Diretor",
+     "start": 14.33,
+     "end": 14.77
+    },
+    {
+     "word": "entrevista",
+     "start": 14.77,
+     "end": 15.34
+    },
+    {
+     "word": "você.",
+     "start": 15.34,
+     "end": 15.66
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 16.01,
+   "end": 17.48,
+   "text": "O Roteirista cria o gancho.",
+   "words": [
+    {
+     "word": "O",
+     "start": 16.01,
+     "end": 16.2
+    },
+    {
+     "word": "Roteirista",
+     "start": 16.2,
+     "end": 16.78
+    },
+    {
+     "word": "cria",
+     "start": 16.78,
+     "end": 16.97
+    },
+    {
+     "word": "o",
+     "start": 16.97,
+     "end": 17.16
+    },
+    {
+     "word": "gancho.",
+     "start": 17.16,
+     "end": 17.48
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 17.79,
+   "end": 20.21,
+   "text": "O Áudio-Sync gera a voz e legenda no Whisper.",
+   "words": [
+    {
+     "word": "O",
+     "start": 17.79,
+     "end": 17.99
+    },
+    {
+     "word": "Áudio-Sync",
+     "start": 17.99,
+     "end": 18.31
+    },
+    {
+     "word": "gera",
+     "start": 18.31,
+     "end": 18.64
+    },
+    {
+     "word": "a",
+     "start": 18.64,
+     "end": 18.84
+    },
+    {
+     "word": "voz",
+     "start": 18.84,
+     "end": 19.03
+    },
+    {
+     "word": "e",
+     "start": 19.03,
+     "end": 19.23
+    },
+    {
+     "word": "legenda",
+     "start": 19.23,
+     "end": 19.69
+    },
+    {
+     "word": "no",
+     "start": 19.69,
+     "end": 19.88
+    },
+    {
+     "word": "Whisper.",
+     "start": 19.88,
+     "end": 20.21
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 20.57,
+   "end": 23.27,
+   "text": "E o Dev-Motion programa as animações em Remotion.",
+   "words": [
+    {
+     "word": "E",
+     "start": 20.57,
+     "end": 20.76
+    },
+    {
+     "word": "o",
+     "start": 20.76,
+     "end": 20.96
+    },
+    {
+     "word": "Dev-Motion",
+     "start": 20.96,
+     "end": 21.41
+    },
+    {
+     "word": "programa",
+     "start": 21.41,
+     "end": 21.86
+    },
+    {
+     "word": "as",
+     "start": 21.86,
+     "end": 22.05
+    },
+    {
+     "word": "animações",
+     "start": 22.05,
+     "end": 22.63
+    },
+    {
+     "word": "em",
+     "start": 22.63,
+     "end": 22.82
+    },
+    {
+     "word": "Remotion.",
+     "start": 22.82,
+     "end": 23.27
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 23.67,
+   "end": 30.8,
+   "text": "São vinte e quatro estilos em código, do quadro branco ao cyberpunk, com zonas seguras e trava de aprovação antes de renderizar.",
+   "words": [
+    {
+     "word": "São",
+     "start": 23.67,
+     "end": 23.87
+    },
+    {
+     "word": "vinte",
+     "start": 23.87,
+     "end": 24.21
+    },
+    {
+     "word": "e",
+     "start": 24.21,
+     "end": 24.41
+    },
+    {
+     "word": "quatro",
+     "start": 24.41,
+     "end": 24.75
+    },
+    {
+     "word": "estilos",
+     "start": 24.75,
+     "end": 25.22
+    },
+    {
+     "word": "em",
+     "start": 25.22,
+     "end": 25.42
+    },
+    {
+     "word": "código,",
+     "start": 25.42,
+     "end": 25.89
+    },
+    {
+     "word": "do",
+     "start": 25.89,
+     "end": 26.09
+    },
+    {
+     "word": "quadro",
+     "start": 26.09,
+     "end": 26.43
+    },
+    {
+     "word": "branco",
+     "start": 26.43,
+     "end": 26.76
+    },
+    {
+     "word": "ao",
+     "start": 26.76,
+     "end": 26.97
+    },
+    {
+     "word": "cyberpunk,",
+     "start": 26.97,
+     "end": 27.3
+    },
+    {
+     "word": "com",
+     "start": 27.3,
+     "end": 27.5
+    },
+    {
+     "word": "zonas",
+     "start": 27.5,
+     "end": 27.84
+    },
+    {
+     "word": "seguras",
+     "start": 27.84,
+     "end": 28.31
+    },
+    {
+     "word": "e",
+     "start": 28.31,
+     "end": 28.51
+    },
+    {
+     "word": "trava",
+     "start": 28.51,
+     "end": 28.85
+    },
+    {
+     "word": "de",
+     "start": 28.85,
+     "end": 29.05
+    },
+    {
+     "word": "aprovação",
+     "start": 29.05,
+     "end": 29.66
+    },
+    {
+     "word": "antes",
+     "start": 29.66,
+     "end": 29.99
+    },
+    {
+     "word": "de",
+     "start": 29.99,
+     "end": 30.19
+    },
+    {
+     "word": "renderizar.",
+     "start": 30.19,
+     "end": 30.8
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 31.2,
+   "end": 34.43,
+   "text": "O QA-Render audita tudo e exporta em alta qualidade.",
+   "words": [
+    {
+     "word": "O",
+     "start": 31.2,
+     "end": 31.4
+    },
+    {
+     "word": "QA-Render",
+     "start": 31.4,
+     "end": 31.86
+    },
+    {
+     "word": "audita",
+     "start": 31.86,
+     "end": 32.32
+    },
+    {
+     "word": "tudo",
+     "start": 32.32,
+     "end": 32.65
+    },
+    {
+     "word": "e",
+     "start": 32.65,
+     "end": 32.85
+    },
+    {
+     "word": "exporta",
+     "start": 32.85,
+     "end": 33.31
+    },
+    {
+     "word": "em",
+     "start": 33.31,
+     "end": 33.51
+    },
+    {
+     "word": "alta",
+     "start": 33.51,
+     "end": 33.84
+    },
+    {
+     "word": "qualidade.",
+     "start": 33.84,
+     "end": 34.43
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 34.82,
+   "end": 36.71,
+   "text": "Escala profissional em um comando.",
+   "words": [
+    {
+     "word": "Escala",
+     "start": 34.82,
+     "end": 35.28
+    },
+    {
+     "word": "profissional",
+     "start": 35.28,
+     "end": 35.86
+    },
+    {
+     "word": "em",
+     "start": 35.86,
+     "end": 36.06
+    },
+    {
+     "word": "um",
+     "start": 36.06,
+     "end": 36.25
+    },
+    {
+     "word": "comando.",
+     "start": 36.25,
+     "end": 36.71
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 37.13,
+   "end": 37.99,
+   "text": "Iamazing School.",
+   "words": [
+    {
+     "word": "Iamazing",
+     "start": 37.13,
+     "end": 37.73
+    },
+    {
+     "word": "School.",
+     "start": 37.73,
+     "end": 37.99
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 38.37,
+   "end": 39.22,
+   "text": "IA de verdade.",
+   "words": [
+    {
+     "word": "IA",
+     "start": 38.37,
+     "end": 38.57
+    },
+    {
+     "word": "de",
+     "start": 38.57,
+     "end": 38.76
+    },
+    {
+     "word": "verdade.",
+     "start": 38.76,
+     "end": 39.22
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Ainda",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "word": "perde",
+   "start": 0.56,
+   "end": 0.89
+  },
+  {
+   "word": "horas",
+   "start": 0.89,
+   "end": 1.21
+  },
+  {
+   "word": "editando",
+   "start": 1.21,
+   "end": 1.79
+  },
+  {
+   "word": "ou",
+   "start": 1.79,
+   "end": 1.98
+  },
+  {
+   "word": "pedindo",
+   "start": 1.98,
+   "end": 2.44
+  },
+  {
+   "word": "tudo",
+   "start": 2.44,
+   "end": 2.76
+  },
+  {
+   "word": "pra",
+   "start": 2.76,
+   "end": 2.95
+  },
+  {
+   "word": "uma",
+   "start": 2.95,
+   "end": 3.27
+  },
+  {
+   "word": "única",
+   "start": 3.27,
+   "end": 3.73
+  },
+  {
+   "word": "IA?",
+   "start": 3.73,
+   "end": 3.92
+  },
+  {
+   "word": "Transformamos",
+   "start": 4.33,
+   "end": 4.94
+  },
+  {
+   "word": "o",
+   "start": 4.94,
+   "end": 5.15
+  },
+  {
+   "word": "Antigravity",
+   "start": 5.15,
+   "end": 5.76
+  },
+  {
+   "word": "em",
+   "start": 5.76,
+   "end": 5.97
+  },
+  {
+   "word": "uma",
+   "start": 5.97,
+   "end": 6.31
+  },
+  {
+   "word": "produtora",
+   "start": 6.31,
+   "end": 6.92
+  },
+  {
+   "word": "de",
+   "start": 6.92,
+   "end": 7.13
+  },
+  {
+   "word": "vídeo",
+   "start": 7.13,
+   "end": 7.47
+  },
+  {
+   "word": "usando",
+   "start": 7.47,
+   "end": 7.94
+  },
+  {
+   "word": "Swarm:",
+   "start": 7.94,
+   "end": 8.15
+  },
+  {
+   "word": "cinco",
+   "start": 8.15,
+   "end": 8.49
+  },
+  {
+   "word": "agentes",
+   "start": 8.49,
+   "end": 8.97
+  },
+  {
+   "word": "especialistas",
+   "start": 8.97,
+   "end": 9.72
+  },
+  {
+   "word": "trabalhando",
+   "start": 9.72,
+   "end": 10.33
+  },
+  {
+   "word": "em",
+   "start": 10.33,
+   "end": 10.54
+  },
+  {
+   "word": "linha",
+   "start": 10.54,
+   "end": 10.88
+  },
+  {
+   "word": "de",
+   "start": 10.88,
+   "end": 11.08
+  },
+  {
+   "word": "montagem.",
+   "start": 11.08,
+   "end": 11.56
+  },
+  {
+   "word": "Você",
+   "start": 11.88,
+   "end": 12.2
+  },
+  {
+   "word": "digita",
+   "start": 12.2,
+   "end": 12.65
+  },
+  {
+   "word": "apenas",
+   "start": 12.65,
+   "end": 13.1
+  },
+  {
+   "word": "barra",
+   "start": 13.1,
+   "end": 13.42
+  },
+  {
+   "word": "vídeo.",
+   "start": 13.42,
+   "end": 13.74
+  },
+  {
+   "word": "O",
+   "start": 14.14,
+   "end": 14.33
+  },
+  {
+   "word": "Diretor",
+   "start": 14.33,
+   "end": 14.77
+  },
+  {
+   "word": "entrevista",
+   "start": 14.77,
+   "end": 15.34
+  },
+  {
+   "word": "você.",
+   "start": 15.34,
+   "end": 15.66
+  },
+  {
+   "word": "O",
+   "start": 16.01,
+   "end": 16.2
+  },
+  {
+   "word": "Roteirista",
+   "start": 16.2,
+   "end": 16.78
+  },
+  {
+   "word": "cria",
+   "start": 16.78,
+   "end": 16.97
+  },
+  {
+   "word": "o",
+   "start": 16.97,
+   "end": 17.16
+  },
+  {
+   "word": "gancho.",
+   "start": 17.16,
+   "end": 17.48
+  },
+  {
+   "word": "O",
+   "start": 17.79,
+   "end": 17.99
+  },
+  {
+   "word": "Áudio-Sync",
+   "start": 17.99,
+   "end": 18.31
+  },
+  {
+   "word": "gera",
+   "start": 18.31,
+   "end": 18.64
+  },
+  {
+   "word": "a",
+   "start": 18.64,
+   "end": 18.84
+  },
+  {
+   "word": "voz",
+   "start": 18.84,
+   "end": 19.03
+  },
+  {
+   "word": "e",
+   "start": 19.03,
+   "end": 19.23
+  },
+  {
+   "word": "legenda",
+   "start": 19.23,
+   "end": 19.69
+  },
+  {
+   "word": "no",
+   "start": 19.69,
+   "end": 19.88
+  },
+  {
+   "word": "Whisper.",
+   "start": 19.88,
+   "end": 20.21
+  },
+  {
+   "word": "E",
+   "start": 20.57,
+   "end": 20.76
+  },
+  {
+   "word": "o",
+   "start": 20.76,
+   "end": 20.96
+  },
+  {
+   "word": "Dev-Motion",
+   "start": 20.96,
+   "end": 21.41
+  },
+  {
+   "word": "programa",
+   "start": 21.41,
+   "end": 21.86
+  },
+  {
+   "word": "as",
+   "start": 21.86,
+   "end": 22.05
+  },
+  {
+   "word": "animações",
+   "start": 22.05,
+   "end": 22.63
+  },
+  {
+   "word": "em",
+   "start": 22.63,
+   "end": 22.82
+  },
+  {
+   "word": "Remotion.",
+   "start": 22.82,
+   "end": 23.27
+  },
+  {
+   "word": "São",
+   "start": 23.67,
+   "end": 23.87
+  },
+  {
+   "word": "vinte",
+   "start": 23.87,
+   "end": 24.21
+  },
+  {
+   "word": "e",
+   "start": 24.21,
+   "end": 24.41
+  },
+  {
+   "word": "quatro",
+   "start": 24.41,
+   "end": 24.75
+  },
+  {
+   "word": "estilos",
+   "start": 24.75,
+   "end": 25.22
+  },
+  {
+   "word": "em",
+   "start": 25.22,
+   "end": 25.42
+  },
+  {
+   "word": "código,",
+   "start": 25.42,
+   "end": 25.89
+  },
+  {
+   "word": "do",
+   "start": 25.89,
+   "end": 26.09
+  },
+  {
+   "word": "quadro",
+   "start": 26.09,
+   "end": 26.43
+  },
+  {
+   "word": "branco",
+   "start": 26.43,
+   "end": 26.76
+  },
+  {
+   "word": "ao",
+   "start": 26.76,
+   "end": 26.97
+  },
+  {
+   "word": "cyberpunk,",
+   "start": 26.97,
+   "end": 27.3
+  },
+  {
+   "word": "com",
+   "start": 27.3,
+   "end": 27.5
+  },
+  {
+   "word": "zonas",
+   "start": 27.5,
+   "end": 27.84
+  },
+  {
+   "word": "seguras",
+   "start": 27.84,
+   "end": 28.31
+  },
+  {
+   "word": "e",
+   "start": 28.31,
+   "end": 28.51
+  },
+  {
+   "word": "trava",
+   "start": 28.51,
+   "end": 28.85
+  },
+  {
+   "word": "de",
+   "start": 28.85,
+   "end": 29.05
+  },
+  {
+   "word": "aprovação",
+   "start": 29.05,
+   "end": 29.66
+  },
+  {
+   "word": "antes",
+   "start": 29.66,
+   "end": 29.99
+  },
+  {
+   "word": "de",
+   "start": 29.99,
+   "end": 30.19
+  },
+  {
+   "word": "renderizar.",
+   "start": 30.19,
+   "end": 30.8
+  },
+  {
+   "word": "O",
+   "start": 31.2,
+   "end": 31.4
+  },
+  {
+   "word": "QA-Render",
+   "start": 31.4,
+   "end": 31.86
+  },
+  {
+   "word": "audita",
+   "start": 31.86,
+   "end": 32.32
+  },
+  {
+   "word": "tudo",
+   "start": 32.32,
+   "end": 32.65
+  },
+  {
+   "word": "e",
+   "start": 32.65,
+   "end": 32.85
+  },
+  {
+   "word": "exporta",
+   "start": 32.85,
+   "end": 33.31
+  },
+  {
+   "word": "em",
+   "start": 33.31,
+   "end": 33.51
+  },
+  {
+   "word": "alta",
+   "start": 33.51,
+   "end": 33.84
+  },
+  {
+   "word": "qualidade.",
+   "start": 33.84,
+   "end": 34.43
+  },
+  {
+   "word": "Escala",
+   "start": 34.82,
+   "end": 35.28
+  },
+  {
+   "word": "profissional",
+   "start": 35.28,
+   "end": 35.86
+  },
+  {
+   "word": "em",
+   "start": 35.86,
+   "end": 36.06
+  },
+  {
+   "word": "um",
+   "start": 36.06,
+   "end": 36.25
+  },
+  {
+   "word": "comando.",
+   "start": 36.25,
+   "end": 36.71
+  },
+  {
+   "word": "Iamazing",
+   "start": 37.13,
+   "end": 37.73
+  },
+  {
+   "word": "School.",
+   "start": 37.73,
+   "end": 37.99
+  },
+  {
+   "word": "IA",
+   "start": 38.37,
+   "end": 38.57
+  },
+  {
+   "word": "de",
+   "start": 38.57,
+   "end": 38.76
+  },
+  {
+   "word": "verdade.",
+   "start": 38.76,
+   "end": 39.22
+  }
+ ]
+}

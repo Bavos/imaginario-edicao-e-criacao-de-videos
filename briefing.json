@@ -1,0 +1,95 @@
+{
+  "projeto": "swarm-antigravity-iamazing",
+  "tema": "Como funciona o estúdio de vídeo programático com arquitetura Swarm no Google Antigravity (5 agentes, /video, 24 estilos, trava de aprovação, QA-Render). CTA Iamazing School.",
+  "duracao_segundos": 45,
+  "formato": "9:16",
+  "resolucao": "1080x1920",
+  "fps": 30,
+  "frames": 1350,
+  "plataforma": "Reels/TikTok/Shorts",
+  "motor": "remotion",
+  "motor_justificativa": "Escolha obrigatória do usuário; determinismo, Bento Grid em React e spring.",
+  "estilo_visual": {
+    "nome": "Híbrido Dark Mode Bento Grid + Tipografia Cinética Brutalista",
+    "escopo": "apenas este projeto (estilo.md não alterado)",
+    "cores": {
+      "fundo": "#0D1117",
+      "cards": "#161B22",
+      "borda": "#30363D",
+      "destaque": "#3B82F6",
+      "sucesso": "#10B981",
+      "legenda_ativa": "#FACC15"
+    },
+    "fontes": {
+      "titulo": "Montserrat ExtraBold / Inter Black",
+      "corpo": "Inter"
+    },
+    "ritmo": "pattern interrupt a cada 4-5s; transições chicote_rápido",
+    "safe_zones": {
+      "topo_pct": 15,
+      "base_pct": 22,
+      "direita_pct": 12,
+      "esquerda_pct": 5
+    },
+    "determinismo": "interpolate com clamp, spring, random(seed); proibido Math.random()"
+  },
+  "narracao": {
+    "tipo": "gemini-tts (substitui edge-tts: rede bloqueada)",
+    "voz": "Charon (gemini-2.5-flash-preview-tts)",
+    "tom": "firme, didático, energético",
+    "rate": "+6%",
+    "loudness_lufs": -14,
+    "fechamento": "Iamazing School. IA de verdade.",
+    "nota_loudness": "aproximado por RMS (ffmpeg indisponível)"
+  },
+  "legendas": {
+    "ferramenta": "alinhamento por energia+sílabas (whisper indisponível)",
+    "idioma": "pt",
+    "palavras_por_bloco": "2-4",
+    "destaque": "amarelo/azul na palavra ativa",
+    "posicao": "acima da safe zone inferior"
+  },
+  "som": {
+    "digitacao": true,
+    "whoosh": "transições",
+    "pop": "cards dos agentes",
+    "trilha": "tech sutil",
+    "ducking_db": -18
+  },
+  "personalizacao": "Paleta/fontes/ritmo conforme acima",
+  "storyboard_blocos": [
+    {
+      "frames": "0-120",
+      "titulo": "Gancho viral"
+    },
+    {
+      "frames": "120-360",
+      "titulo": "Solução: estúdio Swarm"
+    },
+    {
+      "frames": "360-750",
+      "titulo": "5 agentes em ação"
+    },
+    {
+      "frames": "750-1050",
+      "titulo": "24 estilos + trava de segurança"
+    },
+    {
+      "frames": "1050-1350",
+      "titulo": "QA-Render + CTA"
+    }
+  ],
+  "skills_selecionadas": {
+    "roteiro": "nenhuma instalada; convenções do workspace",
+    "edge_tts_whisper_ffmpeg": "nenhuma skill dedicada; comandos/convenções do workspace",
+    "remotion": "engines/remotion-studio (SKILL.md do motor)",
+    "video_workflow": ".agent/skills/video",
+    "qa": "convenções do workspace (chrome-devtools opcional para preview)"
+  },
+  "caminhos": {
+    "audio": "assets/audio/swarm-antigravity-iamazing.wav",
+    "legendas": "assets/legendas/swarm-antigravity-iamazing.json",
+    "sfx": "assets/sfx/swarm-antigravity-iamazing-sfx.json",
+    "exportacao": "exportacao/swarm-antigravity-iamazing.mp4"
+  }
+}

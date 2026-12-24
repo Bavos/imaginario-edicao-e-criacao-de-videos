@@ -8,7 +8,9 @@
     "build": "remotion bundle",
     "render:horizontal": "remotion render src/index.ts EstudioHorizontal ../../exportacao/preview-remotion-16x9.mp4",
     "render:vertical": "remotion render src/index.ts EstudioVertical ../../exportacao/preview-remotion-9x16.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:swarm": "remotion render src/index.ts SwarmAntigravity ../../exportacao/swarm-antigravity-iamazing-raw.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --overwrite",
+    "studio:swarm": "remotion studio src/index.ts"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

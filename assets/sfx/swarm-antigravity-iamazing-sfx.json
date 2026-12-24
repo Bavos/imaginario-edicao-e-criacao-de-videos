@@ -1,0 +1,217 @@
+{
+ "project": "swarm-antigravity-iamazing",
+ "fps": 30,
+ "volume_sfx_db": -16,
+ "trilha": {
+  "arquivo": null,
+  "nota": "sem trilha disponível offline; opcional gerar via Lyria/Gemini. Ducking -18 dB durante a fala (frames 7 a 1180)"
+ },
+ "ducking_db": -18,
+ "voz": {
+  "arquivo": "assets/audio/swarm-antigravity-iamazing.wav",
+  "inicio_frame": 7,
+  "fim_frame": 1179
+ },
+ "cenas_sincronizadas_com_audio": [
+  {
+   "cena": "gancho",
+   "frame_inicio": 0,
+   "frame_fim": 126
+  },
+  {
+   "cena": "solucao_swarm",
+   "frame_inicio": 126,
+   "frame_fim": 354
+  },
+  {
+   "cena": "agentes",
+   "frame_inicio": 354,
+   "frame_fim": 705
+  },
+  {
+   "cena": "estilos_trava",
+   "frame_inicio": 705,
+   "frame_fim": 930
+  },
+  {
+   "cena": "qa_render",
+   "frame_inicio": 930,
+   "frame_fim": 1110
+  },
+  {
+   "cena": "cta_final",
+   "frame_inicio": 1110,
+   "frame_fim": 1350
+  }
+ ],
+ "sfx": [
+  {
+   "frame": 0,
+   "tempo": 0.0,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "entrada do título"
+  },
+  {
+   "frame": 48,
+   "tempo": 1.6,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "alerta vermelho"
+  },
+  {
+   "frame": 117,
+   "tempo": 3.9,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "corte para solução"
+  },
+  {
+   "frame": 165,
+   "tempo": 5.5,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "cards bento / módulos"
+  },
+  {
+   "frame": 255,
+   "tempo": 8.5,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "cards bento / módulos"
+  },
+  {
+   "frame": 348,
+   "tempo": 11.6,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "entra barra de comando"
+  },
+  {
+   "frame": 360,
+   "tempo": 12.0,
+   "tipo": "digitacao",
+   "arquivo": "clique-neon.wav",
+   "nota": "digitando /video (repetir a cada 0.08s por 6 teclas)"
+  },
+  {
+   "frame": 417,
+   "tempo": 13.9,
+   "tipo": "clique",
+   "arquivo": "clique-neon.wav",
+   "nota": "Enter"
+  },
+  {
+   "frame": 430,
+   "tempo": 14.34,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "card do agente"
+  },
+  {
+   "frame": 486,
+   "tempo": 16.21,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "card do agente"
+  },
+  {
+   "frame": 540,
+   "tempo": 17.99,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "card do agente"
+  },
+  {
+   "frame": 623,
+   "tempo": 20.77,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "card do agente"
+  },
+  {
+   "frame": 702,
+   "tempo": 23.4,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "para estilos"
+  },
+  {
+   "frame": 726,
+   "tempo": 24.2,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "deslize do carrossel"
+  },
+  {
+   "frame": 768,
+   "tempo": 25.6,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "deslize do carrossel"
+  },
+  {
+   "frame": 810,
+   "tempo": 27.0,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "deslize do carrossel"
+  },
+  {
+   "frame": 894,
+   "tempo": 29.8,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "clique em APROVAR"
+  },
+  {
+   "frame": 927,
+   "tempo": 30.9,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "para QA"
+  },
+  {
+   "frame": 984,
+   "tempo": 32.8,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "check do checklist"
+  },
+  {
+   "frame": 1026,
+   "tempo": 34.2,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "check do checklist"
+  },
+  {
+   "frame": 1068,
+   "tempo": 35.6,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "check do checklist"
+  },
+  {
+   "frame": 1104,
+   "tempo": 36.8,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "card sai"
+  },
+  {
+   "frame": 1114,
+   "tempo": 37.13,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "logo IAMAZING SCHOOL"
+  },
+  {
+   "frame": 1151,
+   "tempo": 38.37,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "tagline"
+  }
+ ]
+}
