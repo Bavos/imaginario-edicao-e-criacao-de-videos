@@ -36,6 +36,13 @@ import {
   TOTAL_FRAMES as PANDORA_FRAMES,
   W as PANDORA_W,
 } from "./caixadepandora/tokens";
+import { CaixaDePandoraSumieVideo } from "./caixadepandorasumie/CaixaDePandoraSumieVideo";
+import {
+  FPS as SUMIE_FPS,
+  H as SUMIE_H,
+  TOTAL_FRAMES as SUMIE_FRAMES,
+  W as SUMIE_W,
+} from "./caixadepandorasumie/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -108,6 +115,14 @@ export const RemotionRoot: React.FC = () => {
         fps={PANDORA_FPS}
         width={PANDORA_W}
         height={PANDORA_H}
+      />
+      <Composition
+        id="CaixaDePandoraSumie"
+        component={CaixaDePandoraSumieVideo}
+        durationInFrames={SUMIE_FRAMES}
+        fps={SUMIE_FPS}
+        width={SUMIE_W}
+        height={SUMIE_H}
       />
     </>
   );

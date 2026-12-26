@@ -1,0 +1,209 @@
+{
+  "project": "caixa-de-pandora",
+  "fps": 30,
+  "duration_sec": 55.05,
+  "total_frames": 1652,
+  "volume_sfx_db": -16,
+  "voz": {
+    "arquivo": "assets/audio/caixa-de-pandora.wav",
+    "inicio_frame": 7,
+    "fim_frame": 1636,
+    "duration_sec": 55.05
+  },
+  "cenas_sincronizadas_com_audio": [
+    {
+      "cena": "gancho_curiosidade",
+      "indice": 1,
+      "start_sec": 0.0,
+      "end_sec": 6.78,
+      "frame_inicio": 0,
+      "frame_fim": 203
+    },
+    {
+      "cena": "olimpo_zeus",
+      "indice": 2,
+      "start_sec": 6.78,
+      "end_sec": 13.14,
+      "frame_inicio": 203,
+      "frame_fim": 394
+    },
+    {
+      "cena": "vaso_selado",
+      "indice": 3,
+      "start_sec": 13.14,
+      "end_sec": 20.06,
+      "frame_inicio": 394,
+      "frame_fim": 602
+    },
+    {
+      "cena": "chama_curiosidade",
+      "indice": 4,
+      "start_sec": 20.06,
+      "end_sec": 26.94,
+      "frame_inicio": 602,
+      "frame_fim": 808
+    },
+    {
+      "cena": "fechadura_dourada",
+      "indice": 5,
+      "start_sec": 26.94,
+      "end_sec": 33.32,
+      "frame_inicio": 808,
+      "frame_fim": 1000
+    },
+    {
+      "cena": "abertura_explosiva",
+      "indice": 6,
+      "start_sec": 33.32,
+      "end_sec": 40.76,
+      "frame_inicio": 1000,
+      "frame_fim": 1223
+    },
+    {
+      "cena": "chama_esperanca",
+      "indice": 7,
+      "start_sec": 40.76,
+      "end_sec": 48.1,
+      "frame_inicio": 1223,
+      "frame_fim": 1443
+    },
+    {
+      "cena": "cta_pandora",
+      "indice": 8,
+      "start_sec": 48.1,
+      "end_sec": 55.05,
+      "frame_inicio": 1443,
+      "frame_fim": 1652
+    }
+  ],
+  "eventos": [
+    {
+      "tipo": "impact",
+      "arquivo": "assets/sfx/impact-80s.wav",
+      "tempo_seg": 0.23,
+      "frame": 7,
+      "volume_db": -16,
+      "motivo": "Acendimento inicial da rosácea em vitral e fenda da Caixa de Pandora"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 6.66,
+      "frame": 200,
+      "volume_db": -16,
+      "motivo": "Transição chicote_rapido para olimpo_zeus"
+    },
+    {
+      "tipo": "clique",
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "tempo_seg": 7.32,
+      "frame": 220,
+      "volume_db": -16,
+      "motivo": "Destaque visual em vitral na cena olimpo_zeus"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 13.02,
+      "frame": 391,
+      "volume_db": -16,
+      "motivo": "Transição chicote_rapido para vaso_selado"
+    },
+    {
+      "tipo": "clique",
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "tempo_seg": 13.68,
+      "frame": 410,
+      "volume_db": -16,
+      "motivo": "Destaque visual em vitral na cena vaso_selado"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 19.94,
+      "frame": 598,
+      "volume_db": -16,
+      "motivo": "Transição chicote_rapido para chama_curiosidade"
+    },
+    {
+      "tipo": "clique",
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "tempo_seg": 20.6,
+      "frame": 618,
+      "volume_db": -16,
+      "motivo": "Destaque visual em vitral na cena chama_curiosidade"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 26.82,
+      "frame": 805,
+      "volume_db": -16,
+      "motivo": "Transição chicote_rapido para fechadura_dourada"
+    },
+    {
+      "tipo": "clique",
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "tempo_seg": 27.48,
+      "frame": 824,
+      "volume_db": -16,
+      "motivo": "Destaque visual em vitral na cena fechadura_dourada"
+    },
+    {
+      "tipo": "impact",
+      "arquivo": "assets/sfx/impact-80s.wav",
+      "tempo_seg": 33.43,
+      "frame": 1003,
+      "volume_db": -15,
+      "motivo": "Abertura explosiva da Caixa de Pandora"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 34.53,
+      "frame": 1036,
+      "volume_db": -16,
+      "motivo": "Ascensão dos males (dor, ódio, doença, medo)"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 40.64,
+      "frame": 1219,
+      "volume_db": -16,
+      "motivo": "Transição chicote_rapido para chama_esperanca"
+    },
+    {
+      "tipo": "impact",
+      "arquivo": "assets/sfx/impact-80s.wav",
+      "tempo_seg": 40.95,
+      "frame": 1228,
+      "volume_db": -18,
+      "motivo": "Fechamento da tampa do vaso"
+    },
+    {
+      "tipo": "clique",
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "tempo_seg": 43.15,
+      "frame": 1294,
+      "volume_db": -16,
+      "motivo": "Acendimento da chama dourada da Esperança (Elpis)"
+    },
+    {
+      "tipo": "whoosh",
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "tempo_seg": 47.98,
+      "frame": 1439,
+      "volume_db": -16,
+      "motivo": "Transição chicote_rapido para cta_pandora"
+    },
+    {
+      "tipo": "clique",
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "tempo_seg": 48.64,
+      "frame": 1459,
+      "volume_db": -16,
+      "motivo": "Destaque visual em vitral na cena cta_pandora"
+    }
+  ]
+}
