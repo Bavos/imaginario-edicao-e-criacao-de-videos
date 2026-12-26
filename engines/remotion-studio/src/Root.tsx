@@ -29,6 +29,13 @@ import {
   W as CUCA_W,
 } from "./festadacuca/tokens";
 import { FestaDaCucaThumbnail } from "./projects/festa-da-cuca/Thumbnail";
+import { CaixaDePandoraVideo } from "./caixadepandora/CaixaDePandoraVideo";
+import {
+  FPS as PANDORA_FPS,
+  H as PANDORA_H,
+  TOTAL_FRAMES as PANDORA_FRAMES,
+  W as PANDORA_W,
+} from "./caixadepandora/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -93,6 +100,14 @@ export const RemotionRoot: React.FC = () => {
         component={FestaDaCucaThumbnail}
         width={1280}
         height={720}
+      />
+      <Composition
+        id="CaixaDePandora"
+        component={CaixaDePandoraVideo}
+        durationInFrames={PANDORA_FRAMES}
+        fps={PANDORA_FPS}
+        width={PANDORA_W}
+        height={PANDORA_H}
       />
     </>
   );

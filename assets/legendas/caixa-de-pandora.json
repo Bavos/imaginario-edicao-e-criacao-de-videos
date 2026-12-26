@@ -1,0 +1,1174 @@
+{
+  "project": "caixa-de-pandora",
+  "audio": "assets/audio/caixa-de-pandora.wav",
+  "language": "pt",
+  "duration": 55.05,
+  "method": "alinhamento por envelope de energia + sílabas com ajuste de pausas TikTok",
+  "text": "E se um único instante de curiosidade libertasse todos os males do mundo? No alto do Olimpo, Zeus criou Pandora e lhe entregou um presente proibido. Um vaso sagrado com uma única ordem divina: jamais abra esta caixa. Mas os deuses acenderam em Pandora uma chama impossível de calar: a curiosidade. Certa noite, o mistério venceu. Seus dedos tocaram a fechadura dourada. A tampa cedeu, e a dor, o ódio, a doença e o medo invadiram a Terra. Pandora fechou o vaso às pressas. No fundo, restou apenas uma luz: a esperança. Se você abriria ou deixaria a caixa fechada, comenta aqui e segue para o próximo mito grego!",
+  "segments": [
+    {
+      "id": 0,
+      "scene_id": "gancho_curiosidade",
+      "start": 0.23,
+      "end": 6.59,
+      "text": "E se um único instante de curiosidade libertasse todos os males do mundo?",
+      "words": [
+        {
+          "word": "E",
+          "start": 0.23,
+          "end": 0.43
+        },
+        {
+          "word": "se",
+          "start": 0.43,
+          "end": 0.65
+        },
+        {
+          "word": "um",
+          "start": 0.65,
+          "end": 0.88
+        },
+        {
+          "word": "único",
+          "start": 0.88,
+          "end": 1.53
+        },
+        {
+          "word": "instante",
+          "start": 1.53,
+          "end": 2.24
+        },
+        {
+          "word": "de",
+          "start": 2.24,
+          "end": 2.46
+        },
+        {
+          "word": "curiosidade",
+          "start": 2.46,
+          "end": 3.59
+        },
+        {
+          "word": "libertasse",
+          "start": 3.59,
+          "end": 4.52
+        },
+        {
+          "word": "todos",
+          "start": 4.52,
+          "end": 4.99
+        },
+        {
+          "word": "os",
+          "start": 4.99,
+          "end": 5.21
+        },
+        {
+          "word": "males",
+          "start": 5.21,
+          "end": 5.68
+        },
+        {
+          "word": "do",
+          "start": 5.68,
+          "end": 5.9
+        },
+        {
+          "word": "mundo?",
+          "start": 5.9,
+          "end": 6.59
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "scene_id": "olimpo_zeus",
+      "start": 6.97,
+      "end": 12.95,
+      "text": "No alto do Olimpo, Zeus criou Pandora e lhe entregou um presente proibido.",
+      "words": [
+        {
+          "word": "No",
+          "start": 6.97,
+          "end": 7.19
+        },
+        {
+          "word": "alto",
+          "start": 7.19,
+          "end": 7.64
+        },
+        {
+          "word": "do",
+          "start": 7.64,
+          "end": 7.87
+        },
+        {
+          "word": "Olimpo,",
+          "start": 7.87,
+          "end": 8.66
+        },
+        {
+          "word": "Zeus",
+          "start": 8.66,
+          "end": 8.92
+        },
+        {
+          "word": "criou",
+          "start": 8.92,
+          "end": 9.21
+        },
+        {
+          "word": "Pandora",
+          "start": 9.21,
+          "end": 9.9
+        },
+        {
+          "word": "e",
+          "start": 9.9,
+          "end": 10.11
+        },
+        {
+          "word": "lhe",
+          "start": 10.11,
+          "end": 10.35
+        },
+        {
+          "word": "entregou",
+          "start": 10.35,
+          "end": 11.07
+        },
+        {
+          "word": "um",
+          "start": 11.07,
+          "end": 11.29
+        },
+        {
+          "word": "presente",
+          "start": 11.29,
+          "end": 12.01
+        },
+        {
+          "word": "proibido.",
+          "start": 12.01,
+          "end": 12.95
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scene_id": "vaso_selado",
+      "start": 13.33,
+      "end": 19.87,
+      "text": "Um vaso sagrado com uma única ordem divina: jamais abra esta caixa.",
+      "words": [
+        {
+          "word": "Um",
+          "start": 13.33,
+          "end": 13.57
+        },
+        {
+          "word": "vaso",
+          "start": 13.57,
+          "end": 14.06
+        },
+        {
+          "word": "sagrado",
+          "start": 14.06,
+          "end": 14.81
+        },
+        {
+          "word": "com",
+          "start": 14.81,
+          "end": 15.08
+        },
+        {
+          "word": "uma",
+          "start": 15.08,
+          "end": 15.54
+        },
+        {
+          "word": "única",
+          "start": 15.54,
+          "end": 16.25
+        },
+        {
+          "word": "ordem",
+          "start": 16.25,
+          "end": 16.76
+        },
+        {
+          "word": "divina:",
+          "start": 16.76,
+          "end": 17.61
+        },
+        {
+          "word": "jamais",
+          "start": 17.61,
+          "end": 18.14
+        },
+        {
+          "word": "abra",
+          "start": 18.14,
+          "end": 18.63
+        },
+        {
+          "word": "esta",
+          "start": 18.63,
+          "end": 19.12
+        },
+        {
+          "word": "caixa.",
+          "start": 19.12,
+          "end": 19.87
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scene_id": "chama_curiosidade",
+      "start": 20.25,
+      "end": 26.75,
+      "text": "Mas os deuses acenderam em Pandora uma chama impossível de calar: a curiosidade.",
+      "words": [
+        {
+          "word": "Mas",
+          "start": 20.25,
+          "end": 20.47
+        },
+        {
+          "word": "os",
+          "start": 20.47,
+          "end": 20.68
+        },
+        {
+          "word": "deuses",
+          "start": 20.68,
+          "end": 21.14
+        },
+        {
+          "word": "acenderam",
+          "start": 21.14,
+          "end": 21.99
+        },
+        {
+          "word": "em",
+          "start": 21.99,
+          "end": 22.2
+        },
+        {
+          "word": "Pandora",
+          "start": 22.2,
+          "end": 22.84
+        },
+        {
+          "word": "uma",
+          "start": 22.84,
+          "end": 23.24
+        },
+        {
+          "word": "chama",
+          "start": 23.24,
+          "end": 23.67
+        },
+        {
+          "word": "impossível",
+          "start": 23.67,
+          "end": 24.54
+        },
+        {
+          "word": "de",
+          "start": 24.54,
+          "end": 24.75
+        },
+        {
+          "word": "calar:",
+          "start": 24.75,
+          "end": 25.29
+        },
+        {
+          "word": "a",
+          "start": 25.29,
+          "end": 25.48
+        },
+        {
+          "word": "curiosidade.",
+          "start": 25.48,
+          "end": 26.75
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scene_id": "fechadura_dourada",
+      "start": 27.13,
+      "end": 33.21,
+      "text": "Certa noite, o mistério venceu. Seus dedos tocaram a fechadura dourada.",
+      "words": [
+        {
+          "word": "Certa",
+          "start": 27.13,
+          "end": 27.59
+        },
+        {
+          "word": "noite,",
+          "start": 27.59,
+          "end": 28.17
+        },
+        {
+          "word": "o",
+          "start": 28.17,
+          "end": 28.37
+        },
+        {
+          "word": "mistério",
+          "start": 28.37,
+          "end": 29.07
+        },
+        {
+          "word": "venceu.",
+          "start": 29.07,
+          "end": 29.78
+        },
+        {
+          "word": "Seus",
+          "start": 29.78,
+          "end": 30.04
+        },
+        {
+          "word": "dedos",
+          "start": 30.04,
+          "end": 30.51
+        },
+        {
+          "word": "tocaram",
+          "start": 30.51,
+          "end": 31.19
+        },
+        {
+          "word": "a",
+          "start": 31.19,
+          "end": 31.39
+        },
+        {
+          "word": "fechadura",
+          "start": 31.39,
+          "end": 32.3
+        },
+        {
+          "word": "dourada.",
+          "start": 32.3,
+          "end": 33.21
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scene_id": "abertura_explosiva",
+      "start": 33.43,
+      "end": 40.57,
+      "text": "A tampa cedeu, e a dor, o ódio, a doença e o medo invadiram a Terra.",
+      "words": [
+        {
+          "word": "A",
+          "start": 33.43,
+          "end": 33.67
+        },
+        {
+          "word": "tampa",
+          "start": 33.67,
+          "end": 34.21
+        },
+        {
+          "word": "cedeu,",
+          "start": 34.21,
+          "end": 34.88
+        },
+        {
+          "word": "e",
+          "start": 34.88,
+          "end": 35.12
+        },
+        {
+          "word": "a",
+          "start": 35.12,
+          "end": 35.36
+        },
+        {
+          "word": "dor,",
+          "start": 35.36,
+          "end": 35.77
+        },
+        {
+          "word": "o",
+          "start": 35.77,
+          "end": 36.01
+        },
+        {
+          "word": "ódio,",
+          "start": 36.01,
+          "end": 36.66
+        },
+        {
+          "word": "a",
+          "start": 36.66,
+          "end": 36.9
+        },
+        {
+          "word": "doença",
+          "start": 36.9,
+          "end": 37.47
+        },
+        {
+          "word": "e",
+          "start": 37.47,
+          "end": 37.71
+        },
+        {
+          "word": "o",
+          "start": 37.71,
+          "end": 37.94
+        },
+        {
+          "word": "medo",
+          "start": 37.94,
+          "end": 38.46
+        },
+        {
+          "word": "invadiram",
+          "start": 38.46,
+          "end": 39.53
+        },
+        {
+          "word": "a",
+          "start": 39.53,
+          "end": 39.77
+        },
+        {
+          "word": "Terra.",
+          "start": 39.77,
+          "end": 40.57
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "scene_id": "chama_esperanca",
+      "start": 40.95,
+      "end": 47.91,
+      "text": "Pandora fechou o vaso às pressas. No fundo, restou apenas uma luz: a esperança.",
+      "words": [
+        {
+          "word": "Pandora",
+          "start": 40.95,
+          "end": 41.65
+        },
+        {
+          "word": "fechou",
+          "start": 41.65,
+          "end": 42.14
+        },
+        {
+          "word": "o",
+          "start": 42.14,
+          "end": 42.35
+        },
+        {
+          "word": "vaso",
+          "start": 42.35,
+          "end": 42.8
+        },
+        {
+          "word": "às",
+          "start": 42.8,
+          "end": 43.03
+        },
+        {
+          "word": "pressas.",
+          "start": 43.03,
+          "end": 43.77
+        },
+        {
+          "word": "No",
+          "start": 43.77,
+          "end": 44.0
+        },
+        {
+          "word": "fundo,",
+          "start": 44.0,
+          "end": 44.58
+        },
+        {
+          "word": "restou",
+          "start": 44.58,
+          "end": 45.08
+        },
+        {
+          "word": "apenas",
+          "start": 45.08,
+          "end": 45.76
+        },
+        {
+          "word": "uma",
+          "start": 45.76,
+          "end": 46.19
+        },
+        {
+          "word": "luz:",
+          "start": 46.19,
+          "end": 46.55
+        },
+        {
+          "word": "a",
+          "start": 46.55,
+          "end": 46.76
+        },
+        {
+          "word": "esperança.",
+          "start": 46.76,
+          "end": 47.91
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "scene_id": "cta_pandora",
+      "start": 48.29,
+      "end": 54.55,
+      "text": "Se você abriria ou deixaria a caixa fechada, comenta aqui e segue para o próximo mito grego!",
+      "words": [
+        {
+          "word": "Se",
+          "start": 48.29,
+          "end": 48.46
+        },
+        {
+          "word": "você",
+          "start": 48.46,
+          "end": 48.81
+        },
+        {
+          "word": "abriria",
+          "start": 48.81,
+          "end": 49.35
+        },
+        {
+          "word": "ou",
+          "start": 49.35,
+          "end": 49.52
+        },
+        {
+          "word": "deixaria",
+          "start": 49.52,
+          "end": 50.07
+        },
+        {
+          "word": "a",
+          "start": 50.07,
+          "end": 50.23
+        },
+        {
+          "word": "caixa",
+          "start": 50.23,
+          "end": 50.59
+        },
+        {
+          "word": "fechada,",
+          "start": 50.59,
+          "end": 51.22
+        },
+        {
+          "word": "comenta",
+          "start": 51.22,
+          "end": 51.75
+        },
+        {
+          "word": "aqui",
+          "start": 51.75,
+          "end": 52.1
+        },
+        {
+          "word": "e",
+          "start": 52.1,
+          "end": 52.26
+        },
+        {
+          "word": "segue",
+          "start": 52.26,
+          "end": 52.62
+        },
+        {
+          "word": "para",
+          "start": 52.62,
+          "end": 52.97
+        },
+        {
+          "word": "o",
+          "start": 52.97,
+          "end": 53.13
+        },
+        {
+          "word": "próximo",
+          "start": 53.13,
+          "end": 53.67
+        },
+        {
+          "word": "mito",
+          "start": 53.67,
+          "end": 54.01
+        },
+        {
+          "word": "grego!",
+          "start": 54.01,
+          "end": 54.55
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "E",
+      "start": 0.23,
+      "end": 0.43
+    },
+    {
+      "word": "se",
+      "start": 0.43,
+      "end": 0.65
+    },
+    {
+      "word": "um",
+      "start": 0.65,
+      "end": 0.88
+    },
+    {
+      "word": "único",
+      "start": 0.88,
+      "end": 1.53
+    },
+    {
+      "word": "instante",
+      "start": 1.53,
+      "end": 2.24
+    },
+    {
+      "word": "de",
+      "start": 2.24,
+      "end": 2.46
+    },
+    {
+      "word": "curiosidade",
+      "start": 2.46,
+      "end": 3.59
+    },
+    {
+      "word": "libertasse",
+      "start": 3.59,
+      "end": 4.52
+    },
+    {
+      "word": "todos",
+      "start": 4.52,
+      "end": 4.99
+    },
+    {
+      "word": "os",
+      "start": 4.99,
+      "end": 5.21
+    },
+    {
+      "word": "males",
+      "start": 5.21,
+      "end": 5.68
+    },
+    {
+      "word": "do",
+      "start": 5.68,
+      "end": 5.9
+    },
+    {
+      "word": "mundo?",
+      "start": 5.9,
+      "end": 6.59
+    },
+    {
+      "word": "No",
+      "start": 6.97,
+      "end": 7.19
+    },
+    {
+      "word": "alto",
+      "start": 7.19,
+      "end": 7.64
+    },
+    {
+      "word": "do",
+      "start": 7.64,
+      "end": 7.87
+    },
+    {
+      "word": "Olimpo,",
+      "start": 7.87,
+      "end": 8.66
+    },
+    {
+      "word": "Zeus",
+      "start": 8.66,
+      "end": 8.92
+    },
+    {
+      "word": "criou",
+      "start": 8.92,
+      "end": 9.21
+    },
+    {
+      "word": "Pandora",
+      "start": 9.21,
+      "end": 9.9
+    },
+    {
+      "word": "e",
+      "start": 9.9,
+      "end": 10.11
+    },
+    {
+      "word": "lhe",
+      "start": 10.11,
+      "end": 10.35
+    },
+    {
+      "word": "entregou",
+      "start": 10.35,
+      "end": 11.07
+    },
+    {
+      "word": "um",
+      "start": 11.07,
+      "end": 11.29
+    },
+    {
+      "word": "presente",
+      "start": 11.29,
+      "end": 12.01
+    },
+    {
+      "word": "proibido.",
+      "start": 12.01,
+      "end": 12.95
+    },
+    {
+      "word": "Um",
+      "start": 13.33,
+      "end": 13.57
+    },
+    {
+      "word": "vaso",
+      "start": 13.57,
+      "end": 14.06
+    },
+    {
+      "word": "sagrado",
+      "start": 14.06,
+      "end": 14.81
+    },
+    {
+      "word": "com",
+      "start": 14.81,
+      "end": 15.08
+    },
+    {
+      "word": "uma",
+      "start": 15.08,
+      "end": 15.54
+    },
+    {
+      "word": "única",
+      "start": 15.54,
+      "end": 16.25
+    },
+    {
+      "word": "ordem",
+      "start": 16.25,
+      "end": 16.76
+    },
+    {
+      "word": "divina:",
+      "start": 16.76,
+      "end": 17.61
+    },
+    {
+      "word": "jamais",
+      "start": 17.61,
+      "end": 18.14
+    },
+    {
+      "word": "abra",
+      "start": 18.14,
+      "end": 18.63
+    },
+    {
+      "word": "esta",
+      "start": 18.63,
+      "end": 19.12
+    },
+    {
+      "word": "caixa.",
+      "start": 19.12,
+      "end": 19.87
+    },
+    {
+      "word": "Mas",
+      "start": 20.25,
+      "end": 20.47
+    },
+    {
+      "word": "os",
+      "start": 20.47,
+      "end": 20.68
+    },
+    {
+      "word": "deuses",
+      "start": 20.68,
+      "end": 21.14
+    },
+    {
+      "word": "acenderam",
+      "start": 21.14,
+      "end": 21.99
+    },
+    {
+      "word": "em",
+      "start": 21.99,
+      "end": 22.2
+    },
+    {
+      "word": "Pandora",
+      "start": 22.2,
+      "end": 22.84
+    },
+    {
+      "word": "uma",
+      "start": 22.84,
+      "end": 23.24
+    },
+    {
+      "word": "chama",
+      "start": 23.24,
+      "end": 23.67
+    },
+    {
+      "word": "impossível",
+      "start": 23.67,
+      "end": 24.54
+    },
+    {
+      "word": "de",
+      "start": 24.54,
+      "end": 24.75
+    },
+    {
+      "word": "calar:",
+      "start": 24.75,
+      "end": 25.29
+    },
+    {
+      "word": "a",
+      "start": 25.29,
+      "end": 25.48
+    },
+    {
+      "word": "curiosidade.",
+      "start": 25.48,
+      "end": 26.75
+    },
+    {
+      "word": "Certa",
+      "start": 27.13,
+      "end": 27.59
+    },
+    {
+      "word": "noite,",
+      "start": 27.59,
+      "end": 28.17
+    },
+    {
+      "word": "o",
+      "start": 28.17,
+      "end": 28.37
+    },
+    {
+      "word": "mistério",
+      "start": 28.37,
+      "end": 29.07
+    },
+    {
+      "word": "venceu.",
+      "start": 29.07,
+      "end": 29.78
+    },
+    {
+      "word": "Seus",
+      "start": 29.78,
+      "end": 30.04
+    },
+    {
+      "word": "dedos",
+      "start": 30.04,
+      "end": 30.51
+    },
+    {
+      "word": "tocaram",
+      "start": 30.51,
+      "end": 31.19
+    },
+    {
+      "word": "a",
+      "start": 31.19,
+      "end": 31.39
+    },
+    {
+      "word": "fechadura",
+      "start": 31.39,
+      "end": 32.3
+    },
+    {
+      "word": "dourada.",
+      "start": 32.3,
+      "end": 33.21
+    },
+    {
+      "word": "A",
+      "start": 33.43,
+      "end": 33.67
+    },
+    {
+      "word": "tampa",
+      "start": 33.67,
+      "end": 34.21
+    },
+    {
+      "word": "cedeu,",
+      "start": 34.21,
+      "end": 34.88
+    },
+    {
+      "word": "e",
+      "start": 34.88,
+      "end": 35.12
+    },
+    {
+      "word": "a",
+      "start": 35.12,
+      "end": 35.36
+    },
+    {
+      "word": "dor,",
+      "start": 35.36,
+      "end": 35.77
+    },
+    {
+      "word": "o",
+      "start": 35.77,
+      "end": 36.01
+    },
+    {
+      "word": "ódio,",
+      "start": 36.01,
+      "end": 36.66
+    },
+    {
+      "word": "a",
+      "start": 36.66,
+      "end": 36.9
+    },
+    {
+      "word": "doença",
+      "start": 36.9,
+      "end": 37.47
+    },
+    {
+      "word": "e",
+      "start": 37.47,
+      "end": 37.71
+    },
+    {
+      "word": "o",
+      "start": 37.71,
+      "end": 37.94
+    },
+    {
+      "word": "medo",
+      "start": 37.94,
+      "end": 38.46
+    },
+    {
+      "word": "invadiram",
+      "start": 38.46,
+      "end": 39.53
+    },
+    {
+      "word": "a",
+      "start": 39.53,
+      "end": 39.77
+    },
+    {
+      "word": "Terra.",
+      "start": 39.77,
+      "end": 40.57
+    },
+    {
+      "word": "Pandora",
+      "start": 40.95,
+      "end": 41.65
+    },
+    {
+      "word": "fechou",
+      "start": 41.65,
+      "end": 42.14
+    },
+    {
+      "word": "o",
+      "start": 42.14,
+      "end": 42.35
+    },
+    {
+      "word": "vaso",
+      "start": 42.35,
+      "end": 42.8
+    },
+    {
+      "word": "às",
+      "start": 42.8,
+      "end": 43.03
+    },
+    {
+      "word": "pressas.",
+      "start": 43.03,
+      "end": 43.77
+    },
+    {
+      "word": "No",
+      "start": 43.77,
+      "end": 44.0
+    },
+    {
+      "word": "fundo,",
+      "start": 44.0,
+      "end": 44.58
+    },
+    {
+      "word": "restou",
+      "start": 44.58,
+      "end": 45.08
+    },
+    {
+      "word": "apenas",
+      "start": 45.08,
+      "end": 45.76
+    },
+    {
+      "word": "uma",
+      "start": 45.76,
+      "end": 46.19
+    },
+    {
+      "word": "luz:",
+      "start": 46.19,
+      "end": 46.55
+    },
+    {
+      "word": "a",
+      "start": 46.55,
+      "end": 46.76
+    },
+    {
+      "word": "esperança.",
+      "start": 46.76,
+      "end": 47.91
+    },
+    {
+      "word": "Se",
+      "start": 48.29,
+      "end": 48.46
+    },
+    {
+      "word": "você",
+      "start": 48.46,
+      "end": 48.81
+    },
+    {
+      "word": "abriria",
+      "start": 48.81,
+      "end": 49.35
+    },
+    {
+      "word": "ou",
+      "start": 49.35,
+      "end": 49.52
+    },
+    {
+      "word": "deixaria",
+      "start": 49.52,
+      "end": 50.07
+    },
+    {
+      "word": "a",
+      "start": 50.07,
+      "end": 50.23
+    },
+    {
+      "word": "caixa",
+      "start": 50.23,
+      "end": 50.59
+    },
+    {
+      "word": "fechada,",
+      "start": 50.59,
+      "end": 51.22
+    },
+    {
+      "word": "comenta",
+      "start": 51.22,
+      "end": 51.75
+    },
+    {
+      "word": "aqui",
+      "start": 51.75,
+      "end": 52.1
+    },
+    {
+      "word": "e",
+      "start": 52.1,
+      "end": 52.26
+    },
+    {
+      "word": "segue",
+      "start": 52.26,
+      "end": 52.62
+    },
+    {
+      "word": "para",
+      "start": 52.62,
+      "end": 52.97
+    },
+    {
+      "word": "o",
+      "start": 52.97,
+      "end": 53.13
+    },
+    {
+      "word": "próximo",
+      "start": 53.13,
+      "end": 53.67
+    },
+    {
+      "word": "mito",
+      "start": 53.67,
+      "end": 54.01
+    },
+    {
+      "word": "grego!",
+      "start": 54.01,
+      "end": 54.55
+    }
+  ]
+}
