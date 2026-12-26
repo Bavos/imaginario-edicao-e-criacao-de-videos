@@ -40,7 +40,7 @@ Conforme `.agent/rules/swarm-protocolo.md`:
 | Permissão | Caminhos / Arquivos | Observação |
 | :--- | :--- | :--- |
 | **Escrita exclusiva** | `roteiro.md` (raiz do projeto atual) | Único arquivo que `@roteirista` pode criar ou revisar. |
-| **Somente leitura** | `briefing.json`, `referencia-de-estilo/estilo.md`, `referencia-de-estilo/catalogo-estilos.md` | Fontes obrigatórias de verdade para briefing, ritmo, paleta, tipografia e linguagem visual. |
+| **Somente leitura** | `briefing.json`, `referencia-de-estilo/estilo.md`, `referencia-de-estilo/catalogo-estilos.md`, `referencia-de-estilo/conhecimento/cameras-e-movimento.md`, `referencia-de-estilo/conhecimento/ilustracao-e-composicao.md` | Fontes obrigatórias de verdade para briefing, ritmo, paleta, tipografia, linguagem visual e gramática cinematográfica sob demanda. |
 | **Proibido escrever** | `briefing.json`, `referencia-de-estilo/`, `assets/audio/`, `assets/legendas/`, `assets/sfx/`, `engines/`, `exportacao/` | Violação expressamente proibida pelo protocolo de exclusividade de escrita. |
 
 ---
@@ -119,7 +119,9 @@ Segundo parágrafo dando continuidade à narrativa, mantendo correspondência ex
 2. **Validar pré-condições e proteção contra sobrescrita:**
    - Confirme que `briefing.json` existe e possui todos os campos obrigatórios. Se estiver ausente ou incompleto, **pare** e dispare `## PRECISO DE VOCÊ` via `@diretor`.
    - Verifique se `roteiro.md` já existe em disco. Se já existir com conteúdo/edições manuais e você **não** estiver executando uma revisão expressamente autorizada pelo usuário no Passo 2, **pare** e dispare `## PRECISO DE VOCÊ` via `@diretor`.
-3. **Carregar direção de arte:** leia `referencia-de-estilo/estilo.md` e a entrada do preset escolhido em `referencia-de-estilo/catalogo-estilos.md`.
+3. **Carregar direção de arte e base cinematográfica (sob demanda):** leia `referencia-de-estilo/estilo.md` e a entrada do preset escolhido em `referencia-de-estilo/catalogo-estilos.md`. Consulte também:
+   - `referencia-de-estilo/conhecimento/cameras-e-movimento.md` ao especificar planos (`ECU`, `CU`, `MCU`, `MS`, `Full Shot`, `Wide Shot`, `Low Angle`, `Dutch Angle`), lentes, movimentos reais (`Dolly In/Out`, `Parallax 2.5D`, `Tracking`, `Rack Focus`, `Whip Pan`) e transições na coluna `No quadro (Visual)`;
+   - `referencia-de-estilo/conhecimento/ilustracao-e-composicao.md` ao definir enquadramento respeitando *Safe Zones*, camadas de profundidade (`fg`/`mid`/`bg`), esquemas de iluminação, estética (*Estúdio* vs. *UGC*) e sugestões de foley/SFX (`[SFX: impact]`, `[SFX: whoosh]`, `[SFX: pop]`, `[SFX: clique]`) restritas à coluna visual.
 4. **Calcular orçamento automático de tempo e palavras (pt-BR):**
    - Defina o alvo de palavras por minuto entre **`145` e `165` ppm** coerente com `personalizacao.ritmo.velocidade`, `plataforma_destino` e `formato.proporcao` (`145` ppm explicativo 16:9; `155` ppm padrão; `165` ppm Reels/Shorts/TikTok 9:16).
    - Calcule `palavras_alvo = Math.round((duracao_segundos / 60) * wpm_alvo)` e `duracao_estimada_seg = Math.round((total_palavras / wpm_alvo) * 60)`.

@@ -46,6 +46,7 @@ Conforme a Matriz de Exclusividade de Escrita de `.agent/rules/swarm-protocolo.m
 | `briefing.json`, `roteiro.md` | Somente Leitura | Donos exclusivos: `@diretor` e `@roteirista`. |
 | `assets/audio/`, `assets/legendas/`, `assets/sfx/` | Somente Leitura | Dono exclusivo: `@audio-sync`. |
 | `referencia-de-estilo/estilo.md` e `catalogo-estilos.md` | **PROTEGIDO (Somente Leitura)** | Proibido alterar ou sobrescrever. Qualquer ajuste exige `## PRECISO DE VOCÊ`. |
+| `referencia-de-estilo/conhecimento/` *(3 guias modulares)* | **PROTEGIDO (Somente Leitura)** | Base técnica sob demanda de câmera, composição/iluminação e animação determinística. |
 | `exportacao/` | **PROIBIDO** | Dono exclusivo: `@qa-render` (Passo 6). |
 | O motor **NÃO** selecionado em `briefing.json` | **PROIBIDO** | Jamais tocar no diretório do motor inativo. |
 | Configurações base e composições existentes em `engines/` | **PROTEGIDO** | Proibido sobrescrever `package.json`, `tsconfig.json`, `remotion.config.ts`, `render_local.py`, `index.html`, `src/theme.ts`, `StarterWhiteboard.tsx`, `EstudioHorizontal`, `EstudioVertical`, `ola-imaginario.html` ou `compositions/cena-01.html` sem confirmação via `## PRECISO DE VOCÊ`. |
@@ -130,7 +131,11 @@ Todos os artefatos abaixo devem existir e estar válidos em disco antes da escri
 ### Etapa 2 — Resolução de Tokens Visuais e Especificações Técnicas
 1. Combine os tokens base de `referencia-de-estilo/estilo.md` com a ficha técnica do preset selecionado em `referencia-de-estilo/catalogo-estilos.md`.
 2. Aplique em memória (via constantes/props da composição do `<projeto>`) eventuais personalizações de cores, fontes ou ritmo aprovadas em `briefing.json` — **sem nunca modificar `referencia-de-estilo/estilo.md`**.
-3. Defina os parâmetros exatos de vídeo a partir de `briefing.json` (`formato.proporcao`, `formato.largura`, `formato.altura`, `formato.fps`) e `assets/legendas/<projeto>.json`:
+3. **Consulte a base modular cinematográfica antes de codificar cenas:** leia sob demanda os 3 arquivos em `referencia-de-estilo/conhecimento/`:
+   - `cameras-e-movimento.md` para paralaxe 2.5D em 3 camadas (`bg`, `mid`, `fg`), lentes/perspectiva, `Rack Focus`, `Dolly Zoom`, `Whip Pan` (4–6 frames) e câmera handheld determinística via `noise2D(seed, frame / 30)`;
+   - `ilustracao-e-composicao.md` para *Safe Zones*, iluminação SVG/CSS (*Rembrandt*, *Rim Light*, *Golden/Blue Hour*), presets de película, estética *Estúdio vs. UGC* e grão `<feTurbulence>` com `seed` vinculada ao `frame`;
+   - `principios-animacao.md` para antecipação, física `spring` (`damping: 12, stiffness: 120`) com *stagger* (2–4 frames), *Squash & Stretch*, curvas `Easing.bezier(...)`, *End-Frame Linking* e emoção prévia (2–3 frames antes do fonema de ênfase).
+4. Defina os parâmetros exatos de vídeo a partir de `briefing.json` (`formato.proporcao`, `formato.largura`, `formato.altura`, `formato.fps`) e `assets/legendas/<projeto>.json`:
    - **Formato `16:9` (`formato.proporcao == "16:9"`):** `1920x1080`
    - **Formato `9:16` (`formato.proporcao == "9:16"`):** `1080x1920`
    - **FPS (`formato.fps`):** padrão `30` (ou `60` se especificado em `briefing.json`)

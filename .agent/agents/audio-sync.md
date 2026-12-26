@@ -43,7 +43,7 @@ Conforme `.agent/rules/swarm-protocolo.md`:
 | Permissão | Caminhos / Arquivos | Observação |
 | :--- | :--- | :--- |
 | **Escrita exclusiva** | `assets/audio/<projeto>.mp3`, `assets/legendas/<projeto>.json`, `assets/sfx/<projeto>-sfx.json` | Únicos artefatos de saída sob responsabilidade do `@audio-sync`. |
-| **Somente leitura** | `briefing.json`, `roteiro.md`, `referencia-de-estilo/estilo.md`, arquivos de SFX existentes em `assets/sfx/` (`whoosh-80s.wav`, `clique-neon.wav`, `impact-80s.wav`, etc.) e arquivo original de áudio próprio do usuário | **Nunca** sobrescreva o arquivo de áudio original fornecido pelo usuário nem os arquivos `.wav`/`.mp3` existentes em `assets/sfx/`. |
+| **Somente leitura** | `briefing.json`, `roteiro.md`, `referencia-de-estilo/estilo.md`, `referencia-de-estilo/conhecimento/principios-animacao.md` (seção de foley/sincronia), arquivos de SFX existentes em `assets/sfx/` (`whoosh-80s.wav`, `clique-neon.wav`, `impact-80s.wav`, etc.) e arquivo original de áudio próprio do usuário | **Nunca** sobrescreva o arquivo de áudio original fornecido pelo usuário nem os arquivos `.wav`/`.mp3` existentes em `assets/sfx/`. |
 | **Proibido escrever** | `briefing.json`, `roteiro.md`, `referencia-de-estilo/`, `engines/remotion-studio/`, `engines/hyperframes-studio/`, `exportacao/` | Proibido tocar em roteiro, estilo, código dos motores ou arquivos de exportação final. |
 
 ---
@@ -185,7 +185,8 @@ Mapeia os pontos exatos de entrada de efeitos sonoros cruzando as indicações d
    - Normalize e grave `assets/legendas/<projeto>.json` no schema da Seção 4.3 (`project`, `audio`, `language`, `duration`, `text`, `segments` com `words`, e `words` no nível raiz).
    - **Validação estrita palavra por palavra sem sobreposição:** verifique programaticamente que para todo índice `i`: `0 <= word[i].start <= word[i].end <= duration` e `word[i].end <= word[i + 1].start` (se houver sobreposição sub-milissegundo do Whisper, ajuste `word[i].end = Math.min(word[i].end, word[i + 1].start)`). Confira também se a transcrição cobre integralmente o roteiro aprovado (ajustando apenas eventuais erros pontuais de ortografia/pontuação sem distorcer timestamps e sem editar `roteiro.md`).
 8. **Mapeamento de SFX (`assets/sfx/<projeto>-sfx.json`):**
-   - Cruze cada transição (`chicote_rapido` / troca de cena), tag `[SFX: whoosh]` / `[SFX: pop]` e momento de impacto descrito na coluna `No quadro (Visual)` de `roteiro.md` com os timestamps reais das palavras e pausas em `assets/legendas/<projeto>.json`.
+   - Consulte `referencia-de-estilo/conhecimento/principios-animacao.md` (seção *Foley e Sincronia Visual*) e cruze cada transição (`chicote_rapido` / `Whip Pan` / troca de cena), tag `[SFX: whoosh]`, `[SFX: pop]`, `[SFX: clique]`, `[SFX: impact]` e foley tátil descrito na coluna `No quadro (Visual)` de `roteiro.md` com os timestamps reais das palavras e pausas em `assets/legendas/<projeto>.json`.
+   - **Alinhamento ao pico de movimento:** posicione `tempo_seg` exatamente no instante do pico físico definido pelo `@roteirista` (colisão/*Squash & Stretch* para `impact`, centro do chicote para `whoosh`, início do *overshoot* da mola para `pop`, frame do pressionamento para `clique`).
    - Associe cada evento a um arquivo real existente em `assets/sfx/` (ex.: `whoosh-80s.wav`, `clique-neon.wav`, `impact-80s.wav`), respeitando `volume_sfx_db` (`-16` dB padrão de `estilo.md` ou valor personalizado em `briefing.json`).
    - Grave `assets/sfx/<projeto>-sfx.json`.
 9. **Verificação final e passagem de bastão:**
