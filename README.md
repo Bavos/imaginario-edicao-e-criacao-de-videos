@@ -29,7 +29,8 @@ Os agentes operam em linha de montagem comunicando-se exclusivamente por **artef
 │   ├── skills/
 │   │   ├── video/SKILL.md             # Padrões técnicos obrigatórios (determinismo, safe zones, FFmpeg)
 │   │   ├── model-engine/SKILL.md      # Modo híbrido (Google Flow + edição em código)
-│   │   └── thumbnail/SKILL.md         # Geração de capas (<Still> ou prompt otimizado)
+│   │   ├── thumbnail/SKILL.md         # Geração de capas (<Still> ou prompt otimizado)
+│   │   └── vendor/                    # Skills oficiais auditadas (Remotion & HyperFrames)
 │   └── workflows/
 │       └── video.md                   # Workflow principal acionado por /video
 ├── .github/workflows/
@@ -49,6 +50,21 @@ Os agentes operam em linha de montagem comunicando-se exclusivamente por **artef
 ├── exportacao/                        # Vídeos finais renderizados (.mp4)
 └── render-target.json                 # Alvo automático para o GitHub Actions
 ```
+
+### 🧩 Skills Oficiais Integradas (`.agent/skills/vendor/`)
+
+Carregadas **sob demanda** pelos agentes (`@diretor` e `@dev-motion`), sem sobrescrever as skills próprias do Imaginário. Em qualquer conflito, **as regras do Imaginário sempre vencem** (zero `Math.random()`, *safe zones* `9:16`/`16:9`, `-14 LUFS` e trava `PRECISO DE VOCÊ`).
+
+- **Remotion (`remotion-dev/skills`):**
+  - `remotion-best-practices` — roteador e boas práticas oficiais de composições, markup e render.
+  - `remotion-elements` — descoberta e reutilização de componentes React (*Elements*).
+  - `remotion-captions` — padrões oficiais de legendas dinâmicas sincronizadas.
+  - `remotion-maps` — mapas estáticos, rotas animadas e flyovers 3D (Mapbox, MapLibre, MapTiler e CesiumJS).
+- **HyperFrames (`heygen-com/hyperframes`):**
+  - `hyperframes` — contrato determinístico core, referências de formato/motion e fluxo de site para vídeo comercial (`references/film.md` + `references/types/launch.md`, onde `website-to-hyperframes` foi consolidado).
+  - `hyperframes-registry` — catálogo com ~450 blocos e componentes prontos de transições, títulos, overlays e gráficos.
+  - `reverse-any-video` — engenharia reversa quadro a quadro de vídeos de referência.
+  - `style-sampling` — extração e reaplicação de estilo/ritmo editorial a partir de referências.
 
 ---
 

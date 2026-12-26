@@ -34,6 +34,18 @@ Sua responsabilidade é traduzir com fidelidade arquitetural os artefatos aprova
 - **Se existir uma skill compatível instalada, você DEVE acioná-la e seguir suas instruções e padrões nativos** em vez de criar utilitários, motores de animação ou boilerplate artesanal do zero.
 - Na ausência de skill específica para o motor, utilize estritamente as convenções e componentes base já presentes em `engines/remotion-studio/` ou `engines/hyperframes-studio/`.
 
+### Consulta Sob Demanda às Skills Oficiais (`.agent/skills/vendor/`)
+Carregue apenas as skills correspondentes ao motor ativo em `briefing.json`:
+- **Em projetos Remotion (`motor.id == "remotion"`):**
+  - `.agent/skills/vendor/remotion-best-practices/SKILL.md` (boas práticas core de composições e markup);
+  - `.agent/skills/vendor/remotion-elements/SKILL.md` (componentes reutilizáveis — sempre exigindo `## PRECISO DE VOCÊ` antes de instalar pacotes ou alterar `remotion.config.ts`);
+  - `.agent/skills/vendor/remotion-captions/SKILL.md` (boas práticas de legendas dinâmicas sincronizadas);
+  - `.agent/skills/vendor/remotion-maps/SKILL.md` *(sob demanda, somente quando o roteiro envolver mapas, rotas ou flyovers 3D com Mapbox/MapLibre/MapTiler/CesiumJS)*.
+- **Em projetos HyperFrames (`motor.id == "hyperframes"`):**
+  - `.agent/skills/vendor/hyperframes/SKILL.md` (contrato de renderização determinística, referências core e captura de sites);
+  - `.agent/skills/vendor/hyperframes-registry/SKILL.md` — **priorizar blocos e componentes prontos do catálogo (~450 itens) antes de codar efeitos, transições, títulos ou overlays do zero**.
+- **Prioridade de Regras (Inviolável):** em qualquer conflito entre uma skill externa em `.agent/skills/vendor/` e as regras do Imaginário (determinismo com **zero `Math.random()`**, *safe zones* `9:16`/`16:9`, áudio `-14 LUFS`, trava `## PRECISO DE VOCÊ` antes de instalar pacotes/alterar configs/renderizar e não envio automático de telemetria), **as regras do Imaginário sempre vencem**.
+
 ---
 
 ## 3. Exclusividade de Escrita (Write Ownership)

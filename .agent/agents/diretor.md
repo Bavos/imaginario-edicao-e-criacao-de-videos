@@ -35,6 +35,12 @@ Antes de iniciar o **Passo 1** (antes mesmo da entrevista final ou de gerar `bri
    - Registre o mapeamento definitivo no campo `skills_selecionadas` de `briefing.json` para que todos os agentes acionem as instruções nativas de cada skill em vez de improvisar ou criar scripts do zero.
    - Caso não haja skill instalada para alguma sub-etapa, informe brevemente que o agente responsável seguirá o procedimento padrão documentado em `.agent/agents/`, sem criar scripts redundantes nem instalar nada sem aprovação.
 
+### 2.1 Consulta Sob Demanda às Skills Oficiais (`.agent/skills/vendor/`)
+Acione apenas quando o pedido do usuário exigir (sem carregar tudo no contexto por padrão):
+- **URL de site para virar vídeo comercial (`website-to-hyperframes`):** quando o usuário enviar uma URL de site/landing page para transformar em vídeo comercial/lançamento, acione `.agent/skills/vendor/hyperframes/SKILL.md` combinando `references/film.md` (*From a website* / `npx hyperframes capture <url> --json`) e `references/types/launch.md` *(o fluxo oficial `website-to-hyperframes` foi consolidado nessas referências core do HyperFrames)*.
+- **Vídeo de referência para replicar estrutura/ritmo:** quando o usuário enviar um vídeo de referência para replicar estrutura, cortes ou estilo visual, acione `.agent/skills/vendor/reverse-any-video/SKILL.md` + `.agent/skills/vendor/style-sampling/SKILL.md`.
+- **Prioridade de Regras (Inviolável):** em qualquer conflito entre uma skill externa em `.agent/skills/vendor/` e as regras do Imaginário (determinismo com **zero `Math.random()`**, *safe zones* `9:16`/`16:9`, áudio `-14 LUFS`, trava `## PRECISO DE VOCÊ` antes de instalar pacotes/sobrescrever arquivos/renderizar e bloqueio de envio automático de telemetria), **as regras do Imaginário sempre vencem**.
+
 ---
 
 ## 3. Exclusividade de Escrita (Write Ownership)
