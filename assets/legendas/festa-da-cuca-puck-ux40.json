@@ -1,0 +1,310 @@
+{
+  "project": "a-festa-da-cuca-papercraft",
+  "voice": "Puck (gemini-2.5-flash-preview-tts)",
+  "audio": "assets/audio/festa-da-cuca-puck.wav",
+  "instrumental": "assets/audio/festa-da-cuca-instrumental.wav",
+  "duration": 114.411,
+  "style": "UX/IX 40+ — Atkinson Hyperlegible, 46px (16:9), #F7F4EB sobre rgba(14,17,22,0.86), máx 2 linhas (~40 chars), crossfade 150ms",
+  "scenes": [
+    {
+      "id": "gancho",
+      "index": 1,
+      "start": 0.3,
+      "end": 5.09,
+      "text": "Você já imaginou uma festa de Ano Novo dentro da caverna da Cuca?"
+    },
+    {
+      "id": "floresta",
+      "index": 2,
+      "start": 5.09,
+      "end": 11.62,
+      "text": "Lá no coração da floresta encantada, a noite estava quentinha e cheia de vagalumes brilhando."
+    },
+    {
+      "id": "cuca_abraco",
+      "index": 3,
+      "start": 11.62,
+      "end": 19.13,
+      "text": "Pela primeira vez na vida, a Cuca decidiu trocar os sustos por um abraço bem gostoso e uma festa inesquecível."
+    },
+    {
+      "id": "guirlandas",
+      "index": 4,
+      "start": 19.13,
+      "end": 25.54,
+      "text": "Ela pendurou estrelas de papel colorido no teto e enfeitou as paredes com guirlandas bem alegres."
+    },
+    {
+      "id": "caldeirao",
+      "index": 5,
+      "start": 25.54,
+      "end": 33.24,
+      "text": "No meio da caverna, seu caldeirão borbulhava cheinho de brigadeiro dourado, com um cheirinho doce que abraçava todo mundo."
+    },
+    {
+      "id": "curupira",
+      "index": 6,
+      "start": 33.24,
+      "end": 39.23,
+      "text": "O primeiro a chegar foi o Curupira, trazendo um cesto de frutas fresquinhas e uma flauta bem animada."
+    },
+    {
+      "id": "iara",
+      "index": 7,
+      "start": 39.23,
+      "end": 46.56,
+      "text": "Logo atrás veio a Iara, cantando uma melodia suave que fez todas as estrelas balançarem no ritmo."
+    },
+    {
+      "id": "boitata",
+      "index": 8,
+      "start": 46.56,
+      "end": 52.73,
+      "text": "E o Boitatá iluminou a caverna inteira como uma grande lanterna dourada, deixando tudo ainda mais mágico."
+    },
+    {
+      "id": "saci_chegada",
+      "index": 9,
+      "start": 52.73,
+      "end": 60.38,
+      "text": "Só faltava o Saci! Ele entrou girando num redemoinho animado, segurando um saco cheio de confetes coloridos."
+    },
+    {
+      "id": "saci_espirro",
+      "index": 10,
+      "start": 60.38,
+      "end": 66.87,
+      "text": "Mas, na hora de dançar, o Saci tropeçou num chapéu de festa e soltou um espirro bem engraçado."
+    },
+    {
+      "id": "chuva_estrelas",
+      "index": 11,
+      "start": 66.87,
+      "end": 75.71,
+      "text": "O redemoinho espalhou confetes pela caverna toda e cobriu o brigadeiro dourado com uma chuva divertida de estrelinhas."
+    },
+    {
+      "id": "gargalhada",
+      "index": 12,
+      "start": 75.71,
+      "end": 80.71,
+      "text": "Por um segundo, todo mundo ficou quietinho. Então a Cuca olhou para o Saci e caiu na gargalhada!"
+    },
+    {
+      "id": "brigadeiro_estrelado",
+      "index": 13,
+      "start": 80.71,
+      "end": 90.05,
+      "text": "Aquele brigadeiro com estrelinhas virou o doce mais bonito da floresta, e a festa ficou dez vezes mais divertida!"
+    },
+    {
+      "id": "contagem",
+      "index": 14,
+      "start": 90.05,
+      "end": 96.72,
+      "text": "Quando o relógio marcou meia-noite, todos contaram juntos: cinco, quatro, três, dois, um! Feliz Ano Novo!"
+    },
+    {
+      "id": "fogos",
+      "index": 15,
+      "start": 96.72,
+      "end": 106.04,
+      "text": "Fogos de papel colorido pipocaram sobre a floresta, enchendo a caverna de risadas, música e amizade verdadeira."
+    },
+    {
+      "id": "cta",
+      "index": 16,
+      "start": 106.04,
+      "end": 114.32,
+      "text": "Se você curtiu a festa na caverna, se inscreva no canal e conte nos comentários qual personagem do folclore você convidaria para o próximo ano!"
+    }
+  ],
+  "cards": [
+    {
+      "scene_id": "gancho",
+      "start": 0.3,
+      "end": 5.09,
+      "text": "Você já imaginou uma festa de Ano Novo\ndentro da caverna da Cuca?"
+    },
+    {
+      "scene_id": "floresta",
+      "start": 5.09,
+      "end": 9.869,
+      "text": "Lá no coração da floresta encantada, a\nnoite estava quentinha e cheia de"
+    },
+    {
+      "scene_id": "floresta",
+      "start": 9.869,
+      "end": 11.62,
+      "text": "vagalumes brilhando."
+    },
+    {
+      "scene_id": "cuca_abraco",
+      "start": 11.62,
+      "end": 16.594,
+      "text": "Pela primeira vez na vida, a Cuca\ndecidiu trocar os sustos por um abraço"
+    },
+    {
+      "scene_id": "cuca_abraco",
+      "start": 16.594,
+      "end": 19.13,
+      "text": "bem gostoso e uma festa inesquecível."
+    },
+    {
+      "scene_id": "guirlandas",
+      "start": 19.13,
+      "end": 23.838,
+      "text": "Ela pendurou estrelas de papel colorido\nno teto e enfeitou as paredes com"
+    },
+    {
+      "scene_id": "guirlandas",
+      "start": 23.838,
+      "end": 25.54,
+      "text": "guirlandas bem alegres."
+    },
+    {
+      "scene_id": "caldeirao",
+      "start": 25.54,
+      "end": 29.589,
+      "text": "No meio da caverna, seu caldeirão\nborbulhava cheinho de brigadeiro"
+    },
+    {
+      "scene_id": "caldeirao",
+      "start": 29.589,
+      "end": 33.24,
+      "text": "dourado, com um cheirinho doce que\nabraçava todo mundo."
+    },
+    {
+      "scene_id": "curupira",
+      "start": 33.24,
+      "end": 37.453,
+      "text": "O primeiro a chegar foi o Curupira,\ntrazendo um cesto de frutas fresquinhas"
+    },
+    {
+      "scene_id": "curupira",
+      "start": 37.453,
+      "end": 39.23,
+      "text": "e uma flauta bem animada."
+    },
+    {
+      "scene_id": "iara",
+      "start": 39.23,
+      "end": 44.678,
+      "text": "Logo atrás veio a Iara, cantando uma\nmelodia suave que fez todas as estrelas"
+    },
+    {
+      "scene_id": "iara",
+      "start": 44.678,
+      "end": 46.56,
+      "text": "balançarem no ritmo."
+    },
+    {
+      "scene_id": "boitata",
+      "start": 46.56,
+      "end": 50.748,
+      "text": "E o Boitatá iluminou a caverna inteira\ncomo uma grande lanterna dourada,"
+    },
+    {
+      "scene_id": "boitata",
+      "start": 50.748,
+      "end": 52.73,
+      "text": "deixando tudo ainda mais mágico."
+    },
+    {
+      "scene_id": "saci_chegada",
+      "start": 52.73,
+      "end": 57.885,
+      "text": "Só faltava o Saci! Ele entrou girando\nnum redemoinho animado, segurando um"
+    },
+    {
+      "scene_id": "saci_chegada",
+      "start": 57.885,
+      "end": 60.38,
+      "text": "saco cheio de confetes coloridos."
+    },
+    {
+      "scene_id": "saci_espirro",
+      "start": 60.38,
+      "end": 65.625,
+      "text": "Mas, na hora de dançar, o Saci tropeçou\nnum chapéu de festa e soltou um espirro"
+    },
+    {
+      "scene_id": "saci_espirro",
+      "start": 65.625,
+      "end": 66.87,
+      "text": "bem engraçado."
+    },
+    {
+      "scene_id": "chuva_estrelas",
+      "start": 66.87,
+      "end": 71.954,
+      "text": "O redemoinho espalhou confetes pela\ncaverna toda e cobriu o brigadeiro"
+    },
+    {
+      "scene_id": "chuva_estrelas",
+      "start": 71.954,
+      "end": 75.71,
+      "text": "dourado com uma chuva divertida de\nestrelinhas."
+    },
+    {
+      "scene_id": "gargalhada",
+      "start": 75.71,
+      "end": 79.258,
+      "text": "Por um segundo, todo mundo ficou\nquietinho. Então a Cuca olhou para o"
+    },
+    {
+      "scene_id": "gargalhada",
+      "start": 79.258,
+      "end": 80.71,
+      "text": "Saci e caiu na gargalhada!"
+    },
+    {
+      "scene_id": "brigadeiro_estrelado",
+      "start": 80.71,
+      "end": 86.822,
+      "text": "Aquele brigadeiro com estrelinhas virou\no doce mais bonito da floresta, e a"
+    },
+    {
+      "scene_id": "brigadeiro_estrelado",
+      "start": 86.822,
+      "end": 90.05,
+      "text": "festa ficou dez vezes mais divertida!"
+    },
+    {
+      "scene_id": "contagem",
+      "start": 90.05,
+      "end": 94.466,
+      "text": "Quando o relógio marcou meia-noite,\ntodos contaram juntos: cinco, quatro,"
+    },
+    {
+      "scene_id": "contagem",
+      "start": 94.466,
+      "end": 96.72,
+      "text": "três, dois, um! Feliz Ano Novo!"
+    },
+    {
+      "scene_id": "fogos",
+      "start": 96.72,
+      "end": 102.561,
+      "text": "Fogos de papel colorido pipocaram sobre\na floresta, enchendo a caverna de"
+    },
+    {
+      "scene_id": "fogos",
+      "start": 102.561,
+      "end": 106.04,
+      "text": "risadas, música e amizade verdadeira."
+    },
+    {
+      "scene_id": "cta",
+      "start": 106.04,
+      "end": 109.802,
+      "text": "Se você curtiu a festa na caverna, se\ninscreva no canal e conte nos"
+    },
+    {
+      "scene_id": "cta",
+      "start": 109.802,
+      "end": 114.32,
+      "text": "comentários qual personagem do folclore\nvocê convidaria para o próximo ano!"
+    }
+  ]
+}
