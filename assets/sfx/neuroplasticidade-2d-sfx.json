@@ -5,44 +5,44 @@
   "volume_sfx_db": -18,
   "voz": {
     "arquivo": "assets/audio/neuroplasticidade-2d.wav",
-    "duracao_segundos": 68.87,
+    "duracao_segundos": 70.5,
     "inicio_frame": 0,
-    "fim_frame": 2066
+    "fim_frame": 2115
   },
   "cenas_sincronizadas_com_audio": [
     {
       "cena": "ato1_gancho",
       "frame_inicio": 0,
-      "frame_fim": 352
+      "frame_fim": 363
     },
     {
       "cena": "ato2_repeticao",
-      "frame_inicio": 352,
-      "frame_fim": 640
+      "frame_inicio": 363,
+      "frame_fim": 657
     },
     {
       "cena": "ato3_sentidos",
-      "frame_inicio": 640,
-      "frame_fim": 1003
+      "frame_inicio": 657,
+      "frame_fim": 996
     },
     {
       "cena": "ato4_padroes",
-      "frame_inicio": 1003,
-      "frame_fim": 1251
+      "frame_inicio": 996,
+      "frame_fim": 1279
     },
     {
       "cena": "ato5_acao",
-      "frame_inicio": 1251,
-      "frame_fim": 1604
+      "frame_inicio": 1279,
+      "frame_fim": 1644
     },
     {
       "cena": "ato6_hoje_amanha",
-      "frame_inicio": 1604,
-      "frame_fim": 1911
+      "frame_inicio": 1644,
+      "frame_fim": 1962
     },
     {
       "cena": "ato7_cta",
-      "frame_inicio": 1911,
+      "frame_inicio": 1962,
       "frame_fim": 2160
     }
   ],
@@ -55,123 +55,123 @@
       "nota": "abertura cidade noturna"
     },
     {
-      "frame": 286,
-      "tempo": 9.53,
+      "frame": 287,
+      "tempo": 9.57,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "brilho neuroplasticidade"
     },
     {
-      "frame": 349,
-      "tempo": 11.63,
+      "frame": 360,
+      "tempo": 12.0,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição ato 2"
     },
     {
-      "frame": 454,
-      "tempo": 15.13,
+      "frame": 464,
+      "tempo": 15.47,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "disparo sinapse"
     },
     {
-      "frame": 637,
-      "tempo": 21.23,
+      "frame": 654,
+      "tempo": 21.8,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição ato 3"
     },
     {
-      "frame": 874,
-      "tempo": 29.13,
+      "frame": 856,
+      "tempo": 28.53,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "painel paciência"
     },
     {
-      "frame": 898,
-      "tempo": 29.93,
+      "frame": 880,
+      "tempo": 29.33,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "painel coragem"
     },
     {
-      "frame": 922,
-      "tempo": 30.73,
+      "frame": 904,
+      "tempo": 30.13,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "painel gratidão"
     },
     {
-      "frame": 1000,
-      "tempo": 33.33,
+      "frame": 993,
+      "tempo": 33.1,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição ato 4"
     },
     {
-      "frame": 1210,
-      "tempo": 40.33,
+      "frame": 1234,
+      "tempo": 41.13,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "peça de azulejo girando"
     },
     {
-      "frame": 1248,
-      "tempo": 41.6,
+      "frame": 1276,
+      "tempo": 42.53,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição ato 5"
     },
     {
-      "frame": 1488,
-      "tempo": 49.6,
+      "frame": 1529,
+      "tempo": 50.97,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "corda bamba / estrada antiga"
     },
     {
-      "frame": 1601,
-      "tempo": 53.37,
+      "frame": 1641,
+      "tempo": 54.7,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição ato 6"
     },
     {
-      "frame": 1743,
-      "tempo": 58.1,
+      "frame": 1783,
+      "tempo": 59.43,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "degrau HOJE"
     },
     {
-      "frame": 1771,
-      "tempo": 59.03,
+      "frame": 1811,
+      "tempo": 60.37,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "degrau AMANHÃ"
     },
     {
-      "frame": 1908,
-      "tempo": 63.6,
+      "frame": 1959,
+      "tempo": 65.3,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição ato 7"
     },
     {
-      "frame": 1986,
-      "tempo": 66.2,
+      "frame": 2040,
+      "tempo": 68.0,
       "tipo": "impact",
       "arquivo": "impact-80s.wav",
       "nota": "IAMAZING SCHOOL"
     },
     {
-      "frame": 2019,
-      "tempo": 67.3,
+      "frame": 2073,
+      "tempo": 69.1,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
-      "nota": "IA aprendido de verdade"
+      "nota": "IA que gera resultado"
     }
   ]
 }

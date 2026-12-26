@@ -372,7 +372,7 @@ export const Ato7Cta: React.FC = () => {
                 opacity: clamp01(sSub, 0, 0.3),
               }}
             >
-              IA aprendido de verdade.
+              IA que gera resultado.
             </div>
           </div>
         </AbsoluteFill>
