@@ -892,14 +892,14 @@ const Cta: React.FC = () => {
               marginTop: 42,
               fontFamily: FONT_TITLE,
               fontWeight: 800,
-              fontSize: 58,
+              fontSize: 56,
               color: C.yellow,
               letterSpacing: -1,
               transform: `scale(${0.7 + 0.3 * sSub}) translateY(${(1 - sSub) * 30}px)`,
               opacity: clamp01(sSub, 0, 0.3),
             }}
           >
-            IA aprendido de verdade.
+            IA que gera resultado.
           </div>
         </div>
       ) : null}

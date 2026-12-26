@@ -13,21 +13,21 @@
     {
       "cena": "gancho",
       "frame_inicio": 0,
-      "frame_fim": 189
+      "frame_fim": 181
     },
     {
       "cena": "gap",
-      "frame_inicio": 189,
-      "frame_fim": 358
+      "frame_inicio": 181,
+      "frame_fim": 346
     },
     {
       "cena": "tendencias",
-      "frame_inicio": 358,
-      "frame_fim": 690
+      "frame_inicio": 346,
+      "frame_fim": 687
     },
     {
       "cena": "cta",
-      "frame_inicio": 690,
+      "frame_inicio": 687,
       "frame_fim": 900
     }
   ],
@@ -40,71 +40,71 @@
       "nota": "entrada do contador +400%"
     },
     {
-      "frame": 110,
-      "tempo": 3.67,
+      "frame": 104,
+      "tempo": 3.47,
       "tipo": "impact",
       "arquivo": "impact-80s.wav",
       "nota": "4 de 5 projetos com X vermelho"
     },
     {
-      "frame": 185,
-      "tempo": 6.17,
+      "frame": 177,
+      "tempo": 5.9,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição para gráfico de barras"
     },
     {
-      "frame": 291,
-      "tempo": 9.7,
+      "frame": 286,
+      "tempo": 9.53,
       "tipo": "impact",
       "arquivo": "impact-80s.wav",
       "nota": "barra Realidade trava em 16%"
     },
     {
-      "frame": 354,
-      "tempo": 11.8,
+      "frame": 342,
+      "tempo": 11.4,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição para Bento Grid 2027"
     },
     {
-      "frame": 448,
-      "tempo": 14.93,
+      "frame": 441,
+      "tempo": 14.7,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "card Resultado > Horas"
     },
     {
-      "frame": 503,
-      "tempo": 16.77,
+      "frame": 496,
+      "tempo": 16.53,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "card Agentes de Compra"
     },
     {
-      "frame": 550,
-      "tempo": 18.33,
+      "frame": 544,
+      "tempo": 18.13,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
       "nota": "card Dados Próprios"
     },
     {
-      "frame": 604,
-      "tempo": 20.13,
+      "frame": 600,
+      "tempo": 20.0,
       "tipo": "impact",
       "arquivo": "impact-80s.wav",
       "nota": "alerta 63% vs 15% governança"
     },
     {
-      "frame": 686,
-      "tempo": 22.87,
+      "frame": 683,
+      "tempo": 22.77,
       "tipo": "whoosh",
       "arquivo": "whoosh-80s.wav",
       "nota": "transição para conclusão"
     },
     {
-      "frame": 791,
-      "tempo": 26.37,
+      "frame": 789,
+      "tempo": 26.3,
       "tipo": "impact",
       "arquivo": "impact-80s.wav",
       "nota": "logo IAMAZING SCHOOL"
@@ -114,7 +114,7 @@
       "tempo": 27.4,
       "tipo": "pop",
       "arquivo": "clique-neon.wav",
-      "nota": "subtítulo IA aprendido de verdade"
+      "nota": "subtítulo IA que gera resultado"
     }
   ]
 }
