@@ -33,11 +33,11 @@
     { id: "saci_chegada", start: 52.73, end: 60.38, img: "img/c07_saci_redemoinho.jpg", s0: 1.03, s1: 1.14, x0: 2, x1: -2, y0: 1, y1: -1, origin: "50% 42%", fx: "whirlwind", warm: 0.52 },
     { id: "saci_espirro", start: 60.38, end: 66.87, img: "img/c08_saci_espirro_brigadeiro.jpg", s0: 1.02, s1: 1.12, x0: -1, x1: 1, y0: 1, y1: -1, origin: "50% 42%", fx: "sneeze_burst", warm: 0.62 },
     { id: "chuva_estrelas", start: 66.87, end: 75.71, img: "img/c08_saci_espirro_brigadeiro.jpg", s0: 1.14, s1: 1.04, x0: 2, x1: 0, y0: -2, y1: 0, origin: "62% 46%", fx: "confetti_heavy", warm: 0.72 },
-    { id: "gargalhada", start: 75.71, end: 80.71, img: "img/c04_cuca_saci_festa.jpg", s0: 1.16, s1: 1.26, x0: -12, x1: -14, y0: 1, y1: -1, origin: "68% 42%", fx: "confetti_soft", warm: 0.68 },
+    { id: "gargalhada", start: 75.71, end: 80.71, img: "img/c09_todos_amigos_final.jpg", s0: 1.02, s1: 1.12, x0: 0, x1: 0, y0: 0, y1: -1, origin: "50% 42%", fx: "confetti_soft", warm: 0.68 },
     { id: "brigadeiro_estrelado", start: 80.71, end: 90.05, img: "img/c03_caldeirao_brigadeiro.jpg", s0: 1.06, s1: 1.16, x0: 0, x1: 0, y0: 0, y1: -2, origin: "50% 44%", fx: "confetti_soft", warm: 0.78 },
-    { id: "contagem", start: 90.05, end: 96.72, img: "img/c04_cuca_saci_festa.jpg", s0: 1.04, s1: 1.14, x0: -10, x1: -10, y0: 1, y1: -1, origin: "66% 42%", fx: "countdown", warm: 0.85 },
+    { id: "contagem", start: 90.05, end: 96.72, img: "img/c09_todos_amigos_final.jpg", s0: 1.02, s1: 1.12, x0: 0, x1: 0, y0: 1, y1: -1, origin: "50% 42%", fx: "countdown", warm: 0.85 },
     { id: "fogos", start: 96.72, end: 106.04, img: "img/c01_caverna_noite.jpg", s0: 1.03, s1: 1.12, x0: 0, x1: 0, y0: 2, y1: -2, origin: "50% 34%", fx: "fireworks", warm: 0.72 },
-    { id: "cta", start: 106.04, end: 116.0, img: "img/c04_cuca_saci_festa.jpg", s0: 1.06, s1: 1.12, x0: -11, x1: -11, y0: 1, y1: 0, origin: "68% 42%", fx: "confetti_soft", warm: 0.55 },
+    { id: "cta", start: 106.04, end: 116.0, img: "img/c09_todos_amigos_final.jpg", s0: 1.03, s1: 1.08, x0: 0, x1: 0, y0: 0, y1: -1, origin: "50% 42%", fx: "confetti_soft", warm: 0.58 },
   ];
 
   window.initPapercraftPlayer = function (opts) {
