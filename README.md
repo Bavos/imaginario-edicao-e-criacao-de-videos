@@ -1,57 +1,112 @@
-# Imaginário Edição e Criação de Vídeos (`meu-estudio`)
+# 🎬 Imaginário — Estúdio de Vídeos Programáticos (Swarm)
 
-Workspace oficial da ferramenta **Imaginário Edição e Criação de Vídeos** para produção de vídeo programático no **Google Antigravity**, integrando **Remotion**, **HyperFrames**, **Edge TTS**, **Whisper** e **FFmpeg**.
+Produtora audiovisual automatizada operando no **Google Antigravity** com arquitetura **Multi-Agente (Swarm)**, combinando código determinístico (**Remotion** e **HyperFrames**), produção híbrida (**Google Flow**), narração/legendas sincronizadas (**Edge TTS / Gemini TTS + Whisper**) e renderização em nuvem via **GitHub Actions**.
 
-## Estrutura do Workspace
+---
+
+## 🧠 Arquitetura Swarm (1 Orquestrador + 4 Especialistas)
+
+Os agentes operam em linha de montagem comunicando-se exclusivamente por **artefatos em disco**, com escrita isolada por pasta e prioridade para skills já instaladas.
+
+| Agente | Função Principal | Entradas | Saídas |
+| :--- | :--- | :--- | :--- |
+| **`@diretor`** *(Orquestrador)* | Única interface com o usuário. Conduz a entrevista, escolhe o motor (Código Puro vs. Modo Híbrido), valida *safe zones* e `gancho_3s`, e controla as travas de aprovação. | Prompt do usuário, `estilo.md`, skills instaladas | `briefing.json` |
+| **`@roteirista`** *(Roteiro & Ritmo)* | Escreve narração em 145–165 ppm (pt-BR), arco em 5 atos, *pattern interrupts* (4–6s), planos de câmera e tags `[SFX]`. | `briefing.json`, `conhecimento/` | `roteiro.md` |
+| **`@audio-sync`** *(Áudio & Legendas)* | Gera voz (Edge TTS ou fallback Gemini TTS `.wav`), extrai timestamps palavra por palavra (Whisper) e aplica *ducking* (-18 dB) e `-14 LUFS`. | `roteiro.md`, `assets/sfx/` | `assets/audio/`, `assets/legendas/`, mapa de SFX |
+| **`@dev-motion`** *(Código de Vídeo)* | Programa cenas determinísticas no Remotion ou HyperFrames usando os 30 estilos, paralaxe 2.5D, iluminação SVG/CSS e a biblioteca de assets. | `roteiro.md`, `estilo.md`, `catalogo-estilos.md`, `conhecimento/`, `assets/` | Componentes em `engines/remotion-studio/` ou `engines/hyperframes-studio/` |
+| **`@qa-render`** *(Auditoria & Export)* | Audita código (zero `Math.random`, *safe zones*, sincronia), gera preview 720p ou sample de 15–20s, atualiza `render-target.json` e dispara o render final. | Código do `@dev-motion`, `estilo.md` | `render-target.json`, `exportacao/<projeto>.mp4` |
+
+---
+
+## 📁 Estrutura do Repositório
 
 ```text
-meu-estudio/
+.
 ├── .agent/
 │   ├── rules/
-│   │   └── diretor-video.md          # Persona, regras 1–4 (HITL) e Protocolo de Entrevista
+│   │   └── swarm-protocolo.md         # Handoff, prioridade de skills e trava PRECISO DE VOCÊ
+│   ├── agents/                        # diretor, roteirista, audio-sync, dev-motion, qa-render
+│   ├── skills/
+│   │   ├── video/SKILL.md             # Padrões técnicos obrigatórios (determinismo, safe zones, FFmpeg)
+│   │   ├── model-engine/SKILL.md      # Modo híbrido (Google Flow + edição em código)
+│   │   └── thumbnail/SKILL.md         # Geração de capas (<Still> ou prompt otimizado)
 │   └── workflows/
-│       └── criar-video.md            # Workflow /criar-video em 6 fases
+│       └── video.md                   # Workflow principal acionado por /video
+├── .github/workflows/
+│   └── render-remotion.yml            # Renderização headless 1080p + FFmpeg -14 LUFS na nuvem
 ├── referencia-de-estilo/
-│   ├── estilo.md                     # Folha de estilo padrão editável (Quadro Branco)
-│   └── catalogo-estilos.md           # Catálogo técnico de 9 estilos visuais
+│   ├── estilo.md                      # Folha de estilo ativa (personalizações preservadas)
+│   ├── catalogo-estilos.md            # 30 estilos visuais prontos para código
+│   └── conhecimento/                  # Base modular: cameras-e-movimento, ilustracao-e-composicao, principios-animacao
 ├── engines/
-│   ├── remotion-studio/              # Vídeos explicativos, YouTube 16:9, gráficos complexos
-│   └── hyperframes-studio/           # Reels/Shorts 9:16, tipografia cinética e lotes
+│   ├── remotion-studio/               # Motor React/TS (dados, explicativos, 16:9 e 9:16 complexos)
+│   └── hyperframes-studio/            # Motor ágil (Reels/Shorts dinâmicos e motion rápido)
 ├── assets/
-│   ├── audio/                        # Narrações (Edge TTS ou gravadas)
-│   ├── legendas/                     # JSONs de timestamps por palavra (Whisper)
-│   └── sfx/                          # Efeitos sonoros (whoosh, cliques)
-└── exportacao/                       # Renderizações finais (.mp4)
+│   ├── audio/                         # Narrações (.mp3 / .wav)
+│   ├── legendas/                      # JSONs word-level sincronizados
+│   ├── sfx/                           # Efeitos sonoros e mapas de cues
+│   └── biblioteca/                    # Personagens, cenários e props com Reference Locks
+├── exportacao/                        # Vídeos finais renderizados (.mp4)
+└── render-target.json                 # Alvo automático para o GitHub Actions
 ```
 
-## Setup Local Rápido
+---
 
-### 1. Pré-requisitos de sistema e áudio
-- **Node.js 22+**
-- **FFmpeg**, **Edge TTS** e **Whisper**:
+## 🚀 Modo de Usar (Passo a Passo)
 
-```bash
-# Ubuntu / Debian
-sudo apt-get update && sudo apt-get install -y ffmpeg
-pipx install edge-tts
-pipx install openai-whisper
+### 1. Criar um vídeo do zero (Modo Entrevista Guiada)
+Ideal quando você tem apenas uma ideia e quer ser orientado pelo estúdio.
 
-# macOS (Homebrew)
-# brew install ffmpeg pipx
-# pipx install edge-tts && pipx install openai-whisper
+1. Abra o projeto **Imaginário** no Antigravity e digite apenas:
+   ```text
+   /video
+   ```
+2. O **`@diretor`** vai conduzir a entrevista perguntando:
+   - Tema, duração e formato (`9:16` vertical ou `16:9` horizontal).
+   - **Modo de produção:** Código Puro (Remotion/HyperFrames) ou Modo Híbrido (Google Flow + edição em código).
+   - **Estilo visual** (escolhendo entre os 30 estilos do catálogo ou mantendo o `estilo.md` atual).
+   - **Narração** (Edge TTS, Gemini TTS ou áudio próprio) e personalizações de cores, fontes e ritmo.
+3. **Ponto de Parada 1 (Roteiro):** O **`@roteirista`** entrega a tabela `Tempo | Cena | No quadro`. Revise o gancho dos primeiros 3 segundos e responda `"Aprovado"` (ou peça ajustes).
+4. **Produção:** O **`@audio-sync`** gera voz/legendas e o **`@dev-motion`** programa as cenas (para vídeos > 45s, você pode validar primeiro um sample de 15–20s).
+5. **Ponto de Parada 2 (Preview & Render):** O **`@qa-render`** audita o projeto. Após o seu `"ok"`, o vídeo é renderizado localmente ou enviado automaticamente para o GitHub Actions.
+
+### 2. Criar um vídeo rápido (Modo Direto)
+Ideal quando você já tem o roteiro, uma notícia ou todas as definições prontas. Basta mandar tudo junto com `/video`:
+
+```text
+/video
+Tema: 3 erros ao usar IA no trabalho
+Duração: 30 segundos | Formato: 9:16 | Motor: Remotion
+Estilo: Bento Grid Dark Mode + Tipografia Cinética
+Narração: voz masculina dinâmica pt-BR
+Pule a entrevista e siga direto para produção.
 ```
 
-### 2. Instalar os motores de vídeo
+O Swarm pula as perguntas já respondidas e avança direto para áudio, legendas, código e render.
 
-```bash
-# Remotion Studio
-npm --prefix engines/remotion-studio install
+### 3. Usar o Modo Híbrido (Google Flow + Remotion/FFmpeg)
+- Ao rodar `/video`, informe que deseja o **Modo Híbrido (Model Engine)**.
+- O **`@roteirista`** gera o roteiro e os **prompts auto-contidos por cena** (em inglês + tradução PT-BR, com lente, iluminação e continuidade de *End-Frame Linking*).
+- Gere os clipes brutos no Google Flow e salve-os no projeto.
+- O **`@dev-motion`** e o **`@qa-render`** tratam os clipes como *material bruto*, aplicando cortes no ritmo certo, narração, SFX e legendas dinâmicas dentro das *safe zones*.
 
-# HyperFrames Studio
-npm --prefix engines/hyperframes-studio install
-npm --prefix engines/hyperframes-studio run doctor
-```
+### 4. Pedir ajustes pontuais sem reiniciar o projeto
+Você pode chamar qualquer agente pelo nome diretamente no chat:
+- **Roteiro/Ritmo:** `@roteirista, deixe o gancho mais agressivo e reduza o vídeo para 30s.`
+- **Visual/Estilo:** `@dev-motion, troque o estilo para Amber Noir e aumente a fonte da legenda.`
+- **Áudio/Voz:** `@audio-sync, acelere a narração em +6% e reextraia o JSON de legendas.`
+- **Capa/Thumbnail:** `@diretor, gere a thumbnail 9:16 deste vídeo usando a skill thumbnail.`
 
-### 3. Como usar
-1. Abra a pasta `meu-estudio` no **Google Antigravity**.
-2. Dispare o workflow `/criar-video` para iniciar o pipeline guiado em 6 fases com aprovação de roteiro e preview antes de renderizar.
+### 5. Baixar o `.mp4` pronto (Render na Nuvem via GitHub Actions)
+Quando o sandbox do Antigravity estiver sem internet, o Swarm atualiza o `render-target.json` e faz o `git push` automaticamente:
+
+1. Aguarde ~2 a 4 minutos após a confirmação do push.
+2. Abra o repositório `Bavos/imaginario-edicao-e-criacao-de-videos` no celular ou PC.
+3. Acesse a aba **Actions** e toque na execução verde mais recente de **Render Remotion**.
+4. Role até **Artifacts** e clique no arquivo para baixar o `.mp4` final (`1080p`, `-14 LUFS`).
+
+> **Disparo manual (opcional):** Se quiser re-renderizar um vídeo antigo, vá em **Actions → Render Remotion → Run workflow**, selecione a branch `setup/workspace-inicial` e informe `composition_id` e `output_name`.
+
+### 6. Personalizar seu padrão visual
+- Edite `referencia-de-estilo/estilo.md` para mudar suas cores, fontes, ritmo e voz padrão (a trava `PRECISO DE VOCÊ` impede qualquer agente de sobrescrever esse arquivo sem sua autorização).
+- Salve personagens, cenários e objetos recorrentes em `assets/biblioteca/` para manter consistência visual em séries e canais *faceless*.
