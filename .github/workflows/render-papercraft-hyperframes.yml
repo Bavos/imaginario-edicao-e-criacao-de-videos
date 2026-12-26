@@ -2,6 +2,11 @@ name: Render Papercraft HyperFrames (16x9 + 3 Shorts)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - setup/workspace-inicial
+    paths:
+      - ".github/workflows/render-papercraft-hyperframes.yml"
 
 permissions:
   contents: read
