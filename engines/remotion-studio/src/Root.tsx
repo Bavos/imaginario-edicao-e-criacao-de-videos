@@ -8,6 +8,13 @@ import { ESTILO_PADRAO } from "./theme";
 import { SwarmVideo } from "./swarm/SwarmVideo";
 import { FPS, H, TOTAL_FRAMES, W } from "./swarm/tokens";
 import { IaRoi2027Video } from "./iaroi2027/IaRoi2027Video";
+import { Neuroplasticidade2DVideo } from "./neuroplasticidade2d/Neuroplasticidade2DVideo";
+import {
+  FPS as NEURO_FPS,
+  H as NEURO_H,
+  TOTAL_FRAMES as NEURO_FRAMES,
+  W as NEURO_W,
+} from "./neuroplasticidade2d/tokens";
 import {
   FPS as ROI_FPS,
   H as ROI_H,
@@ -56,6 +63,14 @@ export const RemotionRoot: React.FC = () => {
         fps={ROI_FPS}
         width={ROI_W}
         height={ROI_H}
+      />
+      <Composition
+        id="Neuroplasticidade2D"
+        component={Neuroplasticidade2DVideo}
+        durationInFrames={NEURO_FRAMES}
+        fps={NEURO_FPS}
+        width={NEURO_W}
+        height={NEURO_H}
       />
     </>
   );
