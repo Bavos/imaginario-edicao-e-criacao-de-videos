@@ -1,0 +1,88 @@
+{
+  "project": "o-saci-e-a-cuca-1921-papercraft",
+  "title": "O Saci e a Cuca (1921) — Aventura em Papercraft 2.5D",
+  "fps": 24,
+  "voice": "Puck",
+  "blocks": [
+    {
+      "id": "b01_pedrinho_barnabe",
+      "title": "Pedrinho e tio Barnabé",
+      "img": "img/c01_pedrinho_barnabe.jpg",
+      "fx": "dust_warm",
+      "warm": 0.42,
+      "origin": "50% 38%",
+      "s0": 1.02, "s1": 1.12, "x0": -1.5, "x1": 1.5, "y0": 0.5, "y1": -1.5,
+      "narration": "Em mil novecentos e vinte e um, Pedrinho ouviu de tio Barnabé o maior segredo da mata: para pegar um Saci no redemoinho, basta lançar uma peneira de cruzeta e prendê-lo numa garrafa com uma cruz talhada na rolha."
+    },
+    {
+      "id": "b02_captura_garrafa",
+      "title": "A peneira e a garrafa",
+      "img": "img/c02_captura_garrafa.jpg",
+      "fx": "whirlwind",
+      "warm": 0.48,
+      "origin": "50% 40%",
+      "s0": 1.03, "s1": 1.14, "x0": 2.0, "x1": -2.0, "y0": 1.0, "y1": -1.0,
+      "narration": "Quando o vento girou levantando folhas secas, Pedrinho foi rápido! Jogou a peneira de cruzeta, fechou a garrafa com a rolha marcada em cruz e só libertou o Saci quando ele prometeu ser seu guia na floresta."
+    },
+    {
+      "id": "b03_guia_na_mata",
+      "title": "O Saci como guia na mata",
+      "img": "img/c03_saci_guia_mata.jpg",
+      "fx": "fireflies",
+      "warm": 0.36,
+      "origin": "50% 38%",
+      "s0": 1.02, "s1": 1.12, "x0": -2.0, "x1": 2.0, "y0": 0.0, "y1": -1.5,
+      "narration": "Com seu gorro vermelho e o cachimbo aceso, o Saci saltitou pelas trilhas fechadas da mata virgem, mostrando a Pedrinho os caminhos secretos das árvores antigas e os sons misteriosos que só quem conhece a floresta entende."
+    },
+    {
+      "id": "b04_aviso_coruja",
+      "title": "O aviso da coruja",
+      "img": "img/c04_aviso_coruja.jpg",
+      "fx": "fireflies",
+      "warm": 0.32,
+      "origin": "50% 36%",
+      "s0": 1.02, "s1": 1.13, "x0": 1.5, "x1": -1.5, "y0": 0.5, "y1": -1.5,
+      "narration": "De repente, no alto de um galho iluminado pela lua, uma coruja sábia trouxe uma notícia terrível: a Cuca havia enfeitiçado Narizinho, transformando a menina em uma estátua de pedra escondida no fundo de sua caverna."
+    },
+    {
+      "id": "b05_sono_sete_anos",
+      "title": "Uma noite a cada sete anos",
+      "img": "img/c05_sono_sete_anos.jpg",
+      "fx": "sparkle_night",
+      "warm": 0.45,
+      "origin": "50% 38%",
+      "s0": 1.03, "s1": 1.13, "x0": -1.5, "x1": 1.5, "y0": 0.0, "y1": -1.5,
+      "narration": "O Saci arregalou os olhos e revelou a curiosidade mais incrível sobre a bruxa: a Cuca passa sete anos inteiros sem pregar o olho e dorme apenas uma única noite a cada sete anos. Por sorte, essa noite era hoje!"
+    },
+    {
+      "id": "b06_caverna_cuca",
+      "title": "A caverna da Cuca",
+      "img": "img/c06_caverna_cuca.jpg",
+      "fx": "cave_mist",
+      "warm": 0.52,
+      "origin": "50% 38%",
+      "s0": 1.02, "s1": 1.12, "x0": 0.0, "x1": 0.0, "y0": 1.0, "y1": -1.5,
+      "narration": "Em silêncio absoluto, os dois alcançaram a caverna de pedra da Cuca. A bruxa com cara de jacaré ressonava pesado em sono profundo, enquanto ali perto Narizinho permanecia imóvel, presa no feitiço frio da pedra."
+    },
+    {
+      "id": "b07_cipo_gota_testa",
+      "title": "O cipó e a gota d'água",
+      "img": "img/c07_cipo_gota_testa.jpg",
+      "fx": "water_drop",
+      "warm": 0.62,
+      "origin": "50% 38%",
+      "s0": 1.03, "s1": 1.15, "x0": 0.0, "x1": 0.0, "y0": 0.0, "y1": -2.0,
+      "narration": "Para quebrar o encanto sem acordar a fera, o Saci esticou um cipó fino sobre a testa da Cuca. Uma gota d'água cristalina escorreu devagarinho até tocar sua pele, desfazendo o feitiço no instante exato!"
+    },
+    {
+      "id": "b08_feitico_desfeito",
+      "title": "Feitiço desfeito",
+      "img": "img/c08_feitico_desfeito.jpg",
+      "fx": "golden_burst",
+      "warm": 0.72,
+      "origin": "50% 38%",
+      "s0": 1.02, "s1": 1.10, "x0": -1.0, "x1": 1.0, "y0": 0.5, "y1": -1.0,
+      "narration": "A pedra brilhou em dourado e Narizinho voltou à vida com um sorriso enorme! Pedrinho, Narizinho e o Saci voltaram salvos para o sítio. Se você gostou dessa história clássica, inscreva-se e conte nos comentários qual lenda quer ver depois!"
+    }
+  ]
+}

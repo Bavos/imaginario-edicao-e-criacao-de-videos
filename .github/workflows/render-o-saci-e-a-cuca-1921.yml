@@ -1,0 +1,74 @@
+name: Render O Saci e a Cuca (1921) — Papercraft 2.5D (16x9 + 3 Shorts)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - setup/workspace-inicial
+    paths:
+      - ".github/workflows/render-o-saci-e-a-cuca-1921.yml"
+      - "engines/hyperframes-studio/o-saci-e-a-cuca-1921-papercraft/**"
+      - "assets/audio/o-saci-e-a-cuca-1921-*.wav"
+      - "assets/legendas/o-saci-e-a-cuca-1921-cards.json"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg e fontes (Atkinson Hyperlegible / Inter)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg fonts-inter fonts-dejavu-core fonts-noto-color-emoji \
+            curl unzip || true
+          mkdir -p ~/.local/share/fonts
+          curl -sL "https://github.com/googlefonts/atkinson-hyperlegible/raw/main/fonts/ttf/AtkinsonHyperlegible-Bold.ttf" \
+            -o ~/.local/share/fonts/AtkinsonHyperlegible-Bold.ttf || true
+          curl -sL "https://github.com/googlefonts/atkinson-hyperlegible/raw/main/fonts/ttf/AtkinsonHyperlegible-Regular.ttf" \
+            -o ~/.local/share/fonts/AtkinsonHyperlegible-Regular.ttf || true
+          fc-cache -f || true
+
+      - name: Instalar Playwright + Chromium
+        run: |
+          pip install --no-cache-dir playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Renderizar 16:9 + 3 Shorts 9:16 (24fps, H.264, AAC 48kHz, EQ +2.5dB@3kHz, Ducking -13dB, -14 LUFS)
+        run: |
+          python3 engines/hyperframes-studio/o-saci-e-a-cuca-1921-papercraft/render_all.py
+
+      - name: Listar entregáveis gerados
+        run: |
+          ls -lh exportacao/o-saci-e-a-cuca-16x9.mp4 \
+                 exportacao/short-01-garrafa-e-peneira.mp4 \
+                 exportacao/short-02-uma-noite-em-sete-anos.mp4 \
+                 exportacao/short-03-curiosidades-da-cuca.mp4 \
+                 exportacao/capa-o-saci-e-a-cuca.png \
+                 exportacao/pacote-publicacao-saci-cuca.md
+
+      - name: Upload dos artifacts MP4 + PNG + MD
+        uses: actions/upload-artifact@v4
+        with:
+          name: o-saci-e-a-cuca-1921-papercraft-pacote
+          path: |
+            exportacao/o-saci-e-a-cuca-16x9.mp4
+            exportacao/short-01-garrafa-e-peneira.mp4
+            exportacao/short-02-uma-noite-em-sete-anos.mp4
+            exportacao/short-03-curiosidades-da-cuca.mp4
+            exportacao/capa-o-saci-e-a-cuca.png
+            exportacao/pacote-publicacao-saci-cuca.md
+          retention-days: 14
+          if-no-files-found: error

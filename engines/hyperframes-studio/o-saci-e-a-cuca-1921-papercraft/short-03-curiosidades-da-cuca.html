@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Short 03 — Curiosidades da Cuca (9:16)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #14222B;
+    font-family: 'Atkinson Hyperlegible', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #14222B;
+  }
+  .bg-layer {
+    position: absolute;
+    inset: -3%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    will-change: transform, opacity;
+  }
+  #warm-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 40%, rgba(233,196,106,0.52) 0%, rgba(231,111,81,0.16) 45%, rgba(20,34,43,0) 76%);
+    mix-blend-mode: screen;
+    opacity: 0.30;
+  }
+  #vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(14,17,22,0.12) 0%, rgba(14,17,22,0) 26%, rgba(14,17,22,0) 64%, rgba(14,17,22,0.48) 100%);
+  }
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    pointer-events: none;
+  }
+  #subtitle-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 48px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #subtitle-box {
+    max-width: 980px;
+    padding: 18px 30px;
+    border-radius: 18px;
+    background: rgba(14, 17, 22, 0.86);
+    color: #F7F4EB;
+    font-family: 'Atkinson Hyperlegible', 'Inter', system-ui, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.28;
+    text-align: center;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="layer-a" class="bg-layer"></div>
+    <div id="layer-b" class="bg-layer"></div>
+    <div id="warm-glow"></div>
+    <canvas id="fx-canvas"></canvas>
+    <div id="vignette"></div>
+    <div id="subtitle-wrap">
+      <div id="subtitle-box"></div>
+    </div>
+  </div>
+  <script src="player.js"></script>
+  <script>
+    window.initPapercraftPlayer({
+      width: 1080,
+      height: 1920,
+      totalDuration: 142.654,
+      clipStart: 87.592,
+      clipEnd: 142.654,
+      scenes: [{"id": "b01_pedrinho_barnabe", "title": "Pedrinho e tio Barnabé", "img": "img/c01_pedrinho_barnabe.jpg", "fx": "dust_warm", "warm": 0.42, "origin": "50% 38%", "s0": 1.02, "s1": 1.12, "x0": -1.5, "x1": 1.5, "y0": 0.5, "y1": -1.5, "start": 0.0, "end": 17.601, "speech_start": 0.3, "speech_end": 17.151, "speech_dur": 16.851}, {"id": "b02_captura_garrafa", "title": "A peneira e a garrafa", "img": "img/c02_captura_garrafa.jpg", "fx": "whirlwind", "warm": 0.48, "origin": "50% 40%", "s0": 1.03, "s1": 1.14, "x0": 2.0, "x1": -2.0, "y0": 1.0, "y1": -1.0, "start": 17.376, "end": 32.083, "speech_start": 17.601, "speech_end": 31.633, "speech_dur": 14.032}, {"id": "b03_guia_na_mata", "title": "O Saci como guia na mata", "img": "img/c03_saci_guia_mata.jpg", "fx": "fireflies", "warm": 0.36, "origin": "50% 38%", "s0": 1.02, "s1": 1.12, "x0": -2.0, "x1": 2.0, "y0": 0.0, "y1": -1.5, "start": 31.858, "end": 48.214, "speech_start": 32.083, "speech_end": 47.764, "speech_dur": 15.681}, {"id": "b04_aviso_coruja", "title": "O aviso da coruja", "img": "img/c04_aviso_coruja.jpg", "fx": "fireflies", "warm": 0.32, "origin": "50% 36%", "s0": 1.02, "s1": 1.13, "x0": 1.5, "x1": -1.5, "y0": 0.5, "y1": -1.5, "start": 47.989, "end": 67.934, "speech_start": 48.214, "speech_end": 67.484, "speech_dur": 19.27}, {"id": "b05_sono_sete_anos", "title": "Uma noite a cada sete anos", "img": "img/c05_sono_sete_anos.jpg", "fx": "sparkle_night", "warm": 0.45, "origin": "50% 38%", "s0": 1.03, "s1": 1.13, "x0": -1.5, "x1": 1.5, "y0": 0.0, "y1": -1.5, "start": 67.709, "end": 87.817, "speech_start": 67.934, "speech_end": 87.367, "speech_dur": 19.433}, {"id": "b06_caverna_cuca", "title": "A caverna da Cuca", "img": "img/c06_caverna_cuca.jpg", "fx": "cave_mist", "warm": 0.52, "origin": "50% 38%", "s0": 1.02, "s1": 1.12, "x0": 0.0, "x1": 0.0, "y0": 1.0, "y1": -1.5, "start": 87.592, "end": 107.024, "speech_start": 87.817, "speech_end": 106.574, "speech_dur": 18.758}, {"id": "b07_cipo_gota_testa", "title": "O cipó e a gota d'água", "img": "img/c07_cipo_gota_testa.jpg", "fx": "water_drop", "warm": 0.62, "origin": "50% 38%", "s0": 1.03, "s1": 1.15, "x0": 0.0, "x1": 0.0, "y0": 0.0, "y1": -2.0, "start": 106.799, "end": 123.358, "speech_start": 107.024, "speech_end": 122.908, "speech_dur": 15.883}, {"id": "b08_feitico_desfeito", "title": "Feitiço desfeito", "img": "img/c08_feitico_desfeito.jpg", "fx": "golden_burst", "warm": 0.72, "origin": "50% 38%", "s0": 1.02, "s1": 1.1, "x0": -1.0, "x1": 1.0, "y0": 0.5, "y1": -1.0, "start": 123.133, "end": 142.654, "speech_start": 123.358, "speech_end": 141.854, "speech_dur": 18.497}],
+      cards: [{"scene_id": "b01_pedrinho_barnabe", "start": 0.3, "end": 5.837, "text": "Em mil novecentos e vinte e um,\nPedrinho ouviu de tio Barnabé o maior"}, {"scene_id": "b01_pedrinho_barnabe", "start": 5.837, "end": 11.855, "text": "segredo da mata: para pegar um Saci no\nredemoinho, basta lançar uma peneira"}, {"scene_id": "b01_pedrinho_barnabe", "start": 11.855, "end": 17.151, "text": "de cruzeta e prendê-lo numa garrafa\ncom uma cruz talhada na rolha."}, {"scene_id": "b02_captura_garrafa", "start": 17.601, "end": 22.691, "text": "Quando o vento girou levantando folhas\nsecas, Pedrinho foi rápido! Jogou a"}, {"scene_id": "b02_captura_garrafa", "start": 22.691, "end": 27.437, "text": "peneira de cruzeta, fechou a garrafa\ncom a rolha marcada em cruz e só"}, {"scene_id": "b02_captura_garrafa", "start": 27.437, "end": 31.633, "text": "libertou o Saci quando ele prometeu\nser seu guia na floresta."}, {"scene_id": "b03_guia_na_mata", "start": 32.083, "end": 37.262, "text": "Com seu gorro vermelho e o cachimbo\naceso, o Saci saltitou pelas trilhas"}, {"scene_id": "b03_guia_na_mata", "start": 37.262, "end": 42.297, "text": "fechadas da mata virgem, mostrando a\nPedrinho os caminhos secretos das"}, {"scene_id": "b03_guia_na_mata", "start": 42.297, "end": 47.188, "text": "árvores antigas e os sons misteriosos\nque só quem conhece a floresta"}, {"scene_id": "b03_guia_na_mata", "start": 47.188, "end": 47.764, "text": "entende."}, {"scene_id": "b04_aviso_coruja", "start": 48.214, "end": 54.395, "text": "De repente, no alto de um galho\niluminado pela lua, uma coruja sábia"}, {"scene_id": "b04_aviso_coruja", "start": 54.395, "end": 60.212, "text": "trouxe uma notícia terrível: a Cuca\nhavia enfeitiçado Narizinho,"}, {"scene_id": "b04_aviso_coruja", "start": 60.212, "end": 66.757, "text": "transformando a menina em uma estátua\nde pedra escondida no fundo de sua"}, {"scene_id": "b04_aviso_coruja", "start": 66.757, "end": 67.484, "text": "caverna."}, {"scene_id": "b05_sono_sete_anos", "start": 67.934, "end": 74.599, "text": "O Saci arregalou os olhos e revelou a\ncuriosidade mais incrível sobre a"}, {"scene_id": "b05_sono_sete_anos", "start": 74.599, "end": 81.64, "text": "bruxa: a Cuca passa sete anos inteiros\nsem pregar o olho e dorme apenas uma"}, {"scene_id": "b05_sono_sete_anos", "start": 81.64, "end": 87.367, "text": "única noite a cada sete anos. Por\nsorte, essa noite era hoje!"}, {"scene_id": "b06_caverna_cuca", "start": 87.817, "end": 93.949, "text": "Em silêncio absoluto, os dois\nalcançaram a caverna de pedra da Cuca."}, {"scene_id": "b06_caverna_cuca", "start": 93.949, "end": 100.622, "text": "A bruxa com cara de jacaré ressonava\npesado em sono profundo, enquanto ali"}, {"scene_id": "b06_caverna_cuca", "start": 100.622, "end": 106.574, "text": "perto Narizinho permanecia imóvel,\npresa no feitiço frio da pedra."}, {"scene_id": "b07_cipo_gota_testa", "start": 107.024, "end": 112.611, "text": "Para quebrar o encanto sem acordar a\nfera, o Saci esticou um cipó fino"}, {"scene_id": "b07_cipo_gota_testa", "start": 112.611, "end": 118.517, "text": "sobre a testa da Cuca. Uma gota d'água\ncristalina escorreu devagarinho até"}, {"scene_id": "b07_cipo_gota_testa", "start": 118.517, "end": 122.908, "text": "tocar sua pele, desfazendo o feitiço\nno instante exato!"}, {"scene_id": "b08_feitico_desfeito", "start": 123.358, "end": 129.261, "text": "A pedra brilhou em dourado e Narizinho\nvoltou à vida com um sorriso enorme!"}, {"scene_id": "b08_feitico_desfeito", "start": 129.261, "end": 135.007, "text": "Pedrinho, Narizinho e o Saci voltaram\nsalvos para o sítio. Se você gostou"}, {"scene_id": "b08_feitico_desfeito", "start": 135.007, "end": 140.989, "text": "dessa história clássica, inscreva-se e\nconte nos comentários qual lenda quer"}, {"scene_id": "b08_feitico_desfeito", "start": 140.989, "end": 141.854, "text": "ver depois!"}]
+    });
+  </script>
+</body>
+</html>
