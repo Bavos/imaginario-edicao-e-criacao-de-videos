@@ -130,7 +130,8 @@ As 6 regras abaixo valem em **todos os passos** deste workflow e têm precedênc
    - Consuma diretamente `assets/legendas/<projeto>.json` para renderizar legendas sincronizadas palavra por palavra com destaque da palavra ativa e respeito às safe areas (`1920x1080` para `16:9` e `1080x1920` para `9:16`);
    - Integre a trilha de narração e os pontos de SFX conforme `assets/sfx/<projeto>-sfx.json`.
 5. **Checagem estática leve (sem instalar pacotes):** Quando as dependências do motor já estiverem instaladas, valide o código com os scripts existentes (`npm run typecheck` no Remotion ou `npm run lint` / `npm run check` no HyperFrames).
-6. **Passagem de bastão:** Entregue o código implementado ao `@diretor`, que libera o Passo 5 para `@qa-render`.
+6. **Amostra curta (vídeos > 45s):** Quando `duracao_segundos > 45`, ofereça ao usuário (via `@diretor`) a opção de implementar e validar primeiro uma **amostra curta de 15 a 20 segundos** (trecho inicial com gancho + primeira transição + legenda sincronizada) antes de codificar o vídeo completo.
+7. **Passagem de bastão:** Entregue o código implementado ao `@diretor`, que libera o Passo 5 para `@qa-render`.
 
 ---
 
@@ -146,10 +147,12 @@ As 6 regras abaixo valem em **todos os passos** deste workflow e têm precedênc
    - **Conformidade com `estilo.md` e `briefing.json`:** respeito fiel a paleta, fontes, ritmo, transições e SFX.
 3. **Tratamento de defeitos:** `@qa-render` **NUNCA** edita código dentro de `engines/` ou `referencia-de-estilo/`. Caso encontre defeitos, devolve uma lista objetiva de correções ao `@dev-motion` via `@diretor` e reaudita após a correção.
 4. **Inicialização do preview local:** Aprovado na auditoria, suba o servidor de preview local do motor (`remotion studio` em `engines/remotion-studio/` ou `hyperframes preview` em `engines/hyperframes-studio/`), sem instalar dependências silenciosamente.
+   - **Trava opcional de amostra curta (15–20s para vídeos > 45s):** se o vídeo tiver duração **acima de 45 segundos**, apresente a opção explícita de validar primeiro uma **amostra curta de 15 a 20 segundos** (gancho inicial + primeira transição + legenda) para aprovação de estilo e ritmo antes de concluir/renderizar o vídeo completo.
 5. **Entrega ao Orquestrador:** Informe a URL/instruções do preview e o resumo da auditoria ao `@diretor`.
 
 > ### PONTO DE PARADA — Aprovação Humana 2 (Preview Local & Autorização de Render)
 > - `@diretor` apresenta ao usuário o preview local e o resultado da auditoria de QA, solicitando confirmação final ou pedidos de ajustes finos.
+> - Para vídeos **acima de 45 segundos**, destaque claramente a opção de aprovar primeiro a **amostra curta (15–20s)** antes de avançar para o vídeo completo.
 > - Caso o usuário peça ajustes, `@diretor` roteia exclusivamente ao agente dono da fase impactada:
 >   - Mudança de texto/estrutura de cenas -> `@roteirista` (Passo 2, reexecutando passos subsequentes necessários);
 >   - Mudança de voz, ritmo de fala, timestamps ou SFX -> `@audio-sync` (Passo 3);

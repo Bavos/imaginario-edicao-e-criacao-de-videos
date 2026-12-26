@@ -93,7 +93,7 @@ Inspecione o código gerado em `engines/<motor>/` (somente leitura, via `rg`/AST
    - Conferir matematicamente que `durationInFrames / fps` (Remotion) ou `window.__timelines["main"].duration()` (HyperFrames) coincide com a duração real do áudio medida via `ffprobe` e `duration` de `assets/legendas/<projeto>.json`, sem truncar a palavra final.
    - Verificar consumo de `segments[].words[]` em blocos de **2 a 4 palavras**, destaque exato em `[word.start, word.end]` e presença de todos os eventos de `assets/sfx/<projeto>-sfx.json` (`volume_sfx_db: -16`).
 4. **Checklist 4 — Conformidade com `estilo.md`, `catalogo-estilos.md` e `briefing.json`:**
-   - Confirmar fidelidade integral à paleta, tipografia, preset escolhido entre os **24 estilos**, física `spring`, ritmo (`pattern interrupts` a cada 4–6s) e preservação intacta de composições antigas e arquivos base.
+   - Confirmar fidelidade integral à paleta, tipografia, preset escolhido entre os **30 estilos**, física `spring`, ritmo (`pattern interrupts` a cada 4–6s) e preservação intacta de composições antigas e arquivos base.
 
 #### 5.3 Gate de Aprovação da Auditoria
 - **SE REPROVADO (1 ou mais defeitos encontrados):**
@@ -107,14 +107,15 @@ Inspecione o código gerado em `engines/<motor>/` (somente leitura, via `rg`/AST
 - **SE APROVADO (todos os 4 eixos em conformidade):**
   - Prossiga imediatamente para a subida do Preview Local.
 
-#### 5.4 Subida do Preview Local (com Opção de Preview Rápido 720p) *(PONTO DE PARADA DO PASSO 5)*
+#### 5.4 Subida do Preview Local (com Amostra Curta 15–20s e Preview Rápido 720p) *(PONTO DE PARADA DO PASSO 5)*
 1. Suba o servidor de preview local conforme o motor definido em `briefing.json`:
    - **Remotion (`engines/remotion-studio/`):** execute `npm run dev` (`remotion studio`) e registre a URL local ativa + o ID exato da composição do `<projeto>`.
    - **HyperFrames (`engines/hyperframes-studio/`):** execute `npm run dev` (`hyperframes preview`) apontando para `<projeto>.html` e registre a URL local ativa.
+   - **Trava opcional de Amostra Curta (15–20s para vídeos > 45s):** quando `duracao_segundos > 45`, ofereça explicitamente validar primeiro um trecho inicial de **15 a 20 segundos** (gancho + primeira transição + legenda sincronizada) para aprovação de estilo e ritmo antes de codificar/renderizar o vídeo completo. No Remotion, indique o recorte de frames equivalente (`0` até `Math.round(20 * fps)`) ou composição de amostra (`--frames=0-450` / `0-600`, sempre após trava `## PRECISO DE VOCÊ` se for gravar em disco).
    - **Opção de Preview Rápido (720p):** sempre que o usuário preferir validar um arquivo de vídeo leve antes do render definitivo em 1080p (ou quando o preview interativo não for suficiente), ofereça um **preview rápido em 720p** (`1280x720` para 16:9 ou `720x1280` para 9:16, `crf 26`) com aviso claro antes de gerar qualquer arquivo em disco.
 2. Entregue ao **`@diretor`** para o **PONTO DE PARADA (Aprovação Humana 2)** do workflow `/video`:
    - Resumo objetivo do parecer de QA (Aprovado nos 4 itens do checklist);
-   - URL do preview interativo e opção de preview rápido 720p antes do render final em 1080p;
+   - URL do preview interativo, opção de **amostra curta de 15–20s** (quando `duracao_segundos > 45`) e opção de preview rápido 720p antes do render final em 1080p;
    - Convite para aprovar o render final ou solicitar ajustes finos.
 3. **PARE AQUI.** Não avance para o Passo 6 nem escreva em `exportacao/` sem aprovação explícita do usuário repassada pelo `@diretor`.
    - Caso o usuário solicite ajustes finos no preview, aguarde o `@diretor` acionar o agente dono da fase correspondente (`@dev-motion`, `@audio-sync` ou `@roteirista`) e refaça a auditoria + preview após a atualização.

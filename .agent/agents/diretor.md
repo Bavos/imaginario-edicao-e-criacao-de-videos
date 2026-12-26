@@ -56,7 +56,7 @@ Conforme a matriz de propriedade de escrita definida em `.agent/rules/swarm-prot
 ### 4.1 Entradas obrigatórias
 - Solicitação inicial do usuário acionando `/video`;
 - `referencia-de-estilo/estilo.md` (tokens ativos do estúdio — padrão `quadro_branco`, voz padrão `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, `volume_sfx_db: -16`, `max_palavras_por_bloco: 5`);
-- `referencia-de-estilo/catalogo-estilos.md` (os **24 presets visuais profissionais** divididos em 4 categorias: Explicativo & Técnico, Arte & Ilustração, Tech/UI & Futurista, Viral/Cinema & Editorial);
+- `referencia-de-estilo/catalogo-estilos.md` (os **30 presets visuais profissionais** divididos em 5 categorias: Explicativo & Técnico, Arte & Ilustração, Tech/UI & Futurista, Viral/Cinema & Editorial e Narrativo & Séries);
 - Inventário real de skills instaladas (globais e locais);
 - Nas fases subsequentes: `roteiro.md` (Passo 2), resumo de artefatos de `@audio-sync` (Passo 3), status técnico de `@dev-motion` (Passo 4), URL de preview e auditoria de `@qa-render` (Passo 5) e relatório `ffprobe` de `@qa-render` (Passo 6).
 
@@ -94,6 +94,7 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
     "diretorio": "engines/remotion-studio/",
     "justificativa": "Formato 16:9 explicativo com gráficos e cenas detalhadas."
   },
+  "modo_producao": "codigo_puro",
   "estilo_visual": {
     "estilo_base": "quadro_branco",
     "origem": "referencia-de-estilo/estilo.md",
@@ -173,6 +174,7 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
 > - `projeto` deve ser um slug curto em `kebab-case` (somente `a-z`, `0-9` e `-`, sem acentos ou espaços).
 > - `formato`: para `16:9` use `1920x1080`; para `9:16` use `1080x1920`; `fps` padrão `30` (ou `60` se solicitado pelo usuário).
 > - `motor.id`: somente `"remotion"` (`engines/remotion-studio/`) ou `"hyperframes"` (`engines/hyperframes-studio/`).
+> - `modo_producao`: `"codigo_puro"` (Remotion/HyperFrames puro) ou `"hibrido_google_flow"` (clipes gerados como *source footage* no Google Flow + edição/ritmo/SFX/legendas via skill `.agent/skills/model-engine/SKILL.md`).
 > - `narracao.modo`: `"edge-tts"` (com `voz` padrão `"pt-BR-AntonioNeural"` ou `"pt-BR-FranciscaNeural"` e `arquivo_usuario: null`) ou `"audio_proprio"` (com `arquivo_usuario` preenchido com o caminho original fornecido pelo usuário e `caminhos.audio` refletindo o arquivo validado sem sobrescrever o original).
 
 ---
@@ -184,7 +186,7 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
 1. **Inspeção prévia de estilo e skills:**
    - Leia `referencia-de-estilo/estilo.md` e `referencia-de-estilo/catalogo-estilos.md`.
    - Verifique silenciosamente as skills instaladas (globais em `~/.gemini/skills/`, `~/.gemini/config/skills/` e plugins ativos; locais em `.agent/skills/` e `.agents/skills/`) compatíveis com todas as fases do `/video`.
-2. **Entrevista obrigatória (7 eixos):**
+2. **Entrevista obrigatória (7 eixos + modo de produção):**
    - Reconheça o que o usuário já informou no comando inicial e faça de forma numerada, clara e objetiva apenas as perguntas pendentes entre os itens abaixo:
      1. **Tema, objetivo, público-alvo e gancho de 3s:** qual é o tema central, o objetivo principal do vídeo, o público-alvo, o gancho de impacto nos primeiros **3 segundos** (`gancho_3s`) e o nome curto/slug `<projeto>` desejado?
      2. **Duração aproximada:** qual a duração-alvo do vídeo (ex.: `30s`, `60s`, `3 min`)?
@@ -192,16 +194,18 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
         - **Validação automática de Safe Zone:**
           - **TikTok / Reels / YouTube Shorts (`9:16`):** aplicar `topo_pct: 15`, `base_pct: 22`, `direita_pct: 12`, `esquerda_pct: 5`;
           - **YouTube / LinkedIn (`16:9`):** aplicar title-safe `5%` em todas as bordas (`topo_pct: 5`, `base_pct: 5`, `esquerda_pct: 5`, `direita_pct: 5`).
-     4. **Estilo visual:** deseja manter o padrão ativo em `referencia-de-estilo/estilo.md` (`quadro_branco`) ou escolher um dos **24 presets** de `referencia-de-estilo/catalogo-estilos.md` (Categorias: *Explicativo & Técnico*, *Arte & Ilustração*, *Tech, UI & Futurista* ou *Viral, Cinema & Editorial*)?
+     4. **Estilo visual:** deseja manter o padrão ativo em `referencia-de-estilo/estilo.md` (`quadro_branco`) ou escolher um dos **30 presets** de `referencia-de-estilo/catalogo-estilos.md` (Categorias: *Explicativo & Técnico*, *Arte & Ilustração*, *Tech, UI & Futurista*, *Viral, Cinema & Editorial* ou *Narrativo & Séries*)?
      5. **Narração:** gerar voz via **`edge-tts`** (padrão `pt-BR-AntonioNeural` masculina ou `pt-BR-FranciscaNeural` feminina, podendo ajustar taxa/tom) ou utilizar um **áudio próprio** já gravado (informando o caminho do arquivo)?
      6. **Personalização:** deseja manter os padrões do estilo escolhido ou ajustar **cores**, **letras (fontes)** e **ritmo** (velocidade, frequência de cortes, `chicote_rapido` vs `camera_continua`)?
      7. **Aprovação de roteiro:** confirma que deseja revisar o roteiro e a tabela de storyboard antes de sintetizarmos o áudio e gerarmos o código?
+     8. **Modo de produção *(opcional)*:** prefere **Modo Código Puro (Remotion/HyperFrames)** ou **Modo Híbrido (Google Flow + Remotion/FFmpeg)** (usando a skill `.agent/skills/model-engine/SKILL.md` para prompts ópticos e *source footage*)?
 3. **Validação de gancho (3s) e recomendação explícita do motor:**
    - Valide se `gancho_3s` está claro, direto e capaz de prender atenção antes dos 3 segundos iniciais.
    - Com base nas respostas, recomende o motor adequado explicando brevemente o motivo:
      - **Remotion (`engines/remotion-studio/`):** recomendar para **`16:9`**, vídeos explicativos complexos, gráficos/visualização de dados, componentes React ricos e cenas longas;
      - **HyperFrames (`engines/hyperframes-studio/`):** recomendar para **`9:16`**, Reels, Shorts, TikTok e vídeos curtos/dinâmicos de alto ritmo e tipografia cinética.
    - Confirme explicitamente com o usuário o motor escolhido antes de gravar `briefing.json`.
+   - Caso o usuário escolha o **Modo Híbrido (Google Flow + Remotion/FFmpeg)**, inclua `.agent/skills/model-engine/SKILL.md` em `skills_selecionadas` para orientar o `@roteirista` (prompts EN + PT-BR), o `@audio-sync` (fallback `.wav` Gemini TTS se necessário) e o `@dev-motion` (tratamento como *source footage*).
 4. **Mapeamento e declaração explícita de skills instaladas:**
    - **Antes** de gravar `briefing.json`, mapeie explicitamente e liste ao usuário quais skills instaladas (globais + `.agent/skills/` + `.agents/skills/`) serão usadas em cada fase (`diretor`, `roteirista`, `audio_sync`, `dev_motion`, `qa_render`), registrando tudo em `skills_selecionadas` no `briefing.json`.
 5. **Verificação de sobrescrita e gravação:**

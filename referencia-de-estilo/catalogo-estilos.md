@@ -1,6 +1,6 @@
-# Catálogo Técnico de Estilos Visuais (24 Presets) — `meu-estudio`
+# Catálogo Técnico de Estilos Visuais (30 Presets) — `meu-estudio`
 
-Referência completa de implementação em código (**Remotion** e **HyperFrames**) para os **24 presets visuais profissionais** suportados pelo estúdio, organizados em **4 categorias**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec` e `random(seed)`), **Técnica em Código (CSS/SVG/Canvas/Filter)** e **Melhor uso**.
+Referência completa de implementação em código (**Remotion** e **HyperFrames**) para os **30 presets visuais profissionais** suportados pelo estúdio, organizados em **5 categorias**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec` e `random(seed)`), **Técnica em Código (CSS/SVG/Canvas/Filter)** e **Melhor uso**.
 
 ---
 
@@ -443,3 +443,112 @@ Referência completa de implementação em código (**Remotion** e **HyperFrames
 - **Técnica em Código (CSS/SVG/Canvas/Filter)**:
   - CSS Grid responsivo (`display: grid`, `gap: 16px`, `border-radius: 20px`) dentro de container `perspective(1200px)`, bordas com gradiente sutil e gráficos/KPIs internos animados por `frame`/`timeSec`.
 - **Melhor uso**: Apresentações comerciais, pitch decks em vídeo, lançamentos de SaaS, comparativos de features e vídeos de produto no LinkedIn/YouTube.
+
+---
+
+## Categoria E — Narrativo & Séries (6 estilos)
+
+### 25. Rubber Hose Animation
+- **Identificador (`estilo_base`)**: `rubber_hose`
+- **Paleta (Hex)**:
+  - Fundo película vintage: `#F4EAD5` (creme envelhecido) ou `#1B1917` (sépia escuro)
+  - Tinta principal: `#161412` (preto carvão)
+  - Meios-tons sépia: `#8C7A6B` e `#C7B8A1`
+  - Destaque retrô opcional: `#B91C1C` (vermelho cereja desbotado)
+- **Tipografia**:
+  - Título: `"Luckiest Guy"` ou `"Playfair Display"` (800, contorno fino `#161412`, leve arco)
+  - Corpo / legendas: `"IBM Plex Mono"` ou `"Inter"` (700)
+- **Física/Movimento**:
+  - Membros elásticos em curvas Bézier contínuas com *Squash & Stretch* pronunciado, quique rítmico no *beat* (`spring({ damping: 8, stiffness: 150 })`) e *boil* de traço determinístico a `12fps` (`Math.floor(frame / (fps / 12))`).
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Personagens SVG com braços/pernas em `<path>` `stroke-width: 8`–`12`, `stroke-linecap: "round"`, olhos em fatia de torta (*pie-cut eyes*), luvas brancas, vinheta circular e grão de filme 16mm determinístico (`<feTurbulence>` com `seed` ligada ao `frame`).
+- **Melhor uso**: Séries de humor ácido, fábulas modernas, storytelling nostálgico anos 30 e vídeos explicativos com mascote carismático.
+
+---
+
+### 26. Retro TV 3 AM
+- **Identificador (`estilo_base`)**: `retro_tv_3am`
+- **Paleta (Hex)**:
+  - Fundo tubo CRT: `#070B14` (azul-preto noturno)
+  - Glow de tela: `#38BDF8` (azul tubo frio) e `#1E3A5F`
+  - Texto/OSD: `#E2E8F0` (branco fosco)
+  - Destaque VHS/REC: `#EF4444` (vermelho REC) e `#FACC15` (timestamp amarelo)
+- **Tipografia**:
+  - Título / OSD: `"VT323"` ou `"JetBrains Mono"` (700, caixa alta, leve aberração cromática)
+  - Corpo / legendas: `"IBM Plex Mono"` (600, `tabular-nums`)
+- **Física/Movimento**:
+  - Interferência VHS determinística baseada em `random(seed + frame)`, *flicker* sutil de brilho, deslocamento horizontal esporádico (*tracking glitch*) de 2–4 frames e zoom lento atmosférico.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Scanlines CRT (`repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0 2px, transparent 2px 4px)`), moldura com cantos arredondados e vinheta escura, aberração RGB (`text-shadow: -1.5px 0 #00E5FF, 1.5px 0 #EF4444`) e carimbo `PLAY ▶` / `03:14 AM` fixo dentro da *safe zone*.
+- **Melhor uso**: Mistérios, curiosidades da madrugada, histórias reais bizarras, *icebergs*, lendas urbanas e Shorts/Reels de alta retenção.
+
+---
+
+### 27. Pixel Theater
+- **Identificador (`estilo_base`)**: `pixel_theater`
+- **Paleta (Hex)**:
+  - Fundo palco noturno: `#120E24` (índigo 16-bit)
+  - Cortinas / madeira: `#6D1A36` (vinho teatral) e `#3B2418`
+  - Iluminação palco: `#FDE68A` (holofote quente)
+  - Destaques RPG: `#38BDF8` (ciano), `#4ADE80` (verde), `#FB7185` (coral)
+- **Tipografia**:
+  - Título / diálogos: `"Press Start 2P"` ou `"Silkscreen"` (pixel art nítida, `font-smooth: never`)
+  - Apoio / legendas: `"VT323"` ou `"JetBrains Mono"` (700, dentro de caixa de diálogo com borda pixelada)
+- **Física/Movimento**:
+  - Movimentação em grade discreta (`Math.round(pos / 4) * 4`), abertura de cortinas laterais em paralelo, ciclo de caminhada em 4 frames quantizados (`12fps`) e texto surgindo caractere por caractere determinístico.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Sprites SVG/PNG renderizados com `image-rendering: pixelated` e `shape-rendering: crispEdges`, camadas de palco (`bg` cenário, `mid` atores, `fg` cortinas e holofote cônico translúcido) e caixas de diálogo com `box-shadow` em degrau.
+- **Melhor uso**: Storytelling episódico, lore de games, parábolas tech, explicações narrativas criativas e séries com personagens recorrentes.
+
+---
+
+### 28. Amber Noir
+- **Identificador (`estilo_base`)**: `amber_noir`
+- **Paleta (Hex)**:
+  - Sombras profundas (cidade noturna): `#09090B` e `#141210`
+  - Luz âmbar/laranja quente: `#F59E0B` e `#D97706`
+  - Brilho quente máximo: `#FEF3C7`
+  - Contraste frio secundário (neblina/chuva): `#1E293B`
+- **Tipografia**:
+  - Título: `"Playfair Display"` ou `"Barlow Condensed"` (800, tracking `0.02em`)
+  - Corpo / legendas: `"Inter"` (600, alto contraste `#FEF3C7` sobre fundo translúcido escuro)
+- **Física/Movimento**:
+  - Câmera *dolly-in* lenta e dramática (`scale: 1.0 -> 1.07`), chuva diagonal determinística guiada por `frame` e `random(seed)` e varreduras suaves de luz de poste/persiana.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Iluminação *Rembrandt* e *Rim Light* âmbar com `radial-gradient` em `mix-blend-mode: screen`, silhuetas em camadas com névoa volumétrica e `filter: contrast(1.22) saturate(1.1)` com vinheta densa.
+- **Melhor uso**: Thrillers, narrativas urbanas, finanças/investigações dramáticas, documentários de negócios e clipes híbridos no Google Flow.
+
+---
+
+### 29. Paper Stop Motion
+- **Identificador (`estilo_base`)**: `paper_stop_motion`
+- **Paleta (Hex)**:
+  - Fundo cartolina: `#F2E9DC` (kraft claro) ou `#1F2937` (cartolina azul-ardósia)
+  - Recortes físicos: `#D9480F` (laranja queimado), `#0B7285` (azul petróleo), `#E67700` (mostarda), `#2B8A3E` (verde folha)
+  - Texto primário: `#1A1A1A` / `#F8FAFC`
+- **Tipografia**:
+  - Título: `"Fraunces"` ou `"Fredoka"` (700/800)
+  - Corpo / legendas: `"DM Sans"` ou `"Inter"` (600, em tiras de papel com borda rasgada)
+- **Física/Movimento**:
+  - Animação estritamente quantizada em **12fps** (`const stepFrame = Math.floor(frame / (fps / 12))`) com micro-variação determinística de posição e ângulo (`±1.5deg`, `±2px`) via `random(seed + stepFrame)` simulando manipulação quadro a quadro.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Recortes com `clip-path: polygon(...)` irregular, textura de fibra física (`<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" />`, `opacity: 0.08`) e sombras realistas em camadas (`drop-shadow(0 3px 2px rgba(0,0,0,0.22)) drop-shadow(0 10px 14px rgba(0,0,0,0.14))`).
+- **Melhor uso**: Storytelling artesanal, vídeos educativos envolventes, explicação de processos criativos, campanhas humanizadas e séries infantis/culturais.
+
+---
+
+### 30. Avatar Explainer
+- **Identificador (`estilo_base`)**: `avatar_explainer`
+- **Paleta (Hex)**:
+  - Fundo estúdio limpo: `#F8FAFC` (claro) ou `#0F172A` (dark mode moderno)
+  - Painéis/cards dinâmicos: `#FFFFFF` / `#1E293B` (borda sutil)
+  - Primário (texto): `#0F172A` / `#F8FAFC`
+  - Destaque: `#2563EB` (azul cobalto) e `#F59E0B` (âmbar)
+- **Tipografia**:
+  - Título: `"Plus Jakarta Sans"` (800, tracking `-0.02em`)
+  - Corpo / métricas: `"Inter"` (500/600) e `"JetBrains Mono"` (600) para números
+- **Física/Movimento**:
+  - Apresentador estilizado no terço esquerdo/direito com respiração senoidal determinística (`Math.sin(frame / 24)`), troca de expressões sincronizada 2–3 frames antes dos fonemas de ênfase e cartões/gráficos surgindo ao lado com `spring({ damping: 14, stiffness: 140 })`.
+- **Técnica em Código (CSS/SVG/Canvas/Filter)**:
+  - Layout dividido equilibrado (`40%` avatar reutilizado de `assets/biblioteca/personagens/` com *Reference Lock* + `60%` palco dinâmico de gráficos, ícones e bullets dentro das *safe zones*), profundidade por `drop-shadow` suave e destaque claro da palavra ativa na legenda.
+- **Melhor uso**: Canais educativos recorrentes, tutoriais de tecnologia/IA, resumos semanais, LinkedIn, YouTube (`16:9`) e séries com identidade visual fixa.

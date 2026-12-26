@@ -131,11 +131,12 @@ Todos os artefatos abaixo devem existir e estar válidos em disco antes da escri
 ### Etapa 2 — Resolução de Tokens Visuais e Especificações Técnicas
 1. Combine os tokens base de `referencia-de-estilo/estilo.md` com a ficha técnica do preset selecionado em `referencia-de-estilo/catalogo-estilos.md`.
 2. Aplique em memória (via constantes/props da composição do `<projeto>`) eventuais personalizações de cores, fontes ou ritmo aprovadas em `briefing.json` — **sem nunca modificar `referencia-de-estilo/estilo.md`**.
-3. **Consulte a base modular cinematográfica antes de codificar cenas:** leia sob demanda os 3 arquivos em `referencia-de-estilo/conhecimento/`:
+3. **Verifique `assets/biblioteca/` antes de criar assets do zero:** inspecione `assets/biblioteca/personagens/`, `assets/biblioteca/cenarios/` e `assets/biblioteca/props/` (incluindo arquivos `.lock.json` e `.svg`). Se houver personagem, cenário ou prop compatível com o `estilo_base` e o `briefing.json`, **reaproveite-o** preservando paleta, proporções, traço e expressões do *Reference Lock* (sem sobrescrever os arquivos mestres da biblioteca).
+4. **Consulte a base modular cinematográfica antes de codificar cenas:** leia sob demanda os 3 arquivos em `referencia-de-estilo/conhecimento/`:
    - `cameras-e-movimento.md` para paralaxe 2.5D em 3 camadas (`bg`, `mid`, `fg`), lentes/perspectiva, `Rack Focus`, `Dolly Zoom`, `Whip Pan` (4–6 frames) e câmera handheld determinística via `noise2D(seed, frame / 30)`;
    - `ilustracao-e-composicao.md` para *Safe Zones*, iluminação SVG/CSS (*Rembrandt*, *Rim Light*, *Golden/Blue Hour*), presets de película, estética *Estúdio vs. UGC* e grão `<feTurbulence>` com `seed` vinculada ao `frame`;
    - `principios-animacao.md` para antecipação, física `spring` (`damping: 12, stiffness: 120`) com *stagger* (2–4 frames), *Squash & Stretch*, curvas `Easing.bezier(...)`, *End-Frame Linking* e emoção prévia (2–3 frames antes do fonema de ênfase).
-4. Defina os parâmetros exatos de vídeo a partir de `briefing.json` (`formato.proporcao`, `formato.largura`, `formato.altura`, `formato.fps`) e `assets/legendas/<projeto>.json`:
+5. Defina os parâmetros exatos de vídeo a partir de `briefing.json` (`formato.proporcao`, `formato.largura`, `formato.altura`, `formato.fps`) e `assets/legendas/<projeto>.json`:
    - **Formato `16:9` (`formato.proporcao == "16:9"`):** `1920x1080`
    - **Formato `9:16` (`formato.proporcao == "9:16"`):** `1080x1920`
    - **FPS (`formato.fps`):** padrão `30` (ou `60` se especificado em `briefing.json`)
@@ -150,13 +151,13 @@ Todos os artefatos abaixo devem existir e estar válidos em disco antes da escri
 #### Caminho A — Remotion (`engines/remotion-studio/`)
 Referência real de scripts em `engines/remotion-studio/package.json`: `dev` (`remotion studio`), `build` (`remotion bundle`), `typecheck` (`tsc --noEmit`), `render:horizontal`, `render:vertical`. O `remotion.config.ts` já define `Config.setPublicDir("../../assets")` e `Config.setOverwriteOutput(false)`.
 
-1. **Componentização limpa e tokens:** crie `src/projects/<projeto>/` com separação clara entre `theme.ts` (tokens importados de `referencia-de-estilo/estilo.md` + preset do catálogo entre os **24 estilos** + overrides do `briefing.json`), `scenes/` (um componente isolado por cena, ex.: `Cena01Gancho.tsx`), `Captions.tsx` e `index.tsx`, registrando a nova `<Composition>` em `src/Root.tsx` com `id`, `width`, `height`, `fps` e `durationInFrames = Math.ceil(duration * fps)`.
+1. **Componentização limpa e tokens:** crie `src/projects/<projeto>/` com separação clara entre `theme.ts` (tokens importados de `referencia-de-estilo/estilo.md` + preset do catálogo entre os **30 estilos** + overrides do `briefing.json`), `scenes/` (um componente isolado por cena, ex.: `Cena01Gancho.tsx`), `Captions.tsx` e `index.tsx`, registrando a nova `<Composition>` em `src/Root.tsx` com `id`, `width`, `height`, `fps` e `durationInFrames = Math.ceil(duration * fps)`.
 2. **Pré-carregamento de fontes:** carregue as fontes (`letras.titulo`, `letras.corpo`) via `@remotion/google-fonts` ou `delayRender()` / `document.fonts.ready` antes do primeiro frame para evitar FOUT/salto de layout no render.
 3. **Orquestração de cenas com `<Series>` / `<Sequence>`:** mapeie cada linha da tabela `| Tempo | Cena / Narração | No quadro (Visual) |` de `roteiro.md` usando `<Series>` ou `<Sequence from={...} durationInFrames={...}>` alinhados aos timestamps reais das palavras em `assets/legendas/<projeto>.json`, mantendo *pattern interrupts* visuais a cada **4–6s**.
-4. **Animações, câmera suave e suporte aos 24 estilos:**
+4. **Animações, câmera suave e suporte aos 30 estilos:**
    - Utilize `spring({ frame, fps, config: { damping: 12, stiffness: 120, mass: 1 } })` e `interpolate` com `clamp` para entradas determinísticas;
    - Implemente animações de câmera suave (`camera_continua`: pan/zoom interpolado continuamente via `frame` sobre canvas amplo) e cortes em chicote (`chicote_rapido`: 6–10 frames);
-   - Aplique fielmente a técnica em código (SVG filters, cel shading, halftones, glassmorphism, grid 3D, CRT scanlines, etc.) correspondente ao preset selecionado entre os **24 estilos** de `referencia-de-estilo/catalogo-estilos.md`.
+   - Aplique fielmente a técnica em código (SVG filters, cel shading, halftones, glassmorphism, grid 3D, CRT scanlines, etc.) correspondente ao preset selecionado entre os **30 estilos** de `referencia-de-estilo/catalogo-estilos.md`.
 5. **Legendas dinâmicas (2 a 4 palavras por bloco):**
    - Consuma diretamente `assets/legendas/<projeto>.json` (achatando `segments[].words[]`);
    - Agrupe em blocos de **2 a 4 palavras** por vez para leitura instantânea em mobile;
@@ -168,7 +169,7 @@ Referência real de scripts em `engines/remotion-studio/package.json`: `dev` (`r
 #### Caminho B — HyperFrames (`engines/hyperframes-studio/`)
 Referência real de scripts em `engines/hyperframes-studio/package.json`: `doctor` (`hyperframes doctor`), `dev` (`hyperframes preview`), `lint` (`hyperframes lint`), `check` (`hyperframes check`), `render` (`hyperframes render ...`), além do utilitário `render_local.py`.
 
-1. **Estrutura modular e tokens:** crie `engines/hyperframes-studio/<projeto>.html` e subcomposições por cena em `compositions/<projeto>/` montáveis via `data-composition-src`, com `data-composition-id="main"`, `data-start="0"`, `data-duration="<duration>"`, `data-width` (`1080` ou `1920`) e `data-height` (`1920` ou `1080`), importando os tokens de `estilo.md` e aplicando qualquer um dos **24 estilos** de `catalogo-estilos.md`.
+1. **Estrutura modular e tokens:** crie `engines/hyperframes-studio/<projeto>.html` e subcomposições por cena em `compositions/<projeto>/` montáveis via `data-composition-src`, com `data-composition-id="main"`, `data-start="0"`, `data-duration="<duration>"`, `data-width` (`1080` ou `1920`) e `data-height` (`1920` ou `1080`), importando os tokens de `estilo.md` e aplicando qualquer um dos **30 estilos** de `catalogo-estilos.md`.
 2. **Pré-carregamento de fontes e timeline 100% determinística:** aguarde `document.fonts.ready` na inicialização e exponha `window.__timelines["main"]` com `duration()`, `pause()` e `seek(timeSec)`. Todo estado visual (câmera suave, opacidade, SVG `stroke-dashoffset`, transições, palavra ativa da legenda) deve ser função pura de `timeSec` — **nunca** use `Math.random()`, `requestAnimationFrame`, `setInterval`, `setTimeout`, `Date.now()` ou CSS `transition` para conduzir animações.
 3. **Física elástica e transições:** implemente curva de mola determinística (`springValue(t)` calibrada para `damping: 12`, `stiffness: 120`, `mass: 1`) e transições `chicote_rapido` / `camera_continua` sincronizadas aos cortes do storyboard.
 4. **Legendas dinâmicas (2 a 4 palavras por bloco):** carregue ou embuta os dados exatos de `assets/legendas/<projeto>.json` (`segments[].words[]`), renderizando blocos de **2 a 4 palavras** e alternando a classe ativa (`is-active`) exatamente em `timeSec >= word.start && timeSec <= word.end`.
