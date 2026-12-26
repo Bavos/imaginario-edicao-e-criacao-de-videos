@@ -7,6 +7,13 @@ import {
 import { ESTILO_PADRAO } from "./theme";
 import { SwarmVideo } from "./swarm/SwarmVideo";
 import { FPS, H, TOTAL_FRAMES, W } from "./swarm/tokens";
+import { IaRoi2027Video } from "./iaroi2027/IaRoi2027Video";
+import {
+  FPS as ROI_FPS,
+  H as ROI_H,
+  TOTAL_FRAMES as ROI_FRAMES,
+  W as ROI_W,
+} from "./iaroi2027/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -41,6 +48,14 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={W}
         height={H}
+      />
+      <Composition
+        id="IaRoi2027"
+        component={IaRoi2027Video}
+        durationInFrames={ROI_FRAMES}
+        fps={ROI_FPS}
+        width={ROI_W}
+        height={ROI_H}
       />
     </>
   );
