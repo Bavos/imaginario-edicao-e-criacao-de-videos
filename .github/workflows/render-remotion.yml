@@ -74,11 +74,11 @@ jobs:
 
       - name: Verificar assets do projeto
         run: |
-          ls -l assets/audio/swarm-antigravity-iamazing.wav \
-                assets/legendas/swarm-antigravity-iamazing.json \
-                assets/sfx/swarm-antigravity-iamazing-sfx.json
+          ls -l "assets/audio/${OUTPUT_NAME}".* \
+                "assets/legendas/${OUTPUT_NAME}.json" \
+                "assets/sfx/${OUTPUT_NAME}-sfx.json"
 
-      - name: Renderizar (Remotion headless, 1080x1920 30fps h264)
+      - name: Renderizar (Remotion headless, 30fps h264)
         working-directory: engines/remotion-studio
         run: |
           mkdir -p ../../exportacao

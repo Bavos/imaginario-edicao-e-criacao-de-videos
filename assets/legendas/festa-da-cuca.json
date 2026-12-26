@@ -1,0 +1,1569 @@
+{
+  "project": "festa-da-cuca",
+  "audio": "assets/audio/festa-da-cuca.wav",
+  "language": "pt",
+  "duration": 131.93,
+  "method": "alinhamento por envelope de energia + sílabas (Whisper indisponível na VM)",
+  "text": "Você já imaginou uma festa de Ano Novo dentro da caverna da Cuca? Lá no coração da floresta encantada, a noite estava quentinha e cheia de vagalumes brilhando. Pela primeira vez na vida, a Cuca decidiu trocar os sustos por um abraço bem gostoso e uma festa inesquecível. Ela pendurou estrelas de papel colorido no teto e enfeitou as paredes com guirlandas bem alegres. No meio da caverna, seu caldeirão borbulhava cheinho de brigadeiro dourado, com um cheirinho doce que abraçava todo mundo. O primeiro a chegar foi o Curupira, trazendo um cesto de frutas fresquinhas e uma flauta bem animada. Logo atrás veio a Iara, cantando uma melodia suave que fez todas as estrelas balançarem no ritmo. E o Boitatá iluminou a caverna inteira como uma grande lanterna dourada, deixando tudo ainda mais mágico. Só faltava o Saci! Ele entrou girando num redemoinho animado, segurando um saco cheio de confetes coloridos. Mas, na hora de dançar, o Saci tropeçou num chapéu de festa e soltou um espirro bem engraçado. O redemoinho espalhou confetes pela caverna toda e cobriu o brigadeiro dourado com uma chuva divertida de estrelinhas. Por um segundo, todo mundo ficou quietinho. Então a Cuca olhou para o Saci e caiu na gargalhada! Aquele brigadeiro com estrelinhas virou o doce mais bonito da floresta, e a festa ficou dez vezes mais divertida! Quando o relógio marcou meia-noite, todos contaram juntos: cinco, quatro, três, dois, um! Feliz Ano Novo! Fogos de papel colorido pipocaram sobre a floresta, enchendo a caverna de risadas, música e amizade verdadeira. Se você curtiu a festa na caverna, se inscreva no canal e conte nos comentários qual personagem do folclore você convidaria para o próximo ano!",
+  "segments": [
+    {
+      "id": 0,
+      "scene_id": "gancho_caverna",
+      "start": 0.26,
+      "end": 6.36,
+      "text": "Você já imaginou uma festa de Ano Novo dentro da caverna da Cuca?",
+      "words": [
+        {
+          "word": "Você",
+          "start": 0.26,
+          "end": 0.72
+        },
+        {
+          "word": "já",
+          "start": 0.72,
+          "end": 0.95
+        },
+        {
+          "word": "imaginou",
+          "start": 0.95,
+          "end": 1.87
+        },
+        {
+          "word": "uma",
+          "start": 1.87,
+          "end": 2.31
+        },
+        {
+          "word": "festa",
+          "start": 2.31,
+          "end": 2.8
+        },
+        {
+          "word": "de",
+          "start": 2.8,
+          "end": 3.03
+        },
+        {
+          "word": "Ano",
+          "start": 3.03,
+          "end": 3.46
+        },
+        {
+          "word": "Novo",
+          "start": 3.46,
+          "end": 3.92
+        },
+        {
+          "word": "dentro",
+          "start": 3.92,
+          "end": 4.44
+        },
+        {
+          "word": "da",
+          "start": 4.44,
+          "end": 4.67
+        },
+        {
+          "word": "caverna",
+          "start": 4.67,
+          "end": 5.39
+        },
+        {
+          "word": "da",
+          "start": 5.39,
+          "end": 5.62
+        },
+        {
+          "word": "Cuca?",
+          "start": 5.62,
+          "end": 6.24
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "scene_id": "floresta_vagalumes",
+      "start": 6.36,
+      "end": 11.7,
+      "text": "Lá no coração da floresta encantada, a noite estava quentinha e cheia de vagalumes brilhando.",
+      "words": [
+        {
+          "word": "Lá",
+          "start": 6.36,
+          "end": 6.51
+        },
+        {
+          "word": "no",
+          "start": 6.51,
+          "end": 6.66
+        },
+        {
+          "word": "coração",
+          "start": 6.66,
+          "end": 7.13
+        },
+        {
+          "word": "da",
+          "start": 7.13,
+          "end": 7.28
+        },
+        {
+          "word": "floresta",
+          "start": 7.28,
+          "end": 7.77
+        },
+        {
+          "word": "encantada,",
+          "start": 7.77,
+          "end": 8.46
+        },
+        {
+          "word": "a",
+          "start": 8.46,
+          "end": 8.59
+        },
+        {
+          "word": "noite",
+          "start": 8.59,
+          "end": 8.91
+        },
+        {
+          "word": "estava",
+          "start": 8.91,
+          "end": 9.36
+        },
+        {
+          "word": "quentinha",
+          "start": 9.36,
+          "end": 9.87
+        },
+        {
+          "word": "e",
+          "start": 9.87,
+          "end": 10.0
+        },
+        {
+          "word": "cheia",
+          "start": 10.0,
+          "end": 10.2
+        },
+        {
+          "word": "de",
+          "start": 10.2,
+          "end": 10.35
+        },
+        {
+          "word": "vagalumes",
+          "start": 10.35,
+          "end": 10.97
+        },
+        {
+          "word": "brilhando.",
+          "start": 10.97,
+          "end": 11.58
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scene_id": "cuca_abraco",
+      "start": 11.7,
+      "end": 23.46,
+      "text": "Pela primeira vez na vida, a Cuca decidiu trocar os sustos por um abraço bem gostoso e uma festa inesquecível.",
+      "words": [
+        {
+          "word": "Pela",
+          "start": 11.7,
+          "end": 12.26
+        },
+        {
+          "word": "primeira",
+          "start": 12.26,
+          "end": 13.17
+        },
+        {
+          "word": "vez",
+          "start": 13.17,
+          "end": 13.48
+        },
+        {
+          "word": "na",
+          "start": 13.48,
+          "end": 13.76
+        },
+        {
+          "word": "vida,",
+          "start": 13.76,
+          "end": 14.46
+        },
+        {
+          "word": "a",
+          "start": 14.46,
+          "end": 14.7
+        },
+        {
+          "word": "Cuca",
+          "start": 14.7,
+          "end": 15.27
+        },
+        {
+          "word": "decidiu",
+          "start": 15.27,
+          "end": 16.14
+        },
+        {
+          "word": "trocar",
+          "start": 16.14,
+          "end": 16.77
+        },
+        {
+          "word": "os",
+          "start": 16.77,
+          "end": 17.05
+        },
+        {
+          "word": "sustos",
+          "start": 17.05,
+          "end": 17.68
+        },
+        {
+          "word": "por",
+          "start": 17.68,
+          "end": 17.99
+        },
+        {
+          "word": "um",
+          "start": 17.99,
+          "end": 18.27
+        },
+        {
+          "word": "abraço",
+          "start": 18.27,
+          "end": 19.11
+        },
+        {
+          "word": "bem",
+          "start": 19.11,
+          "end": 19.43
+        },
+        {
+          "word": "gostoso",
+          "start": 19.43,
+          "end": 20.3
+        },
+        {
+          "word": "e",
+          "start": 20.3,
+          "end": 20.55
+        },
+        {
+          "word": "uma",
+          "start": 20.55,
+          "end": 21.08
+        },
+        {
+          "word": "festa",
+          "start": 21.08,
+          "end": 21.68
+        },
+        {
+          "word": "inesquecível.",
+          "start": 21.68,
+          "end": 23.34
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scene_id": "estrelas_guirlandas",
+      "start": 23.46,
+      "end": 30.76,
+      "text": "Ela pendurou estrelas de papel colorido no teto e enfeitou as paredes com guirlandas bem alegres.",
+      "words": [
+        {
+          "word": "Ela",
+          "start": 23.46,
+          "end": 23.83
+        },
+        {
+          "word": "pendurou",
+          "start": 23.83,
+          "end": 24.47
+        },
+        {
+          "word": "estrelas",
+          "start": 24.47,
+          "end": 25.12
+        },
+        {
+          "word": "de",
+          "start": 25.12,
+          "end": 25.31
+        },
+        {
+          "word": "papel",
+          "start": 25.31,
+          "end": 25.73
+        },
+        {
+          "word": "colorido",
+          "start": 25.73,
+          "end": 26.53
+        },
+        {
+          "word": "no",
+          "start": 26.53,
+          "end": 26.73
+        },
+        {
+          "word": "teto",
+          "start": 26.73,
+          "end": 27.12
+        },
+        {
+          "word": "e",
+          "start": 27.12,
+          "end": 27.3
+        },
+        {
+          "word": "enfeitou",
+          "start": 27.3,
+          "end": 27.94
+        },
+        {
+          "word": "as",
+          "start": 27.94,
+          "end": 28.14
+        },
+        {
+          "word": "paredes",
+          "start": 28.14,
+          "end": 28.76
+        },
+        {
+          "word": "com",
+          "start": 28.76,
+          "end": 28.98
+        },
+        {
+          "word": "guirlandas",
+          "start": 28.98,
+          "end": 29.66
+        },
+        {
+          "word": "bem",
+          "start": 29.66,
+          "end": 29.88
+        },
+        {
+          "word": "alegres.",
+          "start": 29.88,
+          "end": 30.64
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scene_id": "caldeirao_brigadeiro",
+      "start": 30.76,
+      "end": 39.83,
+      "text": "No meio da caverna, seu caldeirão borbulhava cheinho de brigadeiro dourado, com um cheirinho doce que abraçava todo mundo.",
+      "words": [
+        {
+          "word": "No",
+          "start": 30.76,
+          "end": 30.96
+        },
+        {
+          "word": "meio",
+          "start": 30.96,
+          "end": 31.21
+        },
+        {
+          "word": "da",
+          "start": 31.21,
+          "end": 31.42
+        },
+        {
+          "word": "caverna,",
+          "start": 31.42,
+          "end": 32.14
+        },
+        {
+          "word": "seu",
+          "start": 32.14,
+          "end": 32.37
+        },
+        {
+          "word": "caldeirão",
+          "start": 32.37,
+          "end": 33.05
+        },
+        {
+          "word": "borbulhava",
+          "start": 33.05,
+          "end": 33.91
+        },
+        {
+          "word": "cheinho",
+          "start": 33.91,
+          "end": 34.39
+        },
+        {
+          "word": "de",
+          "start": 34.39,
+          "end": 34.59
+        },
+        {
+          "word": "brigadeiro",
+          "start": 34.59,
+          "end": 35.45
+        },
+        {
+          "word": "dourado,",
+          "start": 35.45,
+          "end": 36.18
+        },
+        {
+          "word": "com",
+          "start": 36.18,
+          "end": 36.4
+        },
+        {
+          "word": "um",
+          "start": 36.4,
+          "end": 36.61
+        },
+        {
+          "word": "cheirinho",
+          "start": 36.61,
+          "end": 37.29
+        },
+        {
+          "word": "doce",
+          "start": 37.29,
+          "end": 37.69
+        },
+        {
+          "word": "que",
+          "start": 37.69,
+          "end": 37.92
+        },
+        {
+          "word": "abraçava",
+          "start": 37.92,
+          "end": 38.73
+        },
+        {
+          "word": "todo",
+          "start": 38.73,
+          "end": 39.14
+        },
+        {
+          "word": "mundo.",
+          "start": 39.14,
+          "end": 39.71
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scene_id": "chegada_curupira",
+      "start": 39.83,
+      "end": 45.12,
+      "text": "O primeiro a chegar foi o Curupira, trazendo um cesto de frutas fresquinhas e uma flauta bem animada.",
+      "words": [
+        {
+          "word": "O",
+          "start": 39.83,
+          "end": 39.95
+        },
+        {
+          "word": "primeiro",
+          "start": 39.95,
+          "end": 40.4
+        },
+        {
+          "word": "a",
+          "start": 40.4,
+          "end": 40.52
+        },
+        {
+          "word": "chegar",
+          "start": 40.52,
+          "end": 40.83
+        },
+        {
+          "word": "foi",
+          "start": 40.83,
+          "end": 40.98
+        },
+        {
+          "word": "o",
+          "start": 40.98,
+          "end": 41.1
+        },
+        {
+          "word": "Curupira,",
+          "start": 41.1,
+          "end": 41.72
+        },
+        {
+          "word": "trazendo",
+          "start": 41.72,
+          "end": 42.16
+        },
+        {
+          "word": "um",
+          "start": 42.16,
+          "end": 42.3
+        },
+        {
+          "word": "cesto",
+          "start": 42.3,
+          "end": 42.59
+        },
+        {
+          "word": "de",
+          "start": 42.59,
+          "end": 42.73
+        },
+        {
+          "word": "frutas",
+          "start": 42.73,
+          "end": 43.03
+        },
+        {
+          "word": "fresquinhas",
+          "start": 43.03,
+          "end": 43.53
+        },
+        {
+          "word": "e",
+          "start": 43.53,
+          "end": 43.65
+        },
+        {
+          "word": "uma",
+          "start": 43.65,
+          "end": 43.91
+        },
+        {
+          "word": "flauta",
+          "start": 43.91,
+          "end": 44.22
+        },
+        {
+          "word": "bem",
+          "start": 44.22,
+          "end": 44.37
+        },
+        {
+          "word": "animada.",
+          "start": 44.37,
+          "end": 45.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "scene_id": "chegada_iara",
+      "start": 45.12,
+      "end": 54.91,
+      "text": "Logo atrás veio a Iara, cantando uma melodia suave que fez todas as estrelas balançarem no ritmo.",
+      "words": [
+        {
+          "word": "Logo",
+          "start": 45.12,
+          "end": 45.66
+        },
+        {
+          "word": "atrás",
+          "start": 45.66,
+          "end": 46.24
+        },
+        {
+          "word": "veio",
+          "start": 46.24,
+          "end": 46.57
+        },
+        {
+          "word": "a",
+          "start": 46.57,
+          "end": 46.81
+        },
+        {
+          "word": "Iara,",
+          "start": 46.81,
+          "end": 47.48
+        },
+        {
+          "word": "cantando",
+          "start": 47.48,
+          "end": 48.35
+        },
+        {
+          "word": "uma",
+          "start": 48.35,
+          "end": 48.86
+        },
+        {
+          "word": "melodia",
+          "start": 48.86,
+          "end": 49.71
+        },
+        {
+          "word": "suave",
+          "start": 49.71,
+          "end": 50.28
+        },
+        {
+          "word": "que",
+          "start": 50.28,
+          "end": 50.59
+        },
+        {
+          "word": "fez",
+          "start": 50.59,
+          "end": 50.89
+        },
+        {
+          "word": "todas",
+          "start": 50.89,
+          "end": 51.46
+        },
+        {
+          "word": "as",
+          "start": 51.46,
+          "end": 51.73
+        },
+        {
+          "word": "estrelas",
+          "start": 51.73,
+          "end": 52.61
+        },
+        {
+          "word": "balançarem",
+          "start": 52.61,
+          "end": 53.76
+        },
+        {
+          "word": "no",
+          "start": 53.76,
+          "end": 54.03
+        },
+        {
+          "word": "ritmo.",
+          "start": 54.03,
+          "end": 54.79
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "scene_id": "chegada_boitata",
+      "start": 54.91,
+      "end": 63.46,
+      "text": "E o Boitatá iluminou a caverna inteira como uma grande lanterna dourada, deixando tudo ainda mais mágico.",
+      "words": [
+        {
+          "word": "E",
+          "start": 54.91,
+          "end": 55.09
+        },
+        {
+          "word": "o",
+          "start": 55.09,
+          "end": 55.27
+        },
+        {
+          "word": "Boitatá",
+          "start": 55.27,
+          "end": 55.91
+        },
+        {
+          "word": "iluminou",
+          "start": 55.91,
+          "end": 56.73
+        },
+        {
+          "word": "a",
+          "start": 56.73,
+          "end": 56.91
+        },
+        {
+          "word": "caverna",
+          "start": 56.91,
+          "end": 57.55
+        },
+        {
+          "word": "inteira",
+          "start": 57.55,
+          "end": 58.18
+        },
+        {
+          "word": "como",
+          "start": 58.18,
+          "end": 58.59
+        },
+        {
+          "word": "uma",
+          "start": 58.59,
+          "end": 58.98
+        },
+        {
+          "word": "grande",
+          "start": 58.98,
+          "end": 59.44
+        },
+        {
+          "word": "lanterna",
+          "start": 59.44,
+          "end": 60.1
+        },
+        {
+          "word": "dourada,",
+          "start": 60.1,
+          "end": 60.83
+        },
+        {
+          "word": "deixando",
+          "start": 60.83,
+          "end": 61.49
+        },
+        {
+          "word": "tudo",
+          "start": 61.49,
+          "end": 61.9
+        },
+        {
+          "word": "ainda",
+          "start": 61.9,
+          "end": 62.33
+        },
+        {
+          "word": "mais",
+          "start": 62.33,
+          "end": 62.58
+        },
+        {
+          "word": "mágico.",
+          "start": 62.58,
+          "end": 63.34
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "scene_id": "chegada_saci",
+      "start": 63.46,
+      "end": 71.95,
+      "text": "Só faltava o Saci! Ele entrou girando num redemoinho animado, segurando um saco cheio de confetes coloridos.",
+      "words": [
+        {
+          "word": "Só",
+          "start": 63.46,
+          "end": 63.66
+        },
+        {
+          "word": "faltava",
+          "start": 63.66,
+          "end": 64.28
+        },
+        {
+          "word": "o",
+          "start": 64.28,
+          "end": 64.45
+        },
+        {
+          "word": "Saci!",
+          "start": 64.45,
+          "end": 64.99
+        },
+        {
+          "word": "Ele",
+          "start": 64.99,
+          "end": 65.36
+        },
+        {
+          "word": "entrou",
+          "start": 65.36,
+          "end": 65.81
+        },
+        {
+          "word": "girando",
+          "start": 65.81,
+          "end": 66.43
+        },
+        {
+          "word": "num",
+          "start": 66.43,
+          "end": 66.65
+        },
+        {
+          "word": "redemoinho",
+          "start": 66.65,
+          "end": 67.49
+        },
+        {
+          "word": "animado,",
+          "start": 67.49,
+          "end": 68.35
+        },
+        {
+          "word": "segurando",
+          "start": 68.35,
+          "end": 69.17
+        },
+        {
+          "word": "um",
+          "start": 69.17,
+          "end": 69.37
+        },
+        {
+          "word": "saco",
+          "start": 69.37,
+          "end": 69.77
+        },
+        {
+          "word": "cheio",
+          "start": 69.77,
+          "end": 70.03
+        },
+        {
+          "word": "de",
+          "start": 70.03,
+          "end": 70.23
+        },
+        {
+          "word": "confetes",
+          "start": 70.23,
+          "end": 70.87
+        },
+        {
+          "word": "coloridos.",
+          "start": 70.87,
+          "end": 71.83
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "scene_id": "espirro_saci",
+      "start": 71.95,
+      "end": 78.75,
+      "text": "Mas, na hora de dançar, o Saci tropeçou num chapéu de festa e soltou um espirro bem engraçado.",
+      "words": [
+        {
+          "word": "Mas,",
+          "start": 71.95,
+          "end": 72.26
+        },
+        {
+          "word": "na",
+          "start": 72.26,
+          "end": 72.46
+        },
+        {
+          "word": "hora",
+          "start": 72.46,
+          "end": 72.85
+        },
+        {
+          "word": "de",
+          "start": 72.85,
+          "end": 73.05
+        },
+        {
+          "word": "dançar,",
+          "start": 73.05,
+          "end": 73.57
+        },
+        {
+          "word": "o",
+          "start": 73.57,
+          "end": 73.75
+        },
+        {
+          "word": "Saci",
+          "start": 73.75,
+          "end": 74.14
+        },
+        {
+          "word": "tropeçou",
+          "start": 74.14,
+          "end": 74.78
+        },
+        {
+          "word": "num",
+          "start": 74.78,
+          "end": 75.0
+        },
+        {
+          "word": "chapéu",
+          "start": 75.0,
+          "end": 75.43
+        },
+        {
+          "word": "de",
+          "start": 75.43,
+          "end": 75.63
+        },
+        {
+          "word": "festa",
+          "start": 75.63,
+          "end": 76.05
+        },
+        {
+          "word": "e",
+          "start": 76.05,
+          "end": 76.22
+        },
+        {
+          "word": "soltou",
+          "start": 76.22,
+          "end": 76.66
+        },
+        {
+          "word": "um",
+          "start": 76.66,
+          "end": 76.85
+        },
+        {
+          "word": "espirro",
+          "start": 76.85,
+          "end": 77.47
+        },
+        {
+          "word": "bem",
+          "start": 77.47,
+          "end": 77.69
+        },
+        {
+          "word": "engraçado.",
+          "start": 77.69,
+          "end": 78.63
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "scene_id": "chuva_estrelinhas",
+      "start": 78.75,
+      "end": 86.98,
+      "text": "O redemoinho espalhou confetes pela caverna toda e cobriu o brigadeiro dourado com uma chuva divertida de estrelinhas.",
+      "words": [
+        {
+          "word": "O",
+          "start": 78.75,
+          "end": 78.91
+        },
+        {
+          "word": "redemoinho",
+          "start": 78.91,
+          "end": 79.67
+        },
+        {
+          "word": "espalhou",
+          "start": 79.67,
+          "end": 80.24
+        },
+        {
+          "word": "confetes",
+          "start": 80.24,
+          "end": 80.82
+        },
+        {
+          "word": "pela",
+          "start": 80.82,
+          "end": 81.18
+        },
+        {
+          "word": "caverna",
+          "start": 81.18,
+          "end": 81.74
+        },
+        {
+          "word": "toda",
+          "start": 81.74,
+          "end": 82.1
+        },
+        {
+          "word": "e",
+          "start": 82.1,
+          "end": 82.25
+        },
+        {
+          "word": "cobriu",
+          "start": 82.25,
+          "end": 82.65
+        },
+        {
+          "word": "o",
+          "start": 82.65,
+          "end": 82.81
+        },
+        {
+          "word": "brigadeiro",
+          "start": 82.81,
+          "end": 83.57
+        },
+        {
+          "word": "dourado",
+          "start": 83.57,
+          "end": 84.13
+        },
+        {
+          "word": "com",
+          "start": 84.13,
+          "end": 84.33
+        },
+        {
+          "word": "uma",
+          "start": 84.33,
+          "end": 84.66
+        },
+        {
+          "word": "chuva",
+          "start": 84.66,
+          "end": 85.04
+        },
+        {
+          "word": "divertida",
+          "start": 85.04,
+          "end": 85.78
+        },
+        {
+          "word": "de",
+          "start": 85.78,
+          "end": 85.96
+        },
+        {
+          "word": "estrelinhas.",
+          "start": 85.96,
+          "end": 86.86
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "scene_id": "gargalhada_amigos",
+      "start": 86.98,
+      "end": 95.18,
+      "text": "Por um segundo, todo mundo ficou quietinho. Então a Cuca olhou para o Saci e caiu na gargalhada!",
+      "words": [
+        {
+          "word": "Por",
+          "start": 86.98,
+          "end": 87.23
+        },
+        {
+          "word": "um",
+          "start": 87.23,
+          "end": 87.45
+        },
+        {
+          "word": "segundo,",
+          "start": 87.45,
+          "end": 88.26
+        },
+        {
+          "word": "todo",
+          "start": 88.26,
+          "end": 88.71
+        },
+        {
+          "word": "mundo",
+          "start": 88.71,
+          "end": 89.18
+        },
+        {
+          "word": "ficou",
+          "start": 89.18,
+          "end": 89.66
+        },
+        {
+          "word": "quietinho.",
+          "start": 89.66,
+          "end": 90.56
+        },
+        {
+          "word": "Então",
+          "start": 90.56,
+          "end": 91.04
+        },
+        {
+          "word": "a",
+          "start": 91.04,
+          "end": 91.24
+        },
+        {
+          "word": "Cuca",
+          "start": 91.24,
+          "end": 91.68
+        },
+        {
+          "word": "olhou",
+          "start": 91.68,
+          "end": 92.16
+        },
+        {
+          "word": "para",
+          "start": 92.16,
+          "end": 92.61
+        },
+        {
+          "word": "o",
+          "start": 92.61,
+          "end": 92.81
+        },
+        {
+          "word": "Saci",
+          "start": 92.81,
+          "end": 93.26
+        },
+        {
+          "word": "e",
+          "start": 93.26,
+          "end": 93.45
+        },
+        {
+          "word": "caiu",
+          "start": 93.45,
+          "end": 93.73
+        },
+        {
+          "word": "na",
+          "start": 93.73,
+          "end": 93.96
+        },
+        {
+          "word": "gargalhada!",
+          "start": 93.96,
+          "end": 95.06
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "scene_id": "danca_brigadeiro",
+      "start": 95.18,
+      "end": 103.29,
+      "text": "Aquele brigadeiro com estrelinhas virou o doce mais bonito da floresta, e a festa ficou dez vezes mais divertida!",
+      "words": [
+        {
+          "word": "Aquele",
+          "start": 95.18,
+          "end": 95.75
+        },
+        {
+          "word": "brigadeiro",
+          "start": 95.75,
+          "end": 96.56
+        },
+        {
+          "word": "com",
+          "start": 96.56,
+          "end": 96.77
+        },
+        {
+          "word": "estrelinhas",
+          "start": 96.77,
+          "end": 97.6
+        },
+        {
+          "word": "virou",
+          "start": 97.6,
+          "end": 98.0
+        },
+        {
+          "word": "o",
+          "start": 98.0,
+          "end": 98.17
+        },
+        {
+          "word": "doce",
+          "start": 98.17,
+          "end": 98.56
+        },
+        {
+          "word": "mais",
+          "start": 98.56,
+          "end": 98.79
+        },
+        {
+          "word": "bonito",
+          "start": 98.79,
+          "end": 99.36
+        },
+        {
+          "word": "da",
+          "start": 99.36,
+          "end": 99.55
+        },
+        {
+          "word": "floresta,",
+          "start": 99.55,
+          "end": 100.26
+        },
+        {
+          "word": "e",
+          "start": 100.26,
+          "end": 100.43
+        },
+        {
+          "word": "a",
+          "start": 100.43,
+          "end": 100.59
+        },
+        {
+          "word": "festa",
+          "start": 100.59,
+          "end": 101.0
+        },
+        {
+          "word": "ficou",
+          "start": 101.0,
+          "end": 101.4
+        },
+        {
+          "word": "dez",
+          "start": 101.4,
+          "end": 101.61
+        },
+        {
+          "word": "vezes",
+          "start": 101.61,
+          "end": 102.02
+        },
+        {
+          "word": "mais",
+          "start": 102.02,
+          "end": 102.25
+        },
+        {
+          "word": "divertida!",
+          "start": 102.25,
+          "end": 103.17
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "scene_id": "contagem_meia_noite",
+      "start": 103.29,
+      "end": 111.6,
+      "text": "Quando o relógio marcou meia-noite, todos contaram juntos: cinco, quatro, três, dois, um! Feliz Ano Novo!",
+      "words": [
+        {
+          "word": "Quando",
+          "start": 103.29,
+          "end": 103.78
+        },
+        {
+          "word": "o",
+          "start": 103.78,
+          "end": 103.97
+        },
+        {
+          "word": "relógio",
+          "start": 103.97,
+          "end": 104.66
+        },
+        {
+          "word": "marcou",
+          "start": 104.66,
+          "end": 105.15
+        },
+        {
+          "word": "meia-noite,",
+          "start": 105.15,
+          "end": 105.98
+        },
+        {
+          "word": "todos",
+          "start": 105.98,
+          "end": 106.44
+        },
+        {
+          "word": "contaram",
+          "start": 106.44,
+          "end": 107.15
+        },
+        {
+          "word": "juntos:",
+          "start": 107.15,
+          "end": 107.74
+        },
+        {
+          "word": "cinco,",
+          "start": 107.74,
+          "end": 108.31
+        },
+        {
+          "word": "quatro,",
+          "start": 108.31,
+          "end": 108.9
+        },
+        {
+          "word": "três,",
+          "start": 108.9,
+          "end": 109.27
+        },
+        {
+          "word": "dois,",
+          "start": 109.27,
+          "end": 109.64
+        },
+        {
+          "word": "um!",
+          "start": 109.64,
+          "end": 110.01
+        },
+        {
+          "word": "Feliz",
+          "start": 110.01,
+          "end": 110.48
+        },
+        {
+          "word": "Ano",
+          "start": 110.48,
+          "end": 110.89
+        },
+        {
+          "word": "Novo!",
+          "start": 110.89,
+          "end": 111.48
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "scene_id": "fogos_de_papel",
+      "start": 111.6,
+      "end": 122.79,
+      "text": "Fogos de papel colorido pipocaram sobre a floresta, enchendo a caverna de risadas, música e amizade verdadeira.",
+      "words": [
+        {
+          "word": "Fogos",
+          "start": 111.6,
+          "end": 112.13
+        },
+        {
+          "word": "de",
+          "start": 112.13,
+          "end": 112.37
+        },
+        {
+          "word": "papel",
+          "start": 112.37,
+          "end": 112.9
+        },
+        {
+          "word": "colorido",
+          "start": 112.9,
+          "end": 113.89
+        },
+        {
+          "word": "pipocaram",
+          "start": 113.89,
+          "end": 114.92
+        },
+        {
+          "word": "sobre",
+          "start": 114.92,
+          "end": 115.44
+        },
+        {
+          "word": "a",
+          "start": 115.44,
+          "end": 115.66
+        },
+        {
+          "word": "floresta,",
+          "start": 115.66,
+          "end": 116.58
+        },
+        {
+          "word": "enchendo",
+          "start": 116.58,
+          "end": 117.38
+        },
+        {
+          "word": "a",
+          "start": 117.38,
+          "end": 117.6
+        },
+        {
+          "word": "caverna",
+          "start": 117.6,
+          "end": 118.38
+        },
+        {
+          "word": "de",
+          "start": 118.38,
+          "end": 118.63
+        },
+        {
+          "word": "risadas,",
+          "start": 118.63,
+          "end": 119.52
+        },
+        {
+          "word": "música",
+          "start": 119.52,
+          "end": 120.26
+        },
+        {
+          "word": "e",
+          "start": 120.26,
+          "end": 120.48
+        },
+        {
+          "word": "amizade",
+          "start": 120.48,
+          "end": 121.45
+        },
+        {
+          "word": "verdadeira.",
+          "start": 121.45,
+          "end": 122.67
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "scene_id": "cta_livro_popup",
+      "start": 122.79,
+      "end": 131.9,
+      "text": "Se você curtiu a festa na caverna, se inscreva no canal e conte nos comentários qual personagem do folclore você convidaria para o próximo ano!",
+      "words": [
+        {
+          "word": "Se",
+          "start": 122.79,
+          "end": 122.96
+        },
+        {
+          "word": "você",
+          "start": 122.96,
+          "end": 123.3
+        },
+        {
+          "word": "curtiu",
+          "start": 123.3,
+          "end": 123.68
+        },
+        {
+          "word": "a",
+          "start": 123.68,
+          "end": 123.83
+        },
+        {
+          "word": "festa",
+          "start": 123.83,
+          "end": 124.18
+        },
+        {
+          "word": "na",
+          "start": 124.18,
+          "end": 124.35
+        },
+        {
+          "word": "caverna,",
+          "start": 124.35,
+          "end": 124.96
+        },
+        {
+          "word": "se",
+          "start": 124.96,
+          "end": 125.13
+        },
+        {
+          "word": "inscreva",
+          "start": 125.13,
+          "end": 125.67
+        },
+        {
+          "word": "no",
+          "start": 125.67,
+          "end": 125.84
+        },
+        {
+          "word": "canal",
+          "start": 125.84,
+          "end": 126.2
+        },
+        {
+          "word": "e",
+          "start": 126.2,
+          "end": 126.35
+        },
+        {
+          "word": "conte",
+          "start": 126.35,
+          "end": 126.71
+        },
+        {
+          "word": "nos",
+          "start": 126.71,
+          "end": 126.9
+        },
+        {
+          "word": "comentários",
+          "start": 126.9,
+          "end": 127.63
+        },
+        {
+          "word": "qual",
+          "start": 127.63,
+          "end": 127.84
+        },
+        {
+          "word": "personagem",
+          "start": 127.84,
+          "end": 128.56
+        },
+        {
+          "word": "do",
+          "start": 128.56,
+          "end": 128.73
+        },
+        {
+          "word": "folclore",
+          "start": 128.73,
+          "end": 129.27
+        },
+        {
+          "word": "você",
+          "start": 129.27,
+          "end": 129.61
+        },
+        {
+          "word": "convidaria",
+          "start": 129.61,
+          "end": 130.33
+        },
+        {
+          "word": "para",
+          "start": 130.33,
+          "end": 130.67
+        },
+        {
+          "word": "o",
+          "start": 130.67,
+          "end": 130.82
+        },
+        {
+          "word": "próximo",
+          "start": 130.82,
+          "end": 131.34
+        },
+        {
+          "word": "ano!",
+          "start": 131.34,
+          "end": 131.78
+        }
+      ]
+    }
+  ]
+}

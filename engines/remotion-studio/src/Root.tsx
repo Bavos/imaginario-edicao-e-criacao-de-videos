@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import {
   StarterWhiteboard,
   StarterWhiteboardProps,
@@ -21,6 +21,14 @@ import {
   TOTAL_FRAMES as ROI_FRAMES,
   W as ROI_W,
 } from "./iaroi2027/tokens";
+import { FestaDaCucaVideo } from "./festadacuca/FestaDaCucaVideo";
+import {
+  FPS as CUCA_FPS,
+  H as CUCA_H,
+  TOTAL_FRAMES as CUCA_FRAMES,
+  W as CUCA_W,
+} from "./festadacuca/tokens";
+import { FestaDaCucaThumbnail } from "./projects/festa-da-cuca/Thumbnail";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -71,6 +79,20 @@ export const RemotionRoot: React.FC = () => {
         fps={NEURO_FPS}
         width={NEURO_W}
         height={NEURO_H}
+      />
+      <Composition
+        id="FestaDaCuca"
+        component={FestaDaCucaVideo}
+        durationInFrames={CUCA_FRAMES}
+        fps={CUCA_FPS}
+        width={CUCA_W}
+        height={CUCA_H}
+      />
+      <Still
+        id="FestaDaCuca-Thumbnail-16x9"
+        component={FestaDaCucaThumbnail}
+        width={1280}
+        height={720}
       />
     </>
   );

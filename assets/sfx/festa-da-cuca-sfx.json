@@ -1,0 +1,273 @@
+{
+  "project": "festa-da-cuca",
+  "fps": 30,
+  "duration_sec": 132.93,
+  "total_frames": 3988,
+  "volume_sfx_db": -16,
+  "voz": {
+    "arquivo": "assets/audio/festa-da-cuca.wav",
+    "inicio_frame": 8,
+    "fim_frame": 3957,
+    "duration_sec": 131.93
+  },
+  "cenas_sincronizadas_com_audio": [
+    {
+      "cena": "gancho_caverna",
+      "indice": 1,
+      "start_sec": 0.26,
+      "end_sec": 6.36,
+      "frame_inicio": 0,
+      "frame_fim": 191
+    },
+    {
+      "cena": "floresta_vagalumes",
+      "indice": 2,
+      "start_sec": 6.36,
+      "end_sec": 11.7,
+      "frame_inicio": 191,
+      "frame_fim": 351
+    },
+    {
+      "cena": "cuca_abraco",
+      "indice": 3,
+      "start_sec": 11.7,
+      "end_sec": 23.46,
+      "frame_inicio": 351,
+      "frame_fim": 704
+    },
+    {
+      "cena": "estrelas_guirlandas",
+      "indice": 4,
+      "start_sec": 23.46,
+      "end_sec": 30.76,
+      "frame_inicio": 704,
+      "frame_fim": 923
+    },
+    {
+      "cena": "caldeirao_brigadeiro",
+      "indice": 5,
+      "start_sec": 30.76,
+      "end_sec": 39.83,
+      "frame_inicio": 923,
+      "frame_fim": 1195
+    },
+    {
+      "cena": "chegada_curupira",
+      "indice": 6,
+      "start_sec": 39.83,
+      "end_sec": 45.12,
+      "frame_inicio": 1195,
+      "frame_fim": 1354
+    },
+    {
+      "cena": "chegada_iara",
+      "indice": 7,
+      "start_sec": 45.12,
+      "end_sec": 54.91,
+      "frame_inicio": 1354,
+      "frame_fim": 1647
+    },
+    {
+      "cena": "chegada_boitata",
+      "indice": 8,
+      "start_sec": 54.91,
+      "end_sec": 63.46,
+      "frame_inicio": 1647,
+      "frame_fim": 1904
+    },
+    {
+      "cena": "chegada_saci",
+      "indice": 9,
+      "start_sec": 63.46,
+      "end_sec": 71.95,
+      "frame_inicio": 1904,
+      "frame_fim": 2158
+    },
+    {
+      "cena": "espirro_saci",
+      "indice": 10,
+      "start_sec": 71.95,
+      "end_sec": 78.75,
+      "frame_inicio": 2158,
+      "frame_fim": 2362
+    },
+    {
+      "cena": "chuva_estrelinhas",
+      "indice": 11,
+      "start_sec": 78.75,
+      "end_sec": 86.98,
+      "frame_inicio": 2362,
+      "frame_fim": 2609
+    },
+    {
+      "cena": "gargalhada_amigos",
+      "indice": 12,
+      "start_sec": 86.98,
+      "end_sec": 95.18,
+      "frame_inicio": 2609,
+      "frame_fim": 2855
+    },
+    {
+      "cena": "danca_brigadeiro",
+      "indice": 13,
+      "start_sec": 95.18,
+      "end_sec": 103.29,
+      "frame_inicio": 2855,
+      "frame_fim": 3099
+    },
+    {
+      "cena": "contagem_meia_noite",
+      "indice": 14,
+      "start_sec": 103.29,
+      "end_sec": 111.6,
+      "frame_inicio": 3099,
+      "frame_fim": 3348
+    },
+    {
+      "cena": "fogos_de_papel",
+      "indice": 15,
+      "start_sec": 111.6,
+      "end_sec": 122.79,
+      "frame_inicio": 3348,
+      "frame_fim": 3684
+    },
+    {
+      "cena": "cta_livro_popup",
+      "indice": 16,
+      "start_sec": 122.79,
+      "end_sec": 131.9,
+      "frame_inicio": 3684,
+      "frame_fim": 3988
+    }
+  ],
+  "eventos": [
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "gancho_caverna",
+      "tempo_sec": 0.56,
+      "frame": 17,
+      "volume_db": -16,
+      "descricao": "Entrada do título pop-up"
+    },
+    {
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "cena": "floresta_vagalumes",
+      "tempo_sec": 6.36,
+      "frame": 191,
+      "volume_db": -16,
+      "descricao": "Transição Dolly In para a floresta"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "cuca_abraco",
+      "tempo_sec": 12.9,
+      "frame": 387,
+      "volume_db": -16,
+      "descricao": "Card susto vira coração"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "estrelas_guirlandas",
+      "tempo_sec": 23.96,
+      "frame": 719,
+      "volume_db": -16,
+      "descricao": "Estrelas descendo em cascata"
+    },
+    {
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "cena": "caldeirao_brigadeiro",
+      "tempo_sec": 30.76,
+      "frame": 923,
+      "volume_db": -16,
+      "descricao": "Descida para o caldeirão"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "chegada_curupira",
+      "tempo_sec": 40.23,
+      "frame": 1207,
+      "volume_db": -16,
+      "descricao": "Entrada pop-up do Curupira"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "chegada_iara",
+      "tempo_sec": 45.62,
+      "frame": 1369,
+      "volume_db": -16,
+      "descricao": "Ondas musicais da Iara"
+    },
+    {
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "cena": "chegada_boitata",
+      "tempo_sec": 55.11,
+      "frame": 1653,
+      "volume_db": -16,
+      "descricao": "Passagem luminosa do Boitatá"
+    },
+    {
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "cena": "chegada_saci",
+      "tempo_sec": 63.46,
+      "frame": 1904,
+      "volume_db": -16,
+      "descricao": "Redemoinho do Saci"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "espirro_saci",
+      "tempo_sec": 73.75,
+      "frame": 2212,
+      "volume_db": -16,
+      "descricao": "Tropeço e espirro ATCHIM!"
+    },
+    {
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "cena": "chuva_estrelinhas",
+      "tempo_sec": 78.85,
+      "frame": 2366,
+      "volume_db": -16,
+      "descricao": "Rajada de confetes e estrelinhas"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "gargalhada_amigos",
+      "tempo_sec": 88.98,
+      "frame": 2669,
+      "volume_db": -16,
+      "descricao": "Pausa cômica e início da risada"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "danca_brigadeiro",
+      "tempo_sec": 95.48,
+      "frame": 2864,
+      "volume_db": -16,
+      "descricao": "Destaque brigadeiro estrelado"
+    },
+    {
+      "arquivo": "assets/sfx/impact-80s.wav",
+      "cena": "contagem_meia_noite",
+      "tempo_sec": 108.49,
+      "frame": 3255,
+      "volume_db": -16,
+      "descricao": "Feliz Ano Novo!"
+    },
+    {
+      "arquivo": "assets/sfx/whoosh-80s.wav",
+      "cena": "fogos_de_papel",
+      "tempo_sec": 111.8,
+      "frame": 3354,
+      "volume_db": -16,
+      "descricao": "Fogos de papel colorido"
+    },
+    {
+      "arquivo": "assets/sfx/clique-neon.wav",
+      "cena": "cta_livro_popup",
+      "tempo_sec": 123.39,
+      "frame": 3702,
+      "volume_db": -16,
+      "descricao": "Botão Inscreva-se pop-up"
+    }
+  ]
+}

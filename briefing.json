@@ -1,95 +1,129 @@
 {
-  "projeto": "swarm-antigravity-iamazing",
-  "tema": "Como funciona o estúdio de vídeo programático com arquitetura Swarm no Google Antigravity (5 agentes, /video, 24 estilos, trava de aprovação, QA-Render). CTA Iamazing School.",
-  "duracao_segundos": 45,
-  "formato": "9:16",
-  "resolucao": "1080x1920",
-  "fps": 30,
-  "frames": 1350,
-  "plataforma": "Reels/TikTok/Shorts",
-  "motor": "remotion",
-  "motor_justificativa": "Escolha obrigatória do usuário; determinismo, Bento Grid em React e spring.",
+  "projeto": "festa-da-cuca",
+  "tema": {
+    "titulo": "A Grande Festa de Final de Ano na Caverna da Cuca",
+    "assunto": "Uma aventura infantil divertida e acolhedora em estilo papercraft: a Cuca decide organizar a primeira festa de final de ano dentro de sua caverna mágica e convida o Saci, o Curupira, a Iara e o Boitatá — com direito a caldeirão de brigadeiro dourado, lanternas de vagalumes e contagem regressiva de fogos de papel colorido.",
+    "objetivo": "Encantar crianças e famílias com o folclore brasileiro em uma história lúdica sobre amizade, trabalho em equipe e alegria na virada do ano.",
+    "publico_alvo": "Crianças de 3 a 8 anos e famílias brasileiras.",
+    "gancho_3s": "Você já imaginou uma festa de Ano Novo dentro da caverna da Cuca?",
+    "cta": "Se você curtiu a festa na caverna, se inscreva no canal e conte nos comentários qual personagem do folclore você convidaria para o próximo ano!"
+  },
+  "plataforma_destino": "youtube",
+  "duracao_segundos": 120,
+  "formato": {
+    "proporcao": "16:9",
+    "largura": 1920,
+    "altura": 1080,
+    "fps": 30,
+    "safe_zone": {
+      "topo_pct": 5,
+      "base_pct": 5,
+      "esquerda_pct": 5,
+      "direita_pct": 5
+    }
+  },
+  "motor": {
+    "id": "remotion",
+    "diretorio": "engines/remotion-studio/",
+    "justificativa": "Formato 16:9 narrativo de 2 minutos (120s) ideal para cenas ilustradas em camadas de papel recortado com paralaxe, física de mola (spring), legendas sincronizadas e thumbnail <Still> no mesmo projeto React."
+  },
+  "modo_producao": "codigo_puro",
   "estilo_visual": {
-    "nome": "Híbrido Dark Mode Bento Grid + Tipografia Cinética Brutalista",
-    "escopo": "apenas este projeto (estilo.md não alterado)",
-    "cores": {
-      "fundo": "#0D1117",
-      "cards": "#161B22",
-      "borda": "#30363D",
-      "destaque": "#3B82F6",
-      "sucesso": "#10B981",
-      "legenda_ativa": "#FACC15"
-    },
-    "fontes": {
-      "titulo": "Montserrat ExtraBold / Inter Black",
-      "corpo": "Inter"
-    },
-    "ritmo": "pattern interrupt a cada 4-5s; transições chicote_rápido",
-    "safe_zones": {
-      "topo_pct": 15,
-      "base_pct": 22,
-      "direita_pct": 12,
-      "esquerda_pct": 5
-    },
-    "determinismo": "interpolate com clamp, spring, random(seed); proibido Math.random()"
+    "estilo_base": "papel_recortado",
+    "origem": "referencia-de-estilo/catalogo-estilos.md (#7 Papel Recortado)",
+    "manter_padrao": false,
+    "nota_protecao": "Escopo restrito a este projeto; referencia-de-estilo/estilo.md permanece inalterado."
   },
   "narracao": {
-    "tipo": "gemini-tts (substitui edge-tts: rede bloqueada)",
-    "voz": "Charon (gemini-2.5-flash-preview-tts)",
-    "tom": "firme, didático, energético",
-    "rate": "+6%",
-    "loudness_lufs": -14,
-    "fechamento": "Iamazing School. IA de verdade.",
-    "nota_loudness": "aproximado por RMS (ffmpeg indisponível)"
+    "modo": "gemini-tts",
+    "voz": "Aoede",
+    "modelo": "gemini-2.5-flash-preview-tts",
+    "genero": "feminina",
+    "tom": "calorosa, alegre, doce e expressiva, como contadora de histórias infantil",
+    "taxa": "+0%",
+    "tom_hz": "+0Hz",
+    "idioma": "pt-BR",
+    "arquivo_usuario": null,
+    "observacao": "edge-tts indisponível na VM; será utilizado fallback Gemini TTS (.wav) com $GEMINI_TTS_API_KEY."
   },
-  "legendas": {
-    "ferramenta": "alinhamento por energia+sílabas (whisper indisponível)",
-    "idioma": "pt",
-    "palavras_por_bloco": "2-4",
-    "destaque": "amarelo/azul na palavra ativa",
-    "posicao": "acima da safe zone inferior"
-  },
-  "som": {
-    "digitacao": true,
-    "whoosh": "transições",
-    "pop": "cards dos agentes",
-    "trilha": "tech sutil",
-    "ducking_db": -18
-  },
-  "personalizacao": "Paleta/fontes/ritmo conforme acima",
-  "storyboard_blocos": [
-    {
-      "frames": "0-120",
-      "titulo": "Gancho viral"
+  "personalizacao": {
+    "cores": {
+      "fundo": "#FAF3E0",
+      "primario": "#1F2933",
+      "terracota": "#E76F51",
+      "verde_petroleo": "#2A9D8F",
+      "mostarda": "#E9C46A",
+      "azul_profundo": "#264653",
+      "destaque": "#E76F51",
+      "legenda_ativa": "#2A9D8F",
+      "legenda_inativa": "#1F2933"
     },
-    {
-      "frames": "120-360",
-      "titulo": "Solução: estúdio Swarm"
+    "letras": {
+      "titulo": "Fraunces",
+      "corpo": "DM Sans",
+      "peso_titulo": 800,
+      "peso_corpo": 600
     },
-    {
-      "frames": "360-750",
-      "titulo": "5 agentes em ação"
+    "ritmo": {
+      "velocidade": "1x",
+      "troca_de_ideia_seg": "5-8s",
+      "cortes_batidas": 4,
+      "tipo_corte": "camera_continua"
     },
-    {
-      "frames": "750-1050",
-      "titulo": "24 estilos + trava de segurança"
+    "som": {
+      "transicoes": "whoosh",
+      "destaques": "clique_baixo",
+      "volume_sfx_db": -16
     },
-    {
-      "frames": "1050-1350",
-      "titulo": "QA-Render + CTA"
+    "legenda": {
+      "max_palavras_por_bloco": 5,
+      "posicao": "inferior_segura",
+      "destaque_palavra_ativa": "verde_petroleo"
     }
-  ],
+  },
+  "extras": {
+    "capa_thumbnail": {
+      "solicitada": true,
+      "formato": "1280x720",
+      "fluxo": "Remotion <Still> (engines/remotion-studio/src/projects/festa-da-cuca/Thumbnail.tsx) + opção de arte de apoio",
+      "saida": "exportacao/festa-da-cuca-thumb.png"
+    }
+  },
   "skills_selecionadas": {
-    "roteiro": "nenhuma instalada; convenções do workspace",
-    "edge_tts_whisper_ffmpeg": "nenhuma skill dedicada; comandos/convenções do workspace",
-    "remotion": "engines/remotion-studio (SKILL.md do motor)",
-    "video_workflow": ".agent/skills/video",
-    "qa": "convenções do workspace (chrome-devtools opcional para preview)"
+    "verificadas_em": [
+      "~/.gemini/skills/",
+      ".agent/skills/",
+      "plugins/sessao"
+    ],
+    "por_fase": {
+      "diretor": [
+        ".agent/skills/video"
+      ],
+      "roteirista": [],
+      "audio_sync": [
+        "gemini-api-dev"
+      ],
+      "dev_motion": [
+        ".agent/skills/thumbnail",
+        "runware-media (opcional para arte de apoio)"
+      ],
+      "qa_render": [
+        "chrome-devtools (opcional para inspeção do preview)"
+      ]
+    },
+    "observacoes": "Sem skill dedicada de roteiro ou edge-tts/whisper/ffmpeg na VM; fallback de voz via Gemini TTS ($GEMINI_TTS_API_KEY) e capa via .agent/skills/thumbnail."
   },
   "caminhos": {
-    "audio": "assets/audio/swarm-antigravity-iamazing.wav",
-    "legendas": "assets/legendas/swarm-antigravity-iamazing.json",
-    "sfx": "assets/sfx/swarm-antigravity-iamazing-sfx.json",
-    "exportacao": "exportacao/swarm-antigravity-iamazing.mp4"
+    "briefing": "briefing.json",
+    "estilo_base": "referencia-de-estilo/estilo.md",
+    "catalogo_estilos": "referencia-de-estilo/catalogo-estilos.md",
+    "roteiro": "roteiro.md",
+    "audio": "assets/audio/festa-da-cuca.wav",
+    "legendas": "assets/legendas/festa-da-cuca.json",
+    "sfx_dir": "assets/sfx/",
+    "sfx_mapa": "assets/sfx/festa-da-cuca-sfx.json",
+    "motor": "engines/remotion-studio/",
+    "exportacao": "exportacao/festa-da-cuca.mp4",
+    "thumbnail": "exportacao/festa-da-cuca-thumb.png"
   }
 }
