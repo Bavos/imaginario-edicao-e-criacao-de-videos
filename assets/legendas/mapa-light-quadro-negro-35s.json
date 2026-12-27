@@ -1,0 +1,1079 @@
+{
+ "project": "mapa-light-quadro-negro-35s",
+ "audio": "assets/audio/mapa-light-quadro-negro-35s.wav",
+ "playback_rate": 1.35,
+ "language": "pt",
+ "duration": 34.5,
+ "method": "alinhamento por envelope de energia WAV + peso silábico (Gemini TTS Orus pt-BR, playbackRate 1.35)",
+ "text": "Faltou luz na sua região? Existe um mapa oficial da Light para acompanhar as ocorrências em tempo real. É o Mapa de Ocorrências Emergenciais. Ele mostra o monitoramento das interrupções de energia na área da Light, seguindo a norma REN 1137 da ANEEL. Para consultar, basta acessar mapa-ocorrencias.light.com.br ou entrar pelo site oficial da Light na aba de ocorrências emergenciais. Precisa registrar falta de energia? Use o WhatsApp da Lia no (21) 99981-6059, o aplicativo ou ligue grátis para 0800 021 0196. Salve esse vídeo para ter o link e os contatos sempre à mão quando precisar.",
+ "segments": [
+  {
+   "id": 0,
+   "start": 0.19,
+   "end": 1.5,
+   "text": "Faltou luz na sua região?",
+   "words": [
+    {
+     "word": "Faltou",
+     "start": 0.19,
+     "end": 0.55
+    },
+    {
+     "word": "luz",
+     "start": 0.55,
+     "end": 0.74
+    },
+    {
+     "word": "na",
+     "start": 0.74,
+     "end": 0.92
+    },
+    {
+     "word": "sua",
+     "start": 0.92,
+     "end": 1.1
+    },
+    {
+     "word": "região?",
+     "start": 1.1,
+     "end": 1.5
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "start": 1.82,
+   "end": 5.19,
+   "text": "Existe um mapa oficial da Light para acompanhar as ocorrências em tempo real.",
+   "words": [
+    {
+     "word": "Existe",
+     "start": 1.82,
+     "end": 2.19
+    },
+    {
+     "word": "um",
+     "start": 2.19,
+     "end": 2.32
+    },
+    {
+     "word": "mapa",
+     "start": 2.32,
+     "end": 2.56
+    },
+    {
+     "word": "oficial",
+     "start": 2.56,
+     "end": 2.93
+    },
+    {
+     "word": "da",
+     "start": 2.93,
+     "end": 3.06
+    },
+    {
+     "word": "Light",
+     "start": 3.06,
+     "end": 3.31
+    },
+    {
+     "word": "para",
+     "start": 3.31,
+     "end": 3.55
+    },
+    {
+     "word": "acompanhar",
+     "start": 3.55,
+     "end": 4.05
+    },
+    {
+     "word": "as",
+     "start": 4.05,
+     "end": 4.17
+    },
+    {
+     "word": "ocorrências",
+     "start": 4.17,
+     "end": 4.67
+    },
+    {
+     "word": "em",
+     "start": 4.67,
+     "end": 4.79
+    },
+    {
+     "word": "tempo",
+     "start": 4.79,
+     "end": 5.04
+    },
+    {
+     "word": "real.",
+     "start": 5.04,
+     "end": 5.19
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 5.51,
+   "end": 7.27,
+   "text": "É o Mapa de Ocorrências Emergenciais.",
+   "words": [
+    {
+     "word": "É",
+     "start": 5.51,
+     "end": 5.64
+    },
+    {
+     "word": "o",
+     "start": 5.64,
+     "end": 5.78
+    },
+    {
+     "word": "Mapa",
+     "start": 5.78,
+     "end": 6.05
+    },
+    {
+     "word": "de",
+     "start": 6.05,
+     "end": 6.18
+    },
+    {
+     "word": "Ocorrências",
+     "start": 6.18,
+     "end": 6.71
+    },
+    {
+     "word": "Emergenciais.",
+     "start": 6.71,
+     "end": 7.27
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 7.7,
+   "end": 10.67,
+   "text": "Ele mostra o monitoramento das interrupções de energia na área da Light,",
+   "words": [
+    {
+     "word": "Ele",
+     "start": 7.7,
+     "end": 7.93
+    },
+    {
+     "word": "mostra",
+     "start": 7.93,
+     "end": 8.16
+    },
+    {
+     "word": "o",
+     "start": 8.16,
+     "end": 8.27
+    },
+    {
+     "word": "monitoramento",
+     "start": 8.27,
+     "end": 8.96
+    },
+    {
+     "word": "das",
+     "start": 8.96,
+     "end": 9.07
+    },
+    {
+     "word": "interrupções",
+     "start": 9.07,
+     "end": 9.53
+    },
+    {
+     "word": "de",
+     "start": 9.53,
+     "end": 9.64
+    },
+    {
+     "word": "energia",
+     "start": 9.64,
+     "end": 9.98
+    },
+    {
+     "word": "na",
+     "start": 9.98,
+     "end": 10.1
+    },
+    {
+     "word": "área",
+     "start": 10.1,
+     "end": 10.32
+    },
+    {
+     "word": "da",
+     "start": 10.32,
+     "end": 10.44
+    },
+    {
+     "word": "Light,",
+     "start": 10.44,
+     "end": 10.67
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 10.9,
+   "end": 13.19,
+   "text": "seguindo a norma REN 1137 da ANEEL.",
+   "words": [
+    {
+     "word": "seguindo",
+     "start": 10.9,
+     "end": 11.29
+    },
+    {
+     "word": "a",
+     "start": 11.29,
+     "end": 11.41
+    },
+    {
+     "word": "norma",
+     "start": 11.41,
+     "end": 11.67
+    },
+    {
+     "word": "REN",
+     "start": 11.67,
+     "end": 11.97
+    },
+    {
+     "word": "1137",
+     "start": 11.97,
+     "end": 12.68
+    },
+    {
+     "word": "da",
+     "start": 12.68,
+     "end": 12.8
+    },
+    {
+     "word": "ANEEL.",
+     "start": 12.8,
+     "end": 13.19
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 13.53,
+   "end": 17.7,
+   "text": "Para consultar, basta acessar mapa-ocorrencias.light.com.br",
+   "words": [
+    {
+     "word": "Para",
+     "start": 13.53,
+     "end": 13.87
+    },
+    {
+     "word": "consultar,",
+     "start": 13.87,
+     "end": 14.44
+    },
+    {
+     "word": "basta",
+     "start": 14.44,
+     "end": 14.78
+    },
+    {
+     "word": "acessar",
+     "start": 14.78,
+     "end": 15.3
+    },
+    {
+     "word": "mapa-ocorrencias.light.com.br",
+     "start": 15.3,
+     "end": 17.7
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 18.03,
+   "end": 21.13,
+   "text": "ou entrar pelo site oficial da Light na aba de ocorrências emergenciais.",
+   "words": [
+    {
+     "word": "ou",
+     "start": 18.03,
+     "end": 18.15
+    },
+    {
+     "word": "entrar",
+     "start": 18.15,
+     "end": 18.4
+    },
+    {
+     "word": "pelo",
+     "start": 18.4,
+     "end": 18.64
+    },
+    {
+     "word": "site",
+     "start": 18.64,
+     "end": 18.89
+    },
+    {
+     "word": "oficial",
+     "start": 18.89,
+     "end": 19.26
+    },
+    {
+     "word": "da",
+     "start": 19.26,
+     "end": 19.38
+    },
+    {
+     "word": "Light",
+     "start": 19.38,
+     "end": 19.63
+    },
+    {
+     "word": "na",
+     "start": 19.63,
+     "end": 19.75
+    },
+    {
+     "word": "aba",
+     "start": 19.75,
+     "end": 20.0
+    },
+    {
+     "word": "de",
+     "start": 20.0,
+     "end": 20.12
+    },
+    {
+     "word": "ocorrências",
+     "start": 20.12,
+     "end": 20.61
+    },
+    {
+     "word": "emergenciais.",
+     "start": 20.61,
+     "end": 21.13
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 21.53,
+   "end": 22.84,
+   "text": "Precisa registrar falta de energia?",
+   "words": [
+    {
+     "word": "Precisa",
+     "start": 21.53,
+     "end": 21.85
+    },
+    {
+     "word": "registrar",
+     "start": 21.85,
+     "end": 22.17
+    },
+    {
+     "word": "falta",
+     "start": 22.17,
+     "end": 22.39
+    },
+    {
+     "word": "de",
+     "start": 22.39,
+     "end": 22.5
+    },
+    {
+     "word": "energia?",
+     "start": 22.5,
+     "end": 22.84
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 23.11,
+   "end": 27.16,
+   "text": "Use o WhatsApp da Lia no (21) 99981-6059,",
+   "words": [
+    {
+     "word": "Use",
+     "start": 23.11,
+     "end": 23.48
+    },
+    {
+     "word": "o",
+     "start": 23.48,
+     "end": 23.66
+    },
+    {
+     "word": "WhatsApp",
+     "start": 23.66,
+     "end": 24.14
+    },
+    {
+     "word": "da",
+     "start": 24.14,
+     "end": 24.32
+    },
+    {
+     "word": "Lia",
+     "start": 24.32,
+     "end": 24.5
+    },
+    {
+     "word": "no",
+     "start": 24.5,
+     "end": 24.68
+    },
+    {
+     "word": "(21)",
+     "start": 24.68,
+     "end": 25.23
+    },
+    {
+     "word": "99981-6059,",
+     "start": 25.23,
+     "end": 27.16
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 27.36,
+   "end": 27.97,
+   "text": "o aplicativo",
+   "words": [
+    {
+     "word": "o",
+     "start": 27.36,
+     "end": 27.46
+    },
+    {
+     "word": "aplicativo",
+     "start": 27.46,
+     "end": 27.97
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 28.18,
+   "end": 31.33,
+   "text": "ou ligue grátis para 0800 021 0196.",
+   "words": [
+    {
+     "word": "ou",
+     "start": 28.18,
+     "end": 28.33
+    },
+    {
+     "word": "ligue",
+     "start": 28.33,
+     "end": 28.65
+    },
+    {
+     "word": "grátis",
+     "start": 28.65,
+     "end": 28.96
+    },
+    {
+     "word": "para",
+     "start": 28.96,
+     "end": 29.27
+    },
+    {
+     "word": "0800",
+     "start": 29.27,
+     "end": 29.93
+    },
+    {
+     "word": "021",
+     "start": 29.93,
+     "end": 30.52
+    },
+    {
+     "word": "0196.",
+     "start": 30.52,
+     "end": 31.33
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 31.64,
+   "end": 34.41,
+   "text": "Salve esse vídeo para ter o link e os contatos sempre à mão quando precisar.",
+   "words": [
+    {
+     "word": "Salve",
+     "start": 31.64,
+     "end": 31.86
+    },
+    {
+     "word": "esse",
+     "start": 31.86,
+     "end": 32.08
+    },
+    {
+     "word": "vídeo",
+     "start": 32.08,
+     "end": 32.3
+    },
+    {
+     "word": "para",
+     "start": 32.3,
+     "end": 32.52
+    },
+    {
+     "word": "ter",
+     "start": 32.52,
+     "end": 32.63
+    },
+    {
+     "word": "o",
+     "start": 32.63,
+     "end": 32.74
+    },
+    {
+     "word": "link",
+     "start": 32.74,
+     "end": 32.85
+    },
+    {
+     "word": "e",
+     "start": 32.85,
+     "end": 32.96
+    },
+    {
+     "word": "os",
+     "start": 32.96,
+     "end": 33.07
+    },
+    {
+     "word": "contatos",
+     "start": 33.07,
+     "end": 33.4
+    },
+    {
+     "word": "sempre",
+     "start": 33.4,
+     "end": 33.62
+    },
+    {
+     "word": "à",
+     "start": 33.62,
+     "end": 33.73
+    },
+    {
+     "word": "mão",
+     "start": 33.73,
+     "end": 33.84
+    },
+    {
+     "word": "quando",
+     "start": 33.84,
+     "end": 34.06
+    },
+    {
+     "word": "precisar.",
+     "start": 34.06,
+     "end": 34.41
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Faltou",
+   "start": 0.19,
+   "end": 0.55
+  },
+  {
+   "word": "luz",
+   "start": 0.55,
+   "end": 0.74
+  },
+  {
+   "word": "na",
+   "start": 0.74,
+   "end": 0.92
+  },
+  {
+   "word": "sua",
+   "start": 0.92,
+   "end": 1.1
+  },
+  {
+   "word": "região?",
+   "start": 1.1,
+   "end": 1.5
+  },
+  {
+   "word": "Existe",
+   "start": 1.82,
+   "end": 2.19
+  },
+  {
+   "word": "um",
+   "start": 2.19,
+   "end": 2.32
+  },
+  {
+   "word": "mapa",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "word": "oficial",
+   "start": 2.56,
+   "end": 2.93
+  },
+  {
+   "word": "da",
+   "start": 2.93,
+   "end": 3.06
+  },
+  {
+   "word": "Light",
+   "start": 3.06,
+   "end": 3.31
+  },
+  {
+   "word": "para",
+   "start": 3.31,
+   "end": 3.55
+  },
+  {
+   "word": "acompanhar",
+   "start": 3.55,
+   "end": 4.05
+  },
+  {
+   "word": "as",
+   "start": 4.05,
+   "end": 4.17
+  },
+  {
+   "word": "ocorrências",
+   "start": 4.17,
+   "end": 4.67
+  },
+  {
+   "word": "em",
+   "start": 4.67,
+   "end": 4.79
+  },
+  {
+   "word": "tempo",
+   "start": 4.79,
+   "end": 5.04
+  },
+  {
+   "word": "real.",
+   "start": 5.04,
+   "end": 5.19
+  },
+  {
+   "word": "É",
+   "start": 5.51,
+   "end": 5.64
+  },
+  {
+   "word": "o",
+   "start": 5.64,
+   "end": 5.78
+  },
+  {
+   "word": "Mapa",
+   "start": 5.78,
+   "end": 6.05
+  },
+  {
+   "word": "de",
+   "start": 6.05,
+   "end": 6.18
+  },
+  {
+   "word": "Ocorrências",
+   "start": 6.18,
+   "end": 6.71
+  },
+  {
+   "word": "Emergenciais.",
+   "start": 6.71,
+   "end": 7.27
+  },
+  {
+   "word": "Ele",
+   "start": 7.7,
+   "end": 7.93
+  },
+  {
+   "word": "mostra",
+   "start": 7.93,
+   "end": 8.16
+  },
+  {
+   "word": "o",
+   "start": 8.16,
+   "end": 8.27
+  },
+  {
+   "word": "monitoramento",
+   "start": 8.27,
+   "end": 8.96
+  },
+  {
+   "word": "das",
+   "start": 8.96,
+   "end": 9.07
+  },
+  {
+   "word": "interrupções",
+   "start": 9.07,
+   "end": 9.53
+  },
+  {
+   "word": "de",
+   "start": 9.53,
+   "end": 9.64
+  },
+  {
+   "word": "energia",
+   "start": 9.64,
+   "end": 9.98
+  },
+  {
+   "word": "na",
+   "start": 9.98,
+   "end": 10.1
+  },
+  {
+   "word": "área",
+   "start": 10.1,
+   "end": 10.32
+  },
+  {
+   "word": "da",
+   "start": 10.32,
+   "end": 10.44
+  },
+  {
+   "word": "Light,",
+   "start": 10.44,
+   "end": 10.67
+  },
+  {
+   "word": "seguindo",
+   "start": 10.9,
+   "end": 11.29
+  },
+  {
+   "word": "a",
+   "start": 11.29,
+   "end": 11.41
+  },
+  {
+   "word": "norma",
+   "start": 11.41,
+   "end": 11.67
+  },
+  {
+   "word": "REN",
+   "start": 11.67,
+   "end": 11.97
+  },
+  {
+   "word": "1137",
+   "start": 11.97,
+   "end": 12.68
+  },
+  {
+   "word": "da",
+   "start": 12.68,
+   "end": 12.8
+  },
+  {
+   "word": "ANEEL.",
+   "start": 12.8,
+   "end": 13.19
+  },
+  {
+   "word": "Para",
+   "start": 13.53,
+   "end": 13.87
+  },
+  {
+   "word": "consultar,",
+   "start": 13.87,
+   "end": 14.44
+  },
+  {
+   "word": "basta",
+   "start": 14.44,
+   "end": 14.78
+  },
+  {
+   "word": "acessar",
+   "start": 14.78,
+   "end": 15.3
+  },
+  {
+   "word": "mapa-ocorrencias.light.com.br",
+   "start": 15.3,
+   "end": 17.7
+  },
+  {
+   "word": "ou",
+   "start": 18.03,
+   "end": 18.15
+  },
+  {
+   "word": "entrar",
+   "start": 18.15,
+   "end": 18.4
+  },
+  {
+   "word": "pelo",
+   "start": 18.4,
+   "end": 18.64
+  },
+  {
+   "word": "site",
+   "start": 18.64,
+   "end": 18.89
+  },
+  {
+   "word": "oficial",
+   "start": 18.89,
+   "end": 19.26
+  },
+  {
+   "word": "da",
+   "start": 19.26,
+   "end": 19.38
+  },
+  {
+   "word": "Light",
+   "start": 19.38,
+   "end": 19.63
+  },
+  {
+   "word": "na",
+   "start": 19.63,
+   "end": 19.75
+  },
+  {
+   "word": "aba",
+   "start": 19.75,
+   "end": 20.0
+  },
+  {
+   "word": "de",
+   "start": 20.0,
+   "end": 20.12
+  },
+  {
+   "word": "ocorrências",
+   "start": 20.12,
+   "end": 20.61
+  },
+  {
+   "word": "emergenciais.",
+   "start": 20.61,
+   "end": 21.13
+  },
+  {
+   "word": "Precisa",
+   "start": 21.53,
+   "end": 21.85
+  },
+  {
+   "word": "registrar",
+   "start": 21.85,
+   "end": 22.17
+  },
+  {
+   "word": "falta",
+   "start": 22.17,
+   "end": 22.39
+  },
+  {
+   "word": "de",
+   "start": 22.39,
+   "end": 22.5
+  },
+  {
+   "word": "energia?",
+   "start": 22.5,
+   "end": 22.84
+  },
+  {
+   "word": "Use",
+   "start": 23.11,
+   "end": 23.48
+  },
+  {
+   "word": "o",
+   "start": 23.48,
+   "end": 23.66
+  },
+  {
+   "word": "WhatsApp",
+   "start": 23.66,
+   "end": 24.14
+  },
+  {
+   "word": "da",
+   "start": 24.14,
+   "end": 24.32
+  },
+  {
+   "word": "Lia",
+   "start": 24.32,
+   "end": 24.5
+  },
+  {
+   "word": "no",
+   "start": 24.5,
+   "end": 24.68
+  },
+  {
+   "word": "(21)",
+   "start": 24.68,
+   "end": 25.23
+  },
+  {
+   "word": "99981-6059,",
+   "start": 25.23,
+   "end": 27.16
+  },
+  {
+   "word": "o",
+   "start": 27.36,
+   "end": 27.46
+  },
+  {
+   "word": "aplicativo",
+   "start": 27.46,
+   "end": 27.97
+  },
+  {
+   "word": "ou",
+   "start": 28.18,
+   "end": 28.33
+  },
+  {
+   "word": "ligue",
+   "start": 28.33,
+   "end": 28.65
+  },
+  {
+   "word": "grátis",
+   "start": 28.65,
+   "end": 28.96
+  },
+  {
+   "word": "para",
+   "start": 28.96,
+   "end": 29.27
+  },
+  {
+   "word": "0800",
+   "start": 29.27,
+   "end": 29.93
+  },
+  {
+   "word": "021",
+   "start": 29.93,
+   "end": 30.52
+  },
+  {
+   "word": "0196.",
+   "start": 30.52,
+   "end": 31.33
+  },
+  {
+   "word": "Salve",
+   "start": 31.64,
+   "end": 31.86
+  },
+  {
+   "word": "esse",
+   "start": 31.86,
+   "end": 32.08
+  },
+  {
+   "word": "vídeo",
+   "start": 32.08,
+   "end": 32.3
+  },
+  {
+   "word": "para",
+   "start": 32.3,
+   "end": 32.52
+  },
+  {
+   "word": "ter",
+   "start": 32.52,
+   "end": 32.63
+  },
+  {
+   "word": "o",
+   "start": 32.63,
+   "end": 32.74
+  },
+  {
+   "word": "link",
+   "start": 32.74,
+   "end": 32.85
+  },
+  {
+   "word": "e",
+   "start": 32.85,
+   "end": 32.96
+  },
+  {
+   "word": "os",
+   "start": 32.96,
+   "end": 33.07
+  },
+  {
+   "word": "contatos",
+   "start": 33.07,
+   "end": 33.4
+  },
+  {
+   "word": "sempre",
+   "start": 33.4,
+   "end": 33.62
+  },
+  {
+   "word": "à",
+   "start": 33.62,
+   "end": 33.73
+  },
+  {
+   "word": "mão",
+   "start": 33.73,
+   "end": 33.84
+  },
+  {
+   "word": "quando",
+   "start": 33.84,
+   "end": 34.06
+  },
+  {
+   "word": "precisar.",
+   "start": 34.06,
+   "end": 34.41
+  }
+ ]
+}

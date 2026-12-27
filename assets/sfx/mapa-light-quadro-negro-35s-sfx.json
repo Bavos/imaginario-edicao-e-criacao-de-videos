@@ -1,0 +1,128 @@
+{
+ "project": "mapa-light-quadro-negro-35s",
+ "fps": 30,
+ "playback_rate": 1.35,
+ "volume_sfx_db": -16,
+ "trilha": {
+  "arquivo": null,
+  "nota": "Narração didática clara + SFX suaves de giz/pop/whoosh. Normalização -14 LUFS no CI."
+ },
+ "voz": {
+  "arquivo": "assets/audio/mapa-light-quadro-negro-35s.wav",
+  "inicio_frame": 6,
+  "fim_frame": 1032
+ },
+ "cenas_sincronizadas_com_audio": [
+  {
+   "cena": "gancho_luz",
+   "frame_inicio": 0,
+   "frame_fim": 160
+  },
+  {
+   "cena": "mapa_aneel",
+   "frame_inicio": 160,
+   "frame_fim": 401
+  },
+  {
+   "cena": "como_acessar",
+   "frame_inicio": 401,
+   "frame_fim": 640
+  },
+  {
+   "cena": "canais_chamado",
+   "frame_inicio": 640,
+   "frame_fim": 945
+  },
+  {
+   "cena": "fechamento_salve",
+   "frame_inicio": 945,
+   "frame_fim": 1050
+  }
+ ],
+ "sfx": [
+  {
+   "frame": 6,
+   "tempo": 0.2,
+   "tipo": "chalk_write",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 1: desenho lâmpada + FALTOU LUZ?"
+  },
+  {
+   "frame": 58,
+   "tempo": 1.93,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 1: sublinhado MAPA DA LIGHT"
+  },
+  {
+   "frame": 160,
+   "tempo": 5.33,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Câmera desliza para direita (Cena 2)"
+  },
+  {
+   "frame": 208,
+   "tempo": 6.93,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: 3 pinos pulsando no mapa"
+  },
+  {
+   "frame": 327,
+   "tempo": 10.9,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: selo circular REN 1137 • ANEEL"
+  },
+  {
+   "frame": 401,
+   "tempo": 13.37,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Câmera desce na lousa (Cena 3)"
+  },
+  {
+   "frame": 475,
+   "tempo": 15.83,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 3: clique em CONSULTAR"
+  },
+  {
+   "frame": 640,
+   "tempo": 21.33,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição para Cena 4 (Canais)"
+  },
+  {
+   "frame": 693,
+   "tempo": 23.1,
+   "tipo": "chalk_write",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 4: WhatsApp da Lia"
+  },
+  {
+   "frame": 845,
+   "tempo": 28.17,
+   "tipo": "chalk_write",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 4: 0800 021 0196 + App"
+  },
+  {
+   "frame": 945,
+   "tempo": 31.5,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Zoom-out para Cena 5"
+  },
+  {
+   "frame": 971,
+   "tempo": 32.37,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 5: botão SALVE E COMPARTILHE"
+  }
+ ]
+}

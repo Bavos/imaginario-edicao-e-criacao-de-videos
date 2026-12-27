@@ -78,6 +78,13 @@ import {
   TOTAL_FRAMES as HERC_FRAMES,
   W as HERC_W,
 } from "./herculeshq/tokens";
+import { MapaLightVideo } from "./mapalight/MapaLightVideo";
+import {
+  FPS as LIGHT_FPS,
+  H as LIGHT_H,
+  TOTAL_FRAMES as LIGHT_FRAMES,
+  W as LIGHT_W,
+} from "./mapalight/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -198,6 +205,14 @@ export const RemotionRoot: React.FC = () => {
         fps={HERC_FPS}
         width={HERC_W}
         height={HERC_H}
+      />
+      <Composition
+        id="MapaLightQuadroNegro"
+        component={MapaLightVideo}
+        durationInFrames={LIGHT_FRAMES}
+        fps={LIGHT_FPS}
+        width={LIGHT_W}
+        height={LIGHT_H}
       />
     </>
   );
