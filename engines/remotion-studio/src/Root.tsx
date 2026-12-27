@@ -50,6 +50,13 @@ import {
   PREVIS_TREM_WIDTH,
   PrevisTrem3D,
 } from "./previs3d/PrevisTrem3D";
+import { AntigravityCelularVideo } from "./antigravitycelular/AntigravityCelularVideo";
+import {
+  FPS as AGY_CEL_FPS,
+  H as AGY_CEL_H,
+  TOTAL_FRAMES as AGY_CEL_FRAMES,
+  W as AGY_CEL_W,
+} from "./antigravitycelular/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -138,6 +145,14 @@ export const RemotionRoot: React.FC = () => {
         fps={PREVIS_TREM_FPS}
         width={PREVIS_TREM_WIDTH}
         height={PREVIS_TREM_HEIGHT}
+      />
+      <Composition
+        id="AntigravityCelularBrutalista"
+        component={AntigravityCelularVideo}
+        durationInFrames={AGY_CEL_FRAMES}
+        fps={AGY_CEL_FPS}
+        width={AGY_CEL_W}
+        height={AGY_CEL_H}
       />
     </>
   );

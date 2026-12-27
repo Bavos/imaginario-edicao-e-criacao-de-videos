@@ -1,0 +1,183 @@
+{
+ "project": "antigravity-celular-brutalista",
+ "fps": 30,
+ "volume_sfx_db": -14,
+ "trilha": {
+  "arquivo": null,
+  "nota": "Sem trilha de fundo; foco em voz energética + impactos secos brutalistas. Normalização -14 LUFS no CI."
+ },
+ "voz": {
+  "arquivo": "assets/audio/antigravity-celular-brutalista.wav",
+  "inicio_frame": 11,
+  "fim_frame": 808
+ },
+ "cenas_sincronizadas_com_audio": [
+  {
+   "cena": "gancho",
+   "frame_inicio": 0,
+   "frame_fim": 120
+  },
+  {
+   "cena": "novidade",
+   "frame_inicio": 120,
+   "frame_fim": 262
+  },
+  {
+   "cena": "remote_agents",
+   "frame_inicio": 262,
+   "frame_fim": 498
+  },
+  {
+   "cena": "prova_real",
+   "frame_inicio": 498,
+   "frame_fim": 668
+  },
+  {
+   "cena": "cta_iamazing",
+   "frame_inicio": 668,
+   "frame_fim": 900
+  }
+ ],
+ "sfx": [
+  {
+   "frame": 2,
+   "tempo": 0.07,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 1: entrada ESQUEÇA O PC"
+  },
+  {
+   "frame": 42,
+   "tempo": 1.4,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Cena 1: risco rosa em ESQUEÇA O PC"
+  },
+  {
+   "frame": 50,
+   "tempo": 1.67,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 1: impacto ANTIGRAVITY NO CELULAR!"
+  },
+  {
+   "frame": 120,
+   "tempo": 4.0,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição whip pan para Cena 2"
+  },
+  {
+   "frame": 156,
+   "tempo": 5.2,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: badge ANDROID"
+  },
+  {
+   "frame": 176,
+   "tempo": 5.87,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: badge iOS"
+  },
+  {
+   "frame": 216,
+   "tempo": 7.2,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: destaque AGENTES DE IA DIRETO DO BOLSO"
+  },
+  {
+   "frame": 262,
+   "tempo": 8.73,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição whip pan para Cena 3 (fundo zine)"
+  },
+  {
+   "frame": 284,
+   "tempo": 9.47,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 3: selo REMOTE AGENTS"
+  },
+  {
+   "frame": 352,
+   "tempo": 11.73,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Cena 3: Card 1 DISPARA TAREFAS"
+  },
+  {
+   "frame": 394,
+   "tempo": 13.13,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Cena 3: Card 2 ACOMPANHA AO VIVO"
+  },
+  {
+   "frame": 436,
+   "tempo": 14.53,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 3: Card 3 APROVA DE QUALQUER LUGAR"
+  },
+  {
+   "frame": 498,
+   "tempo": 16.6,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Transição seca para Cena 4: NÃO É TEORIA"
+  },
+  {
+   "frame": 533,
+   "tempo": 17.77,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 4: seta 1 CELULAR"
+  },
+  {
+   "frame": 601,
+   "tempo": 20.03,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 4: seta 2 GITHUB"
+  },
+  {
+   "frame": 636,
+   "tempo": 21.2,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 4: seta 3 NUVEM + sticker 100% REAL"
+  },
+  {
+   "frame": 668,
+   "tempo": 22.27,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Corte seco para Cena 5 CTA"
+  },
+  {
+   "frame": 718,
+   "tempo": 23.93,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: impacto IAMAZING SCHOOL"
+  },
+  {
+   "frame": 756,
+   "tempo": 25.2,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 5: selo IA NA PRÁTICA"
+  },
+  {
+   "frame": 790,
+   "tempo": 26.33,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: barra LINK NA BIO"
+  }
+ ]
+}

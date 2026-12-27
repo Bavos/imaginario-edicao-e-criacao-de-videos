@@ -1,0 +1,876 @@
+{
+ "project": "antigravity-celular-brutalista",
+ "audio": "assets/audio/antigravity-celular-brutalista.wav",
+ "language": "pt",
+ "duration": 27.25,
+ "method": "alinhamento por envelope de energia WAV + peso silábico (Gemini TTS Puck pt-BR)",
+ "text": "Esqueça o computador. O Google Antigravity chegou no celular! Com o novo app para Android e iOS, você comanda agentes de IA direto do bolso. E agora com Remote Agents nos planos pessoais, você dispara tarefas, acompanha tudo ao vivo e aprova entregas de qualquer lugar. Não é teoria. Este vídeo saiu de um comando no celular, foi pro GitHub e renderizou na nuvem. Quer dominar esse fluxo? Iamazing School. IA na prática. Link na bio!",
+ "segments": [
+  {
+   "id": 0,
+   "start": 0.36,
+   "end": 1.4,
+   "text": "Esqueça o computador.",
+   "words": [
+    {
+     "word": "Esqueça",
+     "start": 0.36,
+     "end": 0.74
+    },
+    {
+     "word": "o",
+     "start": 0.74,
+     "end": 0.87
+    },
+    {
+     "word": "computador.",
+     "start": 0.87,
+     "end": 1.4
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "start": 1.64,
+   "end": 3.8,
+   "text": "O Google Antigravity chegou no celular!",
+   "words": [
+    {
+     "word": "O",
+     "start": 1.64,
+     "end": 1.79
+    },
+    {
+     "word": "Google",
+     "start": 1.79,
+     "end": 2.11
+    },
+    {
+     "word": "Antigravity",
+     "start": 2.11,
+     "end": 2.88
+    },
+    {
+     "word": "chegou",
+     "start": 2.88,
+     "end": 3.18
+    },
+    {
+     "word": "no",
+     "start": 3.18,
+     "end": 3.33
+    },
+    {
+     "word": "celular!",
+     "start": 3.33,
+     "end": 3.8
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 4.22,
+   "end": 8.56,
+   "text": "Com o novo app para Android e iOS, você comanda agentes de IA direto do bolso.",
+   "words": [
+    {
+     "word": "Com",
+     "start": 4.22,
+     "end": 4.35
+    },
+    {
+     "word": "o",
+     "start": 4.35,
+     "end": 4.49
+    },
+    {
+     "word": "novo",
+     "start": 4.49,
+     "end": 4.75
+    },
+    {
+     "word": "app",
+     "start": 4.75,
+     "end": 5.02
+    },
+    {
+     "word": "para",
+     "start": 5.02,
+     "end": 5.29
+    },
+    {
+     "word": "Android",
+     "start": 5.29,
+     "end": 5.68
+    },
+    {
+     "word": "e",
+     "start": 5.68,
+     "end": 5.82
+    },
+    {
+     "word": "iOS,",
+     "start": 5.82,
+     "end": 6.24
+    },
+    {
+     "word": "você",
+     "start": 6.24,
+     "end": 6.51
+    },
+    {
+     "word": "comanda",
+     "start": 6.51,
+     "end": 6.91
+    },
+    {
+     "word": "agentes",
+     "start": 6.91,
+     "end": 7.31
+    },
+    {
+     "word": "de",
+     "start": 7.31,
+     "end": 7.44
+    },
+    {
+     "word": "IA",
+     "start": 7.44,
+     "end": 7.73
+    },
+    {
+     "word": "direto",
+     "start": 7.73,
+     "end": 8.13
+    },
+    {
+     "word": "do",
+     "start": 8.13,
+     "end": 8.27
+    },
+    {
+     "word": "bolso.",
+     "start": 8.27,
+     "end": 8.56
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 8.94,
+   "end": 11.46,
+   "text": "E agora com Remote Agents nos planos pessoais,",
+   "words": [
+    {
+     "word": "E",
+     "start": 8.94,
+     "end": 9.1
+    },
+    {
+     "word": "agora",
+     "start": 9.1,
+     "end": 9.59
+    },
+    {
+     "word": "com",
+     "start": 9.59,
+     "end": 9.76
+    },
+    {
+     "word": "Remote",
+     "start": 9.76,
+     "end": 10.16
+    },
+    {
+     "word": "Agents",
+     "start": 10.16,
+     "end": 10.59
+    },
+    {
+     "word": "nos",
+     "start": 10.59,
+     "end": 10.75
+    },
+    {
+     "word": "planos",
+     "start": 10.75,
+     "end": 11.08
+    },
+    {
+     "word": "pessoais,",
+     "start": 11.08,
+     "end": 11.46
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 11.72,
+   "end": 12.9,
+   "text": "você dispara tarefas,",
+   "words": [
+    {
+     "word": "você",
+     "start": 11.72,
+     "end": 12.0
+    },
+    {
+     "word": "dispara",
+     "start": 12.0,
+     "end": 12.43
+    },
+    {
+     "word": "tarefas,",
+     "start": 12.43,
+     "end": 12.9
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 13.14,
+   "end": 16.38,
+   "text": "acompanha tudo ao vivo e aprova entregas de qualquer lugar.",
+   "words": [
+    {
+     "word": "acompanha",
+     "start": 13.14,
+     "end": 13.75
+    },
+    {
+     "word": "tudo",
+     "start": 13.75,
+     "end": 14.06
+    },
+    {
+     "word": "ao",
+     "start": 14.06,
+     "end": 14.21
+    },
+    {
+     "word": "vivo",
+     "start": 14.21,
+     "end": 14.52
+    },
+    {
+     "word": "e",
+     "start": 14.52,
+     "end": 14.67
+    },
+    {
+     "word": "aprova",
+     "start": 14.67,
+     "end": 15.13
+    },
+    {
+     "word": "entregas",
+     "start": 15.13,
+     "end": 15.59
+    },
+    {
+     "word": "de",
+     "start": 15.59,
+     "end": 15.74
+    },
+    {
+     "word": "qualquer",
+     "start": 15.74,
+     "end": 16.04
+    },
+    {
+     "word": "lugar.",
+     "start": 16.04,
+     "end": 16.38
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 16.8,
+   "end": 17.46,
+   "text": "Não é teoria.",
+   "words": [
+    {
+     "word": "Não",
+     "start": 16.8,
+     "end": 16.96
+    },
+    {
+     "word": "é",
+     "start": 16.96,
+     "end": 17.11
+    },
+    {
+     "word": "teoria.",
+     "start": 17.11,
+     "end": 17.46
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 17.78,
+   "end": 19.76,
+   "text": "Este vídeo saiu de um comando no celular,",
+   "words": [
+    {
+     "word": "Este",
+     "start": 17.78,
+     "end": 18.06
+    },
+    {
+     "word": "vídeo",
+     "start": 18.06,
+     "end": 18.33
+    },
+    {
+     "word": "saiu",
+     "start": 18.33,
+     "end": 18.47
+    },
+    {
+     "word": "de",
+     "start": 18.47,
+     "end": 18.61
+    },
+    {
+     "word": "um",
+     "start": 18.61,
+     "end": 18.75
+    },
+    {
+     "word": "comando",
+     "start": 18.75,
+     "end": 19.16
+    },
+    {
+     "word": "no",
+     "start": 19.16,
+     "end": 19.3
+    },
+    {
+     "word": "celular,",
+     "start": 19.3,
+     "end": 19.76
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 20.04,
+   "end": 22.02,
+   "text": "foi pro GitHub e renderizou na nuvem.",
+   "words": [
+    {
+     "word": "foi",
+     "start": 20.04,
+     "end": 20.19
+    },
+    {
+     "word": "pro",
+     "start": 20.19,
+     "end": 20.34
+    },
+    {
+     "word": "GitHub",
+     "start": 20.34,
+     "end": 20.79
+    },
+    {
+     "word": "e",
+     "start": 20.79,
+     "end": 20.94
+    },
+    {
+     "word": "renderizou",
+     "start": 20.94,
+     "end": 21.54
+    },
+    {
+     "word": "na",
+     "start": 21.54,
+     "end": 21.69
+    },
+    {
+     "word": "nuvem.",
+     "start": 21.69,
+     "end": 22.02
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 22.48,
+   "end": 23.6,
+   "text": "Quer dominar esse fluxo?",
+   "words": [
+    {
+     "word": "Quer",
+     "start": 22.48,
+     "end": 22.62
+    },
+    {
+     "word": "dominar",
+     "start": 22.62,
+     "end": 23.03
+    },
+    {
+     "word": "esse",
+     "start": 23.03,
+     "end": 23.3
+    },
+    {
+     "word": "fluxo?",
+     "start": 23.3,
+     "end": 23.6
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 23.92,
+   "end": 24.9,
+   "text": "Iamazing School.",
+   "words": [
+    {
+     "word": "Iamazing",
+     "start": 23.92,
+     "end": 24.54
+    },
+    {
+     "word": "School.",
+     "start": 24.54,
+     "end": 24.9
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 25.2,
+   "end": 26.1,
+   "text": "IA na prática.",
+   "words": [
+    {
+     "word": "IA",
+     "start": 25.2,
+     "end": 25.51
+    },
+    {
+     "word": "na",
+     "start": 25.51,
+     "end": 25.65
+    },
+    {
+     "word": "prática.",
+     "start": 25.65,
+     "end": 26.1
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 26.32,
+   "end": 26.94,
+   "text": "Link na bio!",
+   "words": [
+    {
+     "word": "Link",
+     "start": 26.32,
+     "end": 26.55
+    },
+    {
+     "word": "na",
+     "start": 26.55,
+     "end": 26.68
+    },
+    {
+     "word": "bio!",
+     "start": 26.68,
+     "end": 26.94
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Esqueça",
+   "start": 0.36,
+   "end": 0.74
+  },
+  {
+   "word": "o",
+   "start": 0.74,
+   "end": 0.87
+  },
+  {
+   "word": "computador.",
+   "start": 0.87,
+   "end": 1.4
+  },
+  {
+   "word": "O",
+   "start": 1.64,
+   "end": 1.79
+  },
+  {
+   "word": "Google",
+   "start": 1.79,
+   "end": 2.11
+  },
+  {
+   "word": "Antigravity",
+   "start": 2.11,
+   "end": 2.88
+  },
+  {
+   "word": "chegou",
+   "start": 2.88,
+   "end": 3.18
+  },
+  {
+   "word": "no",
+   "start": 3.18,
+   "end": 3.33
+  },
+  {
+   "word": "celular!",
+   "start": 3.33,
+   "end": 3.8
+  },
+  {
+   "word": "Com",
+   "start": 4.22,
+   "end": 4.35
+  },
+  {
+   "word": "o",
+   "start": 4.35,
+   "end": 4.49
+  },
+  {
+   "word": "novo",
+   "start": 4.49,
+   "end": 4.75
+  },
+  {
+   "word": "app",
+   "start": 4.75,
+   "end": 5.02
+  },
+  {
+   "word": "para",
+   "start": 5.02,
+   "end": 5.29
+  },
+  {
+   "word": "Android",
+   "start": 5.29,
+   "end": 5.68
+  },
+  {
+   "word": "e",
+   "start": 5.68,
+   "end": 5.82
+  },
+  {
+   "word": "iOS,",
+   "start": 5.82,
+   "end": 6.24
+  },
+  {
+   "word": "você",
+   "start": 6.24,
+   "end": 6.51
+  },
+  {
+   "word": "comanda",
+   "start": 6.51,
+   "end": 6.91
+  },
+  {
+   "word": "agentes",
+   "start": 6.91,
+   "end": 7.31
+  },
+  {
+   "word": "de",
+   "start": 7.31,
+   "end": 7.44
+  },
+  {
+   "word": "IA",
+   "start": 7.44,
+   "end": 7.73
+  },
+  {
+   "word": "direto",
+   "start": 7.73,
+   "end": 8.13
+  },
+  {
+   "word": "do",
+   "start": 8.13,
+   "end": 8.27
+  },
+  {
+   "word": "bolso.",
+   "start": 8.27,
+   "end": 8.56
+  },
+  {
+   "word": "E",
+   "start": 8.94,
+   "end": 9.1
+  },
+  {
+   "word": "agora",
+   "start": 9.1,
+   "end": 9.59
+  },
+  {
+   "word": "com",
+   "start": 9.59,
+   "end": 9.76
+  },
+  {
+   "word": "Remote",
+   "start": 9.76,
+   "end": 10.16
+  },
+  {
+   "word": "Agents",
+   "start": 10.16,
+   "end": 10.59
+  },
+  {
+   "word": "nos",
+   "start": 10.59,
+   "end": 10.75
+  },
+  {
+   "word": "planos",
+   "start": 10.75,
+   "end": 11.08
+  },
+  {
+   "word": "pessoais,",
+   "start": 11.08,
+   "end": 11.46
+  },
+  {
+   "word": "você",
+   "start": 11.72,
+   "end": 12.0
+  },
+  {
+   "word": "dispara",
+   "start": 12.0,
+   "end": 12.43
+  },
+  {
+   "word": "tarefas,",
+   "start": 12.43,
+   "end": 12.9
+  },
+  {
+   "word": "acompanha",
+   "start": 13.14,
+   "end": 13.75
+  },
+  {
+   "word": "tudo",
+   "start": 13.75,
+   "end": 14.06
+  },
+  {
+   "word": "ao",
+   "start": 14.06,
+   "end": 14.21
+  },
+  {
+   "word": "vivo",
+   "start": 14.21,
+   "end": 14.52
+  },
+  {
+   "word": "e",
+   "start": 14.52,
+   "end": 14.67
+  },
+  {
+   "word": "aprova",
+   "start": 14.67,
+   "end": 15.13
+  },
+  {
+   "word": "entregas",
+   "start": 15.13,
+   "end": 15.59
+  },
+  {
+   "word": "de",
+   "start": 15.59,
+   "end": 15.74
+  },
+  {
+   "word": "qualquer",
+   "start": 15.74,
+   "end": 16.04
+  },
+  {
+   "word": "lugar.",
+   "start": 16.04,
+   "end": 16.38
+  },
+  {
+   "word": "Não",
+   "start": 16.8,
+   "end": 16.96
+  },
+  {
+   "word": "é",
+   "start": 16.96,
+   "end": 17.11
+  },
+  {
+   "word": "teoria.",
+   "start": 17.11,
+   "end": 17.46
+  },
+  {
+   "word": "Este",
+   "start": 17.78,
+   "end": 18.06
+  },
+  {
+   "word": "vídeo",
+   "start": 18.06,
+   "end": 18.33
+  },
+  {
+   "word": "saiu",
+   "start": 18.33,
+   "end": 18.47
+  },
+  {
+   "word": "de",
+   "start": 18.47,
+   "end": 18.61
+  },
+  {
+   "word": "um",
+   "start": 18.61,
+   "end": 18.75
+  },
+  {
+   "word": "comando",
+   "start": 18.75,
+   "end": 19.16
+  },
+  {
+   "word": "no",
+   "start": 19.16,
+   "end": 19.3
+  },
+  {
+   "word": "celular,",
+   "start": 19.3,
+   "end": 19.76
+  },
+  {
+   "word": "foi",
+   "start": 20.04,
+   "end": 20.19
+  },
+  {
+   "word": "pro",
+   "start": 20.19,
+   "end": 20.34
+  },
+  {
+   "word": "GitHub",
+   "start": 20.34,
+   "end": 20.79
+  },
+  {
+   "word": "e",
+   "start": 20.79,
+   "end": 20.94
+  },
+  {
+   "word": "renderizou",
+   "start": 20.94,
+   "end": 21.54
+  },
+  {
+   "word": "na",
+   "start": 21.54,
+   "end": 21.69
+  },
+  {
+   "word": "nuvem.",
+   "start": 21.69,
+   "end": 22.02
+  },
+  {
+   "word": "Quer",
+   "start": 22.48,
+   "end": 22.62
+  },
+  {
+   "word": "dominar",
+   "start": 22.62,
+   "end": 23.03
+  },
+  {
+   "word": "esse",
+   "start": 23.03,
+   "end": 23.3
+  },
+  {
+   "word": "fluxo?",
+   "start": 23.3,
+   "end": 23.6
+  },
+  {
+   "word": "Iamazing",
+   "start": 23.92,
+   "end": 24.54
+  },
+  {
+   "word": "School.",
+   "start": 24.54,
+   "end": 24.9
+  },
+  {
+   "word": "IA",
+   "start": 25.2,
+   "end": 25.51
+  },
+  {
+   "word": "na",
+   "start": 25.51,
+   "end": 25.65
+  },
+  {
+   "word": "prática.",
+   "start": 25.65,
+   "end": 26.1
+  },
+  {
+   "word": "Link",
+   "start": 26.32,
+   "end": 26.55
+  },
+  {
+   "word": "na",
+   "start": 26.55,
+   "end": 26.68
+  },
+  {
+   "word": "bio!",
+   "start": 26.68,
+   "end": 26.94
+  }
+ ]
+}
