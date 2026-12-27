@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { PALAVRAS, Palavra } from "./data";
+import { CTA_FRAMES, PALAVRAS, Palavra } from "./data";
 import { C, FONT_COMIC, SAFE } from "./tokens";
 
 interface Grupo {
@@ -51,16 +51,19 @@ const montarGrupos = (ws: Palavra[]): Grupo[] => {
 
 const GRUPOS = montarGrupos(PALAVRAS);
 
-/** Legenda em estilo caixa retangular amarela de narrador de quadrinhos com borda preta grossa. */
+/** Legendas curtas e discretas acima da safe zone inferior (22%) para não cobrir a arte da HQ. */
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
+  // Oculta na reta final do banner Iamazing School para deixar a arte 100% limpa
+  if (frame >= CTA_FRAMES.iamazing) return null;
+
   let idx = -1;
   for (let i = 0; i < GRUPOS.length; i++) {
     const prox = GRUPOS[i + 1];
-    const fim = prox ? Math.min(prox.start, GRUPOS[i].end + 0.3) : GRUPOS[i].end + 0.45;
+    const fim = prox ? Math.min(prox.start, GRUPOS[i].end + 0.25) : GRUPOS[i].end + 0.35;
     if (t >= GRUPOS[i].start - 0.04 && t < fim) {
       idx = i;
       break;
@@ -79,7 +82,7 @@ export const Captions: React.FC = () => {
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: SAFE.bottom + 14, // Centralizada acima da safe zone de 22%
+        paddingBottom: SAFE.bottom + 8,
         paddingLeft: SAFE.left,
         paddingRight: SAFE.right,
         pointerEvents: "none",
@@ -91,14 +94,15 @@ export const Captions: React.FC = () => {
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "center",
-          gap: "6px 12px",
-          backgroundColor: C.yellow,
-          border: `6px solid ${C.ink}`,
-          boxShadow: `9px 9px 0px ${C.ink}`,
-          padding: "13px 22px",
-          opacity: entrada,
-          transform: `scale(${0.9 + 0.1 * entrada})`,
-          maxWidth: "100%",
+          gap: "4px 10px",
+          backgroundColor: "rgba(10, 10, 10, 0.84)",
+          border: `3px solid ${C.yellow}`,
+          borderRadius: 10,
+          boxShadow: "0 8px 20px rgba(0,0,0,0.55)",
+          padding: "8px 16px",
+          opacity: entrada * 0.94,
+          transform: `translateY(${(1 - entrada) * 6}px)`,
+          maxWidth: "94%",
         }}
       >
         {g.palavras.map((w, i) => {
@@ -112,18 +116,16 @@ export const Captions: React.FC = () => {
               key={`${idx}-${i}-${w.word}`}
               style={{
                 fontFamily: FONT_COMIC,
-                fontWeight: 900,
-                fontStyle: "italic",
-                fontSize: 44,
-                lineHeight: 1.06,
+                fontWeight: 800,
+                fontSize: 32,
+                lineHeight: 1.12,
                 textTransform: "uppercase",
-                letterSpacing: -0.4,
-                padding: ativa ? "3px 10px" : "3px 2px",
-                backgroundColor: ativa ? C.red : "transparent",
-                color: ativa ? C.white : C.ink,
-                border: ativa ? `3px solid ${C.ink}` : "3px solid transparent",
-                opacity: ativa || passada ? 1 : 0.72,
-                transform: ativa ? "scale(1.08) rotate(-1.5deg)" : "scale(1)",
+                letterSpacing: -0.2,
+                padding: ativa ? "2px 8px" : "2px 2px",
+                borderRadius: 6,
+                backgroundColor: ativa ? C.yellow : "transparent",
+                color: ativa ? C.ink : C.white,
+                opacity: ativa || passada ? 1 : 0.7,
                 display: "inline-block",
               }}
             >

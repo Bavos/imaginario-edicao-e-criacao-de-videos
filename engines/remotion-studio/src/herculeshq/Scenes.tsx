@@ -1,667 +1,336 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { CTA_FRAMES, TRABALHOS_FRAMES } from "./data";
-import {
-  C,
-  FONT_BODY,
-  FONT_COMIC,
-  SPRING_BOUNCE,
-  SPRING_PANEL,
-  SPRING_POP,
-  comicShake,
-} from "./tokens";
-import {
-  ComicBackdrop,
-  HerculesHeroSVG,
-  OnomatopoeiaBurst,
-  PageTurn,
-  SafeStage,
-  SpeechBubble,
-  TrabalhoBadgeSVG,
-} from "./ui";
+import { C, comicShake } from "./tokens";
 
-interface TrabalhoSpec {
-  num: number;
-  titulo: string;
-  detalhe: string;
-  sfxWord: string;
-  accent: string;
-  globalFrame: number;
-  tilt: number;
-}
+/** Dimensões base da página A4 (594.96 x 841.92) encaixada na largura de 1080px. */
+const PAGE_W = 1080;
+const PAGE_H = 1528;
 
-/** Página de quadrinhos com 4 painéis inclinados entrando em sequência sincronizada com a voz. */
-const BlocoQuatroTrabalhos: React.FC<{
-  tituloBloco: string;
-  backdrop: "paper" | "blue" | "inferno";
-  sceneStartGlobal: number;
-  direction: "left" | "right";
-  items: TrabalhoSpec[];
-}> = ({ tituloBloco, backdrop, sceneStartGlobal, direction, items }) => {
+/**
+ * Moldura cinematográfica de Motion Comic: renderiza a página ilustrada da HQ
+ * com câmera determinística (scale + translateX/Y focando o ponto (px, py) em [0..1]).
+ */
+const MotionComicFrame: React.FC<{
+  src: string;
+  scale: number;
+  px: number;
+  py: number;
+  shakeX?: number;
+  shakeY?: number;
+  shakeRot?: number;
+  fadeInFrames?: number;
+}> = ({
+  src,
+  scale,
+  px,
+  py,
+  shakeX = 0,
+  shakeY = 0,
+  shakeRot = 0,
+  fadeInFrames = 6,
+}) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  // Micro-shake acumulado quando cada um dos 4 painéis entra
-  let sx = 0;
-  let sy = 0;
-  items.forEach((it, idx) => {
-    const localStart = Math.max(0, it.globalFrame - sceneStartGlobal);
-    const sh = comicShake(frame, localStart, 11, 9, 21 + idx * 13);
-    sx += sh.x;
-    sy += sh.y;
+  const fade = interpolate(frame, [0, fadeInFrames], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
 
-  // Qual trabalho está ativo no momento (para destacar o painel e disparar a onomatopeia)
-  let activeIdx = -1;
-  items.forEach((it, idx) => {
-    const localStart = Math.max(0, it.globalFrame - sceneStartGlobal);
-    if (frame >= localStart) activeIdx = idx;
-  });
-
-  const isDark = backdrop === "inferno";
+  // Traz o ponto (px, py) da página para o centro da tela 1080x1920
+  const txPct = (0.5 - px) * 100;
+  const tyPct = (0.5 - py) * 100;
 
   return (
-    <AbsoluteFill>
-      <ComicBackdrop variant={backdrop} showSpeedLines />
-      <PageTurn direction={direction}>
-        <SafeStage
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#14110E",
+        justifyContent: "center",
+        alignItems: "center",
+        overflow: "hidden",
+        opacity: fade,
+      }}
+    >
+      {/* Camada de fundo borrada suave para preencher qualquer margem em zoom-out (ex: capa) */}
+      <Img
+        src={staticFile(src)}
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          filter: "blur(26px) brightness(0.45)",
+          transform: "scale(1.12)",
+        }}
+      />
+
+      {/* Página principal da HQ com movimento de câmera */}
+      <div
+        style={{
+          width: PAGE_W,
+          height: PAGE_H,
+          position: "relative",
+          transformOrigin: "50% 50%",
+          transform: `translate3d(${shakeX}px, ${shakeY}px, 0) rotate(${shakeRot}deg) scale(${scale}) translate(${txPct}%, ${tyPct}%)`,
+          boxShadow: "0 24px 70px rgba(0, 0, 0, 0.75)",
+        }}
+      >
+        <Img
+          src={staticFile(src)}
           style={{
-            justifyContent: "flex-start",
-            alignItems: "center",
-            paddingTop: 8,
-            paddingBottom: 195,
-            gap: 16,
-            transform: `translate(${sx}px, ${sy}px)`,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            display: "block",
           }}
-        >
-          {/* Cabeçalho da página de HQ */}
-          <div
-            style={{
-              backgroundColor: isDark ? C.red : C.ink,
-              color: isDark ? C.white : C.yellow,
-              border: `5px solid ${C.ink}`,
-              boxShadow: `7px 7px 0px ${isDark ? C.yellow : C.red}`,
-              padding: "8px 24px",
-              fontFamily: FONT_COMIC,
-              fontWeight: 900,
-              fontStyle: "italic",
-              fontSize: 30,
-              letterSpacing: 1,
-              textTransform: "uppercase",
-              transform: "rotate(-1.5deg)",
-            }}
-          >
-            {tituloBloco}
-          </div>
+        />
+      </div>
 
-          {/* 4 Painéis de Gibi empilhados com bordas grossas e inclinação alternada */}
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              gap: 18,
-              position: "relative",
-            }}
-          >
-            {items.map((item, idx) => {
-              const localStart = Math.max(0, item.globalFrame - sceneStartGlobal);
-              const visible = frame >= localStart;
-              const isCurrent = idx === activeIdx;
-              const s = spring({
-                frame: Math.max(0, frame - localStart),
-                fps,
-                config: SPRING_PANEL,
-              });
-              const tx = interpolate(s, [0, 1], [idx % 2 === 0 ? -850 : 850, 0], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              });
-
-              return (
-                <div
-                  key={item.num}
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    backgroundColor: isCurrent
-                      ? C.yellow
-                      : isDark
-                        ? "#1E1B2E"
-                        : C.white,
-                    color: isCurrent ? C.ink : isDark ? C.white : C.ink,
-                    border: `6px solid ${C.ink}`,
-                    boxShadow: `10px 10px 0px ${isCurrent ? C.red : C.ink}`,
-                    padding: "16px 20px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 18,
-                    opacity: visible ? 1 : 0,
-                    transform: `translateX(${tx}px) rotate(${item.tilt}deg) scale(${isCurrent ? 1.02 : 0.98})`,
-                  }}
-                >
-                  <TrabalhoBadgeSVG num={item.num} accent={item.accent} />
-
-                  <div style={{ flex: 1 }}>
-                    <div
-                      style={{
-                        fontFamily: FONT_COMIC,
-                        fontWeight: 900,
-                        fontStyle: "italic",
-                        fontSize: 38,
-                        lineHeight: 1.02,
-                        letterSpacing: -0.8,
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {item.num} • {item.titulo}
-                    </div>
-                    <div
-                      style={{
-                        marginTop: 5,
-                        fontFamily: FONT_BODY,
-                        fontWeight: 800,
-                        fontSize: 23,
-                        color: isCurrent ? C.ink : isDark ? C.yellow : C.blue,
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {item.detalhe}
-                    </div>
-                  </div>
-
-                  {/* Onomatopeia explodindo no canto direito do painel ativo */}
-                  {isCurrent && (
-                    <div style={{ position: "absolute", right: -16, top: -34, zIndex: 5 }}>
-                      <OnomatopoeiaBurst
-                        text={item.sfxWord}
-                        bg={idx % 2 === 0 ? C.red : C.blue}
-                        textColor={C.yellow}
-                        delay={localStart}
-                        rotate={idx % 2 === 0 ? 10 : -9}
-                        size={170}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </SafeStage>
-      </PageTurn>
+      {/* Vinheta cinematográfica sutil nas bordas */}
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%)",
+          pointerEvents: "none",
+        }}
+      />
     </AbsoluteFill>
   );
 };
 
 /**
- * CENA 1 (00:00–00:04 | 0–120 local) — O GANCHO ÉPICO
- * "Doze provas impossíveis. Um semideus em busca de perdão."
+ * Passeio de câmera 2x2 pelos 4 quadrinhos de uma página da HQ:
+ * Superior-Esquerdo -> Superior-Direito -> Inferior-Esquerdo -> Inferior-Direito.
+ * Cada transição dispara exatamente no frame da fala do respectivo trabalho.
+ */
+const FourPanelTourCena: React.FC<{
+  src: string;
+  sceneStartGlobal: number;
+  panelGlobalFrames: [number, number, number, number];
+  seedOffset: number;
+}> = ({ src, sceneStartGlobal, panelGlobalFrames, seedOffset }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Coordenadas exatas dos 4 quadrinhos nas páginas 2, 3 e 4 (layout 2x2 A4)
+  const panels: Array<{ px: number; py: number }> = [
+    { px: 0.31, py: 0.34 }, // Superior-Esquerdo (1, 5, 9)
+    { px: 0.69, py: 0.34 }, // Superior-Direito  (2, 6, 10)
+    { px: 0.31, py: 0.72 }, // Inferior-Esquerdo (3, 7, 11)
+    { px: 0.69, py: 0.72 }, // Inferior-Direito  (4, 8, 12)
+  ];
+
+  // Frames locais de transição para os quadrinhos 2, 3 e 4
+  const localStarts = panelGlobalFrames.map((gf) => Math.max(0, gf - sceneStartGlobal));
+  const camSpringCfg = { damping: 14, stiffness: 150, mass: 0.9 };
+
+  // Progresso acumulado de câmera entre Q1 -> Q2 -> Q3 -> Q4 via springs determinísticos
+  let px = panels[0].px;
+  let py = panels[0].py;
+  for (let i = 1; i < 4; i++) {
+    const s = spring({
+      frame: Math.max(0, frame - localStarts[i]),
+      fps,
+      config: camSpringCfg,
+    });
+    const clamped = interpolate(s, [0, 1], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    px += (panels[i].px - panels[i - 1].px) * clamped;
+    py += (panels[i].py - panels[i - 1].py) * clamped;
+  }
+
+  // Ken Burns suave (zoom-in de 1.85 para 1.97 dentro de cada quadrinho)
+  let activeIdx = 0;
+  for (let i = 1; i < 4; i++) {
+    if (frame >= localStarts[i]) activeIdx = i;
+  }
+  const panelElapsed = Math.max(0, frame - localStarts[activeIdx]);
+  const panelZoom = interpolate(panelElapsed, [0, 75], [1.85, 1.97], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Pequeno "breathing" de zoom-out rápido durante a transição entre quadrinhos
+  let transDip = 0;
+  for (let i = 1; i < 4; i++) {
+    const dt = frame - localStarts[i];
+    if (dt >= 0 && dt <= 16) {
+      transDip -= Math.sin((dt / 16) * Math.PI) * 0.12;
+    }
+  }
+
+  // Micro-shake sutil determinístico na chegada de cada trabalho
+  let sx = 0;
+  let sy = 0;
+  let sr = 0;
+  localStarts.forEach((st, idx) => {
+    const sh = comicShake(frame, st + 4, 8, 9, seedOffset + idx * 17);
+    sx += sh.x;
+    sy += sh.y;
+    sr += sh.rot * 0.45;
+  });
+
+  return (
+    <MotionComicFrame
+      src={src}
+      scale={panelZoom + transDip}
+      px={px}
+      py={py}
+      shakeX={sx}
+      shakeY={sy}
+      shakeRot={sr}
+    />
+  );
+};
+
+/**
+ * CENA 1 (00:00–00:04 | 01-capa.png) — Zoom-in dramático na capa do herói.
  */
 export const GanchoEpicoCena: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  const heroSpring = spring({ frame: Math.max(0, frame - 4), fps, config: SPRING_BOUNCE });
-  const titleSpring = spring({ frame: Math.max(0, frame - 14), fps, config: SPRING_POP });
-  const shake = comicShake(frame, 6, 18, 12, 7);
+  const scale = interpolate(frame, [0, 120], [1.02, 1.34], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const py = interpolate(frame, [0, 120], [0.49, 0.46], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const shake = comicShake(frame, 6, 12, 11, 13);
 
   return (
-    <AbsoluteFill>
-      <ComicBackdrop variant="yellow" showSpeedLines />
-      <SafeStage
-        style={{
-          justifyContent: "center",
-          alignItems: "center",
-          paddingBottom: 195,
-          gap: 20,
-          transform: `translate(${shake.x}px, ${shake.y}px) rotate(${shake.rot}deg)`,
-        }}
-      >
-        {/* Balão gigante de título HQ */}
-        <div
-          style={{
-            width: "100%",
-            transform: `rotate(-2deg) scale(${interpolate(titleSpring, [0, 1], [0.4, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })})`,
-          }}
-        >
-          <SpeechBubble bg={C.white}>
-            <div
-              style={{
-                fontFamily: FONT_COMIC,
-                fontWeight: 900,
-                fontStyle: "italic",
-                fontSize: 64,
-                lineHeight: 0.96,
-                color: C.red,
-                WebkitTextStroke: `3px ${C.ink}`,
-                paintOrder: "stroke fill",
-                textShadow: `5px 5px 0px ${C.ink}`,
-                textAlign: "center",
-                textTransform: "uppercase",
-              }}
-            >
-              OS 12 TRABALHOS
-              <br />
-              <span style={{ color: C.blue }}>DE HÉRCULES!</span>
-            </div>
-          </SpeechBubble>
-        </div>
-
-        {/* Hércules em pose heróica + POW! explodindo */}
-        <div
-          style={{
-            position: "relative",
-            marginTop: 10,
-            transform: `scale(${interpolate(heroSpring, [0, 1], [0.5, 1.05], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })})`,
-          }}
-        >
-          <HerculesHeroSVG />
-          <div style={{ position: "absolute", right: -58, top: -22 }}>
-            <OnomatopoeiaBurst
-              text="POW!"
-              bg={C.red}
-              textColor={C.yellow}
-              delay={8}
-              rotate={12}
-              size={220}
-            />
-          </div>
-          <div style={{ position: "absolute", left: -56, bottom: 10 }}>
-            <OnomatopoeiaBurst
-              text="ROAR!"
-              bg={C.blue}
-              textColor={C.white}
-              delay={52}
-              rotate={-12}
-              size={190}
-            />
-          </div>
-        </div>
-      </SafeStage>
-    </AbsoluteFill>
+    <MotionComicFrame
+      src="assets/hercules-hq/01-capa.png"
+      scale={scale}
+      px={0.5}
+      py={py}
+      shakeX={shake.x}
+      shakeY={shake.y}
+      shakeRot={shake.rot * 0.5}
+      fadeInFrames={8}
+    />
   );
 };
 
-/** CENA 2 — Bloco 1: Os 4 Monstros Terrestres (1 a 4) */
+/**
+ * CENA 2 (00:04–00:13.5 | 02-parte1-monstros.png) — 1. Leão -> 2. Hidra -> 3. Cerva -> 4. Javali.
+ */
 export const Bloco1MonstrosCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
-  <BlocoQuatroTrabalhos
-    tituloBloco="PARTE 1 • MONSTROS TERRESTRES"
-    backdrop="paper"
+  <FourPanelTourCena
+    src="assets/hercules-hq/02-parte1-monstros.png"
     sceneStartGlobal={startFrame}
-    direction="left"
-    items={[
-      {
-        num: 1,
-        titulo: "LEÃO DE NEMEIA",
-        detalhe: "Estrangulado com as próprias mãos",
-        sfxWord: "SMASH!",
-        accent: C.red,
-        globalFrame: TRABALHOS_FRAMES[0],
-        tilt: -1.4,
-      },
-      {
-        num: 2,
-        titulo: "HIDRA DE LERNA",
-        detalhe: "Serpente de cabeças regenerativas",
-        sfxWord: "CHOP!",
-        accent: C.blue,
-        globalFrame: TRABALHOS_FRAMES[1],
-        tilt: 1.3,
-      },
-      {
-        num: 3,
-        titulo: "CERVA DE OURO",
-        detalhe: "Veloz como o vento — capturada viva",
-        sfxWord: "WHOOSH!",
-        accent: C.yellow,
-        globalFrame: TRABALHOS_FRAMES[2],
-        tilt: -1.1,
-      },
-      {
-        num: 4,
-        titulo: "JAVALI GIGANTE",
-        detalhe: "Fera de Erimanto domada na neve",
-        sfxWord: "BAM!",
-        accent: C.red,
-        globalFrame: TRABALHOS_FRAMES[3],
-        tilt: 1.4,
-      },
+    panelGlobalFrames={[
+      TRABALHOS_FRAMES[0],
+      TRABALHOS_FRAMES[1],
+      TRABALHOS_FRAMES[2],
+      TRABALHOS_FRAMES[3],
     ]}
-  />
-);
-
-/** CENA 3 — Bloco 2: Provas de Força e Astúcia (5 a 8) */
-export const Bloco2ForcaCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
-  <BlocoQuatroTrabalhos
-    tituloBloco="PARTE 2 • FORÇA E ASTÚCIA"
-    backdrop="blue"
-    sceneStartGlobal={startFrame}
-    direction="right"
-    items={[
-      {
-        num: 5,
-        titulo: "ESTÁBULOS DE ÁUGIAS",
-        detalhe: "Limpos desviando dois rios inteiros",
-        sfxWord: "SPLASH!",
-        accent: C.blue,
-        globalFrame: TRABALHOS_FRAMES[4],
-        tilt: -1.3,
-      },
-      {
-        num: 6,
-        titulo: "AVES DO ESTÍNFALO",
-        detalhe: "Abatidas com flechas e bronze",
-        sfxWord: "CLANG!",
-        accent: C.yellow,
-        globalFrame: TRABALHOS_FRAMES[5],
-        tilt: 1.2,
-      },
-      {
-        num: 7,
-        titulo: "TOURO DE CRETA",
-        detalhe: "Touro enfurecido amarrado no braço",
-        sfxWord: "ROAR!",
-        accent: C.red,
-        globalFrame: TRABALHOS_FRAMES[6],
-        tilt: -1.2,
-      },
-      {
-        num: 8,
-        titulo: "ÉGUAS DE DIOMEDES",
-        detalhe: "Feras devoradoras enfim domadas",
-        sfxWord: "STOMP!",
-        accent: C.orange,
-        globalFrame: TRABALHOS_FRAMES[7],
-        tilt: 1.3,
-      },
-    ]}
-  />
-);
-
-/** CENA 4 — Bloco 3: Além dos Limites do Mundo (9 a 12) */
-export const Bloco3LimitesCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
-  <BlocoQuatroTrabalhos
-    tituloBloco="PARTE 3 • ALÉM DO MUNDO"
-    backdrop="inferno"
-    sceneStartGlobal={startFrame}
-    direction="left"
-    items={[
-      {
-        num: 9,
-        titulo: "CINTURÃO DE HIPÓLITA",
-        detalhe: "Batalha contra a Rainha das Amazonas",
-        sfxWord: "SLASH!",
-        accent: C.red,
-        globalFrame: TRABALHOS_FRAMES[8],
-        tilt: -1.4,
-      },
-      {
-        num: 10,
-        titulo: "BOIS DE GERIÃO",
-        detalhe: "Vitória sobre o gigante de 3 corpos",
-        sfxWord: "CRUSH!",
-        accent: C.orange,
-        globalFrame: TRABALHOS_FRAMES[9],
-        tilt: 1.3,
-      },
-      {
-        num: 11,
-        titulo: "POMOS DE OURO",
-        detalhe: "Segurou o céu inteiro no lugar de Atlas",
-        sfxWord: "ZAP!",
-        accent: C.yellow,
-        globalFrame: TRABALHOS_FRAMES[10],
-        tilt: -1.2,
-      },
-      {
-        num: 12,
-        titulo: "CÉRBERO DO SUBMUNDO",
-        detalhe: "Cão de 3 cabeças arrastado do Hades",
-        sfxWord: "BOOM!",
-        accent: C.red,
-        globalFrame: TRABALHOS_FRAMES[11],
-        tilt: 1.4,
-      },
-    ]}
+    seedOffset={31}
   />
 );
 
 /**
- * CENA 5 (00:35.7–00:45.0 | 1072–1350 global -> 0–278 local) — GLÓRIA & CTA IAMAZING SCHOOL
- * "Doze penitências. Um herói imortalizado. Quer aprender a dominar o Remotion e criar animações épicas?
- *  Iamazing School. IA na prática. Link na bio!"
+ * CENA 3 (00:13.5–00:24 | 03-parte2-forca.png) — 5. Estábulos -> 6. Aves -> 7. Touro -> 8. Éguas.
+ */
+export const Bloco2ForcaCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
+  <FourPanelTourCena
+    src="assets/hercules-hq/03-parte2-forca.png"
+    sceneStartGlobal={startFrame}
+    panelGlobalFrames={[
+      TRABALHOS_FRAMES[4],
+      TRABALHOS_FRAMES[5],
+      TRABALHOS_FRAMES[6],
+      TRABALHOS_FRAMES[7],
+    ]}
+    seedOffset={71}
+  />
+);
+
+/**
+ * CENA 4 (00:24–00:35.7 | 04-parte3-alem.png) — 9. Hipólita -> 10. Gerião -> 11. Pomos -> 12. Cérbero.
+ */
+export const Bloco3LimitesCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
+  <FourPanelTourCena
+    src="assets/hercules-hq/04-parte3-alem.png"
+    sceneStartGlobal={startFrame}
+    panelGlobalFrames={[
+      TRABALHOS_FRAMES[8],
+      TRABALHOS_FRAMES[9],
+      TRABALHOS_FRAMES[10],
+      TRABALHOS_FRAMES[11],
+    ]}
+    seedOffset={113}
+  />
+);
+
+/**
+ * CENA 5 (00:35.7–00:45 | 05-conclusao-cta.png) — Abre no topo (Hércules imortalizado)
+ * e faz pan vertical suave descendo para fechar no banner inferior da Iamazing School — IA na prática.
  */
 export const GloriaCtaCena: React.FC<{ startFrame: number }> = ({ startFrame }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const ctaCutLocal = Math.max(0, CTA_FRAMES.iamazing - startFrame - 18); // Corte para tela final HQ
-  const isCtaScreen = frame >= ctaCutLocal;
+  // Início do pan vertical quando começa a fala de CTA ("Quer aprender a dominar o Remotion...")
+  const panStart = Math.max(20, CTA_FRAMES.remotion - startFrame);
+  const panEnd = Math.max(panStart + 45, CTA_FRAMES.iamazing - startFrame + 10);
 
-  const glorySpring = spring({ frame: Math.max(0, frame - 4), fps, config: SPRING_BOUNCE });
-  const brandSpring = spring({
-    frame: Math.max(0, frame - ctaCutLocal),
-    fps,
-    config: SPRING_POP,
+  const panLinear = interpolate(frame, [panStart, panEnd], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
-  const bubbleSpring = spring({
-    frame: Math.max(0, frame - (CTA_FRAMES.pratica - startFrame)),
-    fps,
-    config: SPRING_POP,
-  });
-  const linkSpring = spring({
-    frame: Math.max(0, frame - (CTA_FRAMES.link - startFrame)),
-    fps,
-    config: SPRING_BOUNCE,
+  // Smoothstep cúbico para pan cinematográfico super suave
+  const panEased = panLinear * panLinear * (3 - 2 * panLinear);
+
+  const py = 0.34 + (0.76 - 0.34) * panEased;
+  const baseScale = 1.44 + (1.28 - 1.44) * panEased;
+  // Leve zoom-in final de assentamento no banner Iamazing School
+  const endSettle = interpolate(frame, [panEnd, 278], [0, 0.06], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
 
-  const shake1 = comicShake(frame, 4, 14, 10, 89);
-  const shake2 = comicShake(frame, ctaCutLocal, 18, 12, 97);
-  const sx = shake1.x + shake2.x;
-  const sy = shake1.y + shake2.y;
+  const shakeHero = comicShake(frame, 4, 10, 10, 151);
+  const shakeCta = comicShake(frame, Math.max(0, CTA_FRAMES.iamazing - startFrame), 10, 10, 173);
 
-  const linkPulse =
-    frame >= CTA_FRAMES.link - startFrame + 8
-      ? 1 + 0.04 * Math.sin(((frame - (CTA_FRAMES.link - startFrame)) / 9) * Math.PI * 2)
-      : 1;
+  // Pulso sutil de luz dourada no banner final
+  const ctaGlow = spring({
+    frame: Math.max(0, frame - (CTA_FRAMES.iamazing - startFrame)),
+    fps,
+    config: { damping: 14, stiffness: 120, mass: 1 },
+  });
 
   return (
-    <AbsoluteFill>
-      <ComicBackdrop variant={isCtaScreen ? "yellow" : "blue"} showSpeedLines />
-      <SafeStage
-        style={{
-          justifyContent: "center",
-          alignItems: "center",
-          paddingBottom: 195,
-          gap: 24,
-          transform: `translate(${sx}px, ${sy}px)`,
-        }}
-      >
-        {!isCtaScreen ? (
-          <>
-            <div
-              style={{
-                backgroundColor: C.yellow,
-                color: C.ink,
-                border: `6px solid ${C.ink}`,
-                boxShadow: `10px 10px 0px ${C.red}`,
-                padding: "16px 28px",
-                textAlign: "center",
-                transform: "rotate(-2deg)",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: FONT_COMIC,
-                  fontWeight: 900,
-                  fontStyle: "italic",
-                  fontSize: 54,
-                  lineHeight: 1,
-                  textTransform: "uppercase",
-                }}
-              >
-                HERÓI IMORTALIZADO!
-              </div>
-            </div>
-
-            <div
-              style={{
-                transform: `scale(${interpolate(glorySpring, [0, 1], [0.5, 1.08], {
-                  extrapolateLeft: "clamp",
-                  extrapolateRight: "clamp",
-                })})`,
-              }}
-            >
-              <HerculesHeroSVG glory />
-            </div>
-
-            {frame >= CTA_FRAMES.remotion - startFrame && (
-              <SpeechBubble bg={C.white}>
-                <div
-                  style={{
-                    fontFamily: FONT_COMIC,
-                    fontWeight: 900,
-                    fontSize: 38,
-                    color: C.ink,
-                    textAlign: "center",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  CRIE ANIMAÇÕES ÉPICAS COM{" "}
-                  <span style={{ color: C.blue }}>REMOTION</span>!
-                </div>
-              </SpeechBubble>
-            )}
-          </>
-        ) : (
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 24,
-              position: "relative",
-            }}
-          >
-            {/* Estrela Pop Art COMECE HOJE! */}
-            <div style={{ alignSelf: "flex-end", marginBottom: -30, zIndex: 4 }}>
-              <OnomatopoeiaBurst
-                text="COMECE HOJE!"
-                bg={C.red}
-                textColor={C.yellow}
-                delay={ctaCutLocal + 6}
-                rotate={10}
-                size={215}
-              />
-            </div>
-
-            {/* Logo gigante IAMAZING SCHOOL */}
-            <div
-              style={{
-                width: "100%",
-                backgroundColor: C.ink,
-                border: `8px solid ${C.white}`,
-                boxShadow: `16px 16px 0px ${C.red}`,
-                padding: "30px 20px",
-                textAlign: "center",
-                transform: `rotate(-2deg) scale(${interpolate(brandSpring, [0, 1], [0.45, 1], {
-                  extrapolateLeft: "clamp",
-                  extrapolateRight: "clamp",
-                })})`,
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: FONT_COMIC,
-                  fontWeight: 900,
-                  fontStyle: "italic",
-                  fontSize: 98,
-                  lineHeight: 0.92,
-                  color: C.yellow,
-                  letterSpacing: -3,
-                  textTransform: "uppercase",
-                }}
-              >
-                IAMAZING
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT_COMIC,
-                  fontWeight: 900,
-                  fontStyle: "italic",
-                  fontSize: 96,
-                  lineHeight: 0.95,
-                  color: C.white,
-                  letterSpacing: -2,
-                  textTransform: "uppercase",
-                }}
-              >
-                SCHOOL
-              </div>
-            </div>
-
-            {/* Balão de diálogo IA NA PRÁTICA! */}
-            <div
-              style={{
-                transform: `rotate(2deg) scale(${interpolate(bubbleSpring, [0, 1], [0.4, 1], {
-                  extrapolateLeft: "clamp",
-                  extrapolateRight: "clamp",
-                })})`,
-                opacity: frame >= CTA_FRAMES.pratica - startFrame - 6 ? 1 : 0,
-              }}
-            >
-              <SpeechBubble bg={C.white}>
-                <div
-                  style={{
-                    fontFamily: FONT_COMIC,
-                    fontWeight: 900,
-                    fontStyle: "italic",
-                    fontSize: 54,
-                    color: C.blue,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  IA NA PRÁTICA!
-                </div>
-              </SpeechBubble>
-            </div>
-
-            {/* Tag LINK NA BIO → */}
-            <div
-              style={{
-                marginTop: 10,
-                backgroundColor: C.red,
-                color: C.white,
-                border: `6px solid ${C.ink}`,
-                boxShadow: `12px 12px 0px ${C.ink}`,
-                padding: "20px 44px",
-                fontFamily: FONT_COMIC,
-                fontWeight: 900,
-                fontStyle: "italic",
-                fontSize: 58,
-                letterSpacing: 1,
-                textTransform: "uppercase",
-                opacity: frame >= CTA_FRAMES.link - startFrame - 6 ? 1 : 0,
-                transform: `scale(${
-                  interpolate(linkSpring, [0, 1], [0.5, 1], {
-                    extrapolateLeft: "clamp",
-                    extrapolateRight: "clamp",
-                  }) * linkPulse
-                })`,
-              }}
-            >
-              LINK NA BIO →
-            </div>
-          </div>
-        )}
-      </SafeStage>
+    <AbsoluteFill style={{ backgroundColor: C.ink }}>
+      <MotionComicFrame
+        src="assets/hercules-hq/05-conclusao-cta.png"
+        scale={baseScale + endSettle}
+        px={0.5}
+        py={py}
+        shakeX={shakeHero.x + shakeCta.x}
+        shakeY={shakeHero.y + shakeCta.y}
+        shakeRot={(shakeHero.rot + shakeCta.rot) * 0.4}
+        fadeInFrames={8}
+      />
+      {/* Brilho sutil nas bordas ao assentar no CTA */}
+      {frame >= CTA_FRAMES.iamazing - startFrame && (
+        <AbsoluteFill
+          style={{
+            boxShadow: `inset 0 0 ${Math.round(36 * ctaGlow)}px rgba(250, 204, 21, 0.35)`,
+            pointerEvents: "none",
+          }}
+        />
+      )}
     </AbsoluteFill>
   );
 };

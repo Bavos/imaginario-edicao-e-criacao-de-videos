@@ -59,14 +59,28 @@ jobs:
         with:
           node-version: 20
 
-      - name: Dependências do sistema (Chromium/Remotion, emoji, ffmpeg)
+      - name: Dependências do sistema (Chromium/Remotion, emoji, ffmpeg, poppler)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            ffmpeg fonts-noto-color-emoji fonts-dejavu-core \
+            ffmpeg poppler-utils fonts-noto-color-emoji fonts-dejavu-core \
             libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libasound2t64 \
             libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 \
             libgbm-dev libcups2 libpango-1.0-0 libcairo2
+
+      - name: Extrair páginas PNG da HQ (Plano B via pdftoppm)
+        run: |
+          HQ_DIR="engines/remotion-studio/public/assets/hercules-hq"
+          HQ_PDF="${HQ_DIR}/hercules-12-trabalhos-hq.pdf"
+          if [ -f "$HQ_PDF" ] && [ ! -f "${HQ_DIR}/01-capa.png" ]; then
+            pdftoppm -png -r 200 "$HQ_PDF" "${HQ_DIR}/page"
+            mv "${HQ_DIR}/page-1.png" "${HQ_DIR}/01-capa.png"
+            mv "${HQ_DIR}/page-2.png" "${HQ_DIR}/02-parte1-monstros.png"
+            mv "${HQ_DIR}/page-3.png" "${HQ_DIR}/03-parte2-forca.png"
+            mv "${HQ_DIR}/page-4.png" "${HQ_DIR}/04-parte3-alem.png"
+            mv "${HQ_DIR}/page-5.png" "${HQ_DIR}/05-conclusao-cta.png"
+            ls -lh "${HQ_DIR}"/*.png
+          fi
 
       - name: npm install
         working-directory: engines/remotion-studio
