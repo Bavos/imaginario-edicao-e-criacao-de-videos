@@ -64,6 +64,13 @@ import {
   TOTAL_FRAMES as BANCOS_FRAMES,
   W as BANCOS_W,
 } from "./alertabancosia/tokens";
+import { AlertaBancosBrutalistaVideo } from "./alertabancosbrutalista/AlertaBancosBrutalistaVideo";
+import {
+  FPS as BANCOS_BRUT_FPS,
+  H as BANCOS_BRUT_H,
+  TOTAL_FRAMES as BANCOS_BRUT_FRAMES,
+  W as BANCOS_BRUT_W,
+} from "./alertabancosbrutalista/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -168,6 +175,14 @@ export const RemotionRoot: React.FC = () => {
         fps={BANCOS_FPS}
         width={BANCOS_W}
         height={BANCOS_H}
+      />
+      <Composition
+        id="AlertaBancosIABrutalista"
+        component={AlertaBancosBrutalistaVideo}
+        durationInFrames={BANCOS_BRUT_FRAMES}
+        fps={BANCOS_BRUT_FPS}
+        width={BANCOS_BRUT_W}
+        height={BANCOS_BRUT_H}
       />
     </>
   );

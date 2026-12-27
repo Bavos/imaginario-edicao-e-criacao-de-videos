@@ -1,4 +1,4 @@
 {
-  "composition_id": "AlertaBancosIA",
-  "output_name": "alerta-bancos-ia-30s"
+  "composition_id": "AlertaBancosIABrutalista",
+  "output_name": "alerta-bancos-ia-brutalista-40s"
 }

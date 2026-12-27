@@ -1,0 +1,169 @@
+{
+ "project": "alerta-bancos-ia-brutalista-40s",
+ "fps": 30,
+ "volume_sfx_db": -14,
+ "trilha": {
+  "arquivo": null,
+  "nota": "Ritmo respirado 40s (~130 ppm) com impactos brutalistas. Normalização -14 LUFS no CI."
+ },
+ "voz": {
+  "arquivo": "assets/audio/alerta-bancos-ia-brutalista-40s.wav",
+  "inicio_frame": 7,
+  "fim_frame": 1181
+ },
+ "cenas_sincronizadas_com_audio": [
+  {
+   "cena": "gancho_global",
+   "frame_inicio": 0,
+   "frame_fim": 132
+  },
+  {
+   "cena": "caso_china_ia",
+   "frame_inicio": 132,
+   "frame_fim": 406
+  },
+  {
+   "cena": "risco_apagao",
+   "frame_inicio": 406,
+   "frame_fim": 714
+  },
+  {
+   "cena": "efeito_domino",
+   "frame_inicio": 714,
+   "frame_fim": 959
+  },
+  {
+   "cena": "conta_fechamento",
+   "frame_inicio": 959,
+   "frame_fim": 1200
+  }
+ ],
+ "sfx": [
+  {
+   "frame": 4,
+   "tempo": 0.13,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 1: ATAQUES COM IA"
+  },
+  {
+   "frame": 72,
+   "tempo": 2.4,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 1: BANCOS EM ALERTA MÁXIMO + sticker GLOBAL"
+  },
+  {
+   "frame": 132,
+   "tempo": 4.4,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Corte seco para Cena 2 (papel zine)"
+  },
+  {
+   "frame": 195,
+   "tempo": 6.5,
+   "tipo": "alert",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: +50 INSTITUIÇÕES INVADIDAS"
+  },
+  {
+   "frame": 276,
+   "tempo": 9.2,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: IA AUTÔNOMA"
+  },
+  {
+   "frame": 324,
+   "tempo": 10.8,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: EM MASSA"
+  },
+  {
+   "frame": 364,
+   "tempo": 12.13,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 2: EM SEGUNDOS"
+  },
+  {
+   "frame": 406,
+   "tempo": 13.53,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Corte seco para Cena 3 (fundo preto)"
+  },
+  {
+   "frame": 448,
+   "tempo": 14.93,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 3: bloco amarelo APAGÃO 24H"
+  },
+  {
+   "frame": 510,
+   "tempo": 17.0,
+   "tipo": "alert",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 3: split 70%+ RISCO CRÍTICO"
+  },
+  {
+   "frame": 650,
+   "tempo": 21.67,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 3: SÓ 8% TÊM PLANO OFFLINE"
+  },
+  {
+   "frame": 714,
+   "tempo": 23.8,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Whip pan para Cena 4 (papel zine)"
+  },
+  {
+   "frame": 768,
+   "tempo": 25.6,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 4: 1 FORNECEDOR derruba 4 BANCOS"
+  },
+  {
+   "frame": 842,
+   "tempo": 28.07,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 4: sticker amarelo BCE: TENHA DINHEIRO FÍSICO"
+  },
+  {
+   "frame": 959,
+   "tempo": 31.97,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Corte seco para Cena 5 (fundo preto)"
+  },
+  {
+   "frame": 1032,
+   "tempo": 34.4,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: US$ 25 BI + selo rosa"
+  },
+  {
+   "frame": 1104,
+   "tempo": 36.8,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 5: IA ACELEROU O FUTURO"
+  },
+  {
+   "frame": 1157,
+   "tempo": 38.57,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: E O RISCO TAMBÉM"
+  }
+ ]
+}

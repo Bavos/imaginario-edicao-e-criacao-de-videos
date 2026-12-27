@@ -1,0 +1,1226 @@
+{
+ "project": "alerta-bancos-ia-brutalista-40s",
+ "audio": "assets/audio/alerta-bancos-ia-brutalista-40s.wav",
+ "language": "pt",
+ "duration": 39.51,
+ "method": "alinhamento por envelope de energia WAV + peso silábico (Gemini TTS Puck pt-BR, 40s)",
+ "text": "Uma onda global de ataques com IA colocou os bancos em alerta máximo. Só na China, hackers invadiram mais de cinquenta instituições de pagamento. Com IA autônoma, os ataques acontecem em massa e em segundos. O maior perigo? Um apagão nos pagamentos. Mais de setenta por cento dos bancos centrais temem uma parada de vinte e quatro horas e só oito por cento têm plano offline. Um único fornecedor invadido pode derrubar vários bancos juntos. O Banco Central Europeu já recomenda ter dinheiro em espécie para emergências. A conta para blindar o sistema já chega a vinte e cinco bilhões de dólares. A IA acelerou o futuro e o risco também.",
+ "segments": [
+  {
+   "id": 0,
+   "start": 0.24,
+   "end": 4.14,
+   "text": "Uma onda global de ataques com IA colocou os bancos em alerta máximo.",
+   "words": [
+    {
+     "word": "Uma",
+     "start": 0.24,
+     "end": 0.54
+    },
+    {
+     "word": "onda",
+     "start": 0.54,
+     "end": 0.83
+    },
+    {
+     "word": "global",
+     "start": 0.83,
+     "end": 1.13
+    },
+    {
+     "word": "de",
+     "start": 1.13,
+     "end": 1.27
+    },
+    {
+     "word": "ataques",
+     "start": 1.27,
+     "end": 1.72
+    },
+    {
+     "word": "com",
+     "start": 1.72,
+     "end": 1.86
+    },
+    {
+     "word": "IA",
+     "start": 1.86,
+     "end": 2.19
+    },
+    {
+     "word": "colocou",
+     "start": 2.19,
+     "end": 2.63
+    },
+    {
+     "word": "os",
+     "start": 2.63,
+     "end": 2.78
+    },
+    {
+     "word": "bancos",
+     "start": 2.78,
+     "end": 3.08
+    },
+    {
+     "word": "em",
+     "start": 3.08,
+     "end": 3.22
+    },
+    {
+     "word": "alerta",
+     "start": 3.22,
+     "end": 3.67
+    },
+    {
+     "word": "máximo.",
+     "start": 3.67,
+     "end": 4.14
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "start": 4.66,
+   "end": 8.7,
+   "text": "Só na China, hackers invadiram mais de cinquenta instituições de pagamento.",
+   "words": [
+    {
+     "word": "Só",
+     "start": 4.66,
+     "end": 4.82
+    },
+    {
+     "word": "na",
+     "start": 4.82,
+     "end": 4.98
+    },
+    {
+     "word": "China,",
+     "start": 4.98,
+     "end": 5.33
+    },
+    {
+     "word": "hackers",
+     "start": 5.33,
+     "end": 5.72
+    },
+    {
+     "word": "invadiram",
+     "start": 5.72,
+     "end": 6.36
+    },
+    {
+     "word": "mais",
+     "start": 6.36,
+     "end": 6.52
+    },
+    {
+     "word": "de",
+     "start": 6.52,
+     "end": 6.68
+    },
+    {
+     "word": "cinquenta",
+     "start": 6.68,
+     "end": 7.19
+    },
+    {
+     "word": "instituições",
+     "start": 7.19,
+     "end": 7.87
+    },
+    {
+     "word": "de",
+     "start": 7.87,
+     "end": 8.03
+    },
+    {
+     "word": "pagamento.",
+     "start": 8.03,
+     "end": 8.7
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 9.22,
+   "end": 11.92,
+   "text": "Com IA autônoma, os ataques acontecem em massa",
+   "words": [
+    {
+     "word": "Com",
+     "start": 9.22,
+     "end": 9.37
+    },
+    {
+     "word": "IA",
+     "start": 9.37,
+     "end": 9.71
+    },
+    {
+     "word": "autônoma,",
+     "start": 9.71,
+     "end": 10.25
+    },
+    {
+     "word": "os",
+     "start": 10.25,
+     "end": 10.4
+    },
+    {
+     "word": "ataques",
+     "start": 10.4,
+     "end": 10.86
+    },
+    {
+     "word": "acontecem",
+     "start": 10.86,
+     "end": 11.46
+    },
+    {
+     "word": "em",
+     "start": 11.46,
+     "end": 11.62
+    },
+    {
+     "word": "massa",
+     "start": 11.62,
+     "end": 11.92
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 12.12,
+   "end": 13.26,
+   "text": "e em segundos.",
+   "words": [
+    {
+     "word": "e",
+     "start": 12.12,
+     "end": 12.34
+    },
+    {
+     "word": "em",
+     "start": 12.34,
+     "end": 12.56
+    },
+    {
+     "word": "segundos.",
+     "start": 12.56,
+     "end": 13.26
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 13.78,
+   "end": 14.56,
+   "text": "O maior perigo?",
+   "words": [
+    {
+     "word": "O",
+     "start": 13.78,
+     "end": 13.93
+    },
+    {
+     "word": "maior",
+     "start": 13.93,
+     "end": 14.08
+    },
+    {
+     "word": "perigo?",
+     "start": 14.08,
+     "end": 14.56
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 14.9,
+   "end": 16.38,
+   "text": "Um apagão nos pagamentos.",
+   "words": [
+    {
+     "word": "Um",
+     "start": 14.9,
+     "end": 15.06
+    },
+    {
+     "word": "apagão",
+     "start": 15.06,
+     "end": 15.54
+    },
+    {
+     "word": "nos",
+     "start": 15.54,
+     "end": 15.7
+    },
+    {
+     "word": "pagamentos.",
+     "start": 15.7,
+     "end": 16.38
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 16.9,
+   "end": 21.18,
+   "text": "Mais de setenta por cento dos bancos centrais temem uma parada de vinte e quatro horas",
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.9,
+     "end": 17.05
+    },
+    {
+     "word": "de",
+     "start": 17.05,
+     "end": 17.21
+    },
+    {
+     "word": "setenta",
+     "start": 17.21,
+     "end": 17.66
+    },
+    {
+     "word": "por",
+     "start": 17.66,
+     "end": 17.82
+    },
+    {
+     "word": "cento",
+     "start": 17.82,
+     "end": 18.12
+    },
+    {
+     "word": "dos",
+     "start": 18.12,
+     "end": 18.28
+    },
+    {
+     "word": "bancos",
+     "start": 18.28,
+     "end": 18.58
+    },
+    {
+     "word": "centrais",
+     "start": 18.58,
+     "end": 18.89
+    },
+    {
+     "word": "temem",
+     "start": 18.89,
+     "end": 19.19
+    },
+    {
+     "word": "uma",
+     "start": 19.19,
+     "end": 19.5
+    },
+    {
+     "word": "parada",
+     "start": 19.5,
+     "end": 19.96
+    },
+    {
+     "word": "de",
+     "start": 19.96,
+     "end": 20.11
+    },
+    {
+     "word": "vinte",
+     "start": 20.11,
+     "end": 20.42
+    },
+    {
+     "word": "e",
+     "start": 20.42,
+     "end": 20.57
+    },
+    {
+     "word": "quatro",
+     "start": 20.57,
+     "end": 20.87
+    },
+    {
+     "word": "horas",
+     "start": 20.87,
+     "end": 21.18
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 21.66,
+   "end": 23.54,
+   "text": "e só oito por cento têm plano offline.",
+   "words": [
+    {
+     "word": "e",
+     "start": 21.66,
+     "end": 21.81
+    },
+    {
+     "word": "só",
+     "start": 21.81,
+     "end": 21.95
+    },
+    {
+     "word": "oito",
+     "start": 21.95,
+     "end": 22.25
+    },
+    {
+     "word": "por",
+     "start": 22.25,
+     "end": 22.39
+    },
+    {
+     "word": "cento",
+     "start": 22.39,
+     "end": 22.69
+    },
+    {
+     "word": "têm",
+     "start": 22.69,
+     "end": 22.84
+    },
+    {
+     "word": "plano",
+     "start": 22.84,
+     "end": 23.13
+    },
+    {
+     "word": "offline.",
+     "start": 23.13,
+     "end": 23.54
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 24.06,
+   "end": 27.52,
+   "text": "Um único fornecedor invadido pode derrubar vários bancos juntos.",
+   "words": [
+    {
+     "word": "Um",
+     "start": 24.06,
+     "end": 24.21
+    },
+    {
+     "word": "único",
+     "start": 24.21,
+     "end": 24.66
+    },
+    {
+     "word": "fornecedor",
+     "start": 24.66,
+     "end": 25.23
+    },
+    {
+     "word": "invadido",
+     "start": 25.23,
+     "end": 25.84
+    },
+    {
+     "word": "pode",
+     "start": 25.84,
+     "end": 26.14
+    },
+    {
+     "word": "derrubar",
+     "start": 26.14,
+     "end": 26.59
+    },
+    {
+     "word": "vários",
+     "start": 26.59,
+     "end": 26.89
+    },
+    {
+     "word": "bancos",
+     "start": 26.89,
+     "end": 27.19
+    },
+    {
+     "word": "juntos.",
+     "start": 27.19,
+     "end": 27.52
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 28.04,
+   "end": 31.7,
+   "text": "O Banco Central Europeu já recomenda ter dinheiro em espécie para emergências.",
+   "words": [
+    {
+     "word": "O",
+     "start": 28.04,
+     "end": 28.17
+    },
+    {
+     "word": "Banco",
+     "start": 28.17,
+     "end": 28.44
+    },
+    {
+     "word": "Central",
+     "start": 28.44,
+     "end": 28.71
+    },
+    {
+     "word": "Europeu",
+     "start": 28.71,
+     "end": 29.11
+    },
+    {
+     "word": "já",
+     "start": 29.11,
+     "end": 29.24
+    },
+    {
+     "word": "recomenda",
+     "start": 29.24,
+     "end": 29.78
+    },
+    {
+     "word": "ter",
+     "start": 29.78,
+     "end": 29.91
+    },
+    {
+     "word": "dinheiro",
+     "start": 29.91,
+     "end": 30.31
+    },
+    {
+     "word": "em",
+     "start": 30.31,
+     "end": 30.44
+    },
+    {
+     "word": "espécie",
+     "start": 30.44,
+     "end": 30.85
+    },
+    {
+     "word": "para",
+     "start": 30.85,
+     "end": 31.11
+    },
+    {
+     "word": "emergências.",
+     "start": 31.11,
+     "end": 31.7
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 32.22,
+   "end": 36.26,
+   "text": "A conta para blindar o sistema já chega a vinte e cinco bilhões de dólares.",
+   "words": [
+    {
+     "word": "A",
+     "start": 32.22,
+     "end": 32.37
+    },
+    {
+     "word": "conta",
+     "start": 32.37,
+     "end": 32.68
+    },
+    {
+     "word": "para",
+     "start": 32.68,
+     "end": 32.98
+    },
+    {
+     "word": "blindar",
+     "start": 32.98,
+     "end": 33.28
+    },
+    {
+     "word": "o",
+     "start": 33.28,
+     "end": 33.44
+    },
+    {
+     "word": "sistema",
+     "start": 33.44,
+     "end": 33.89
+    },
+    {
+     "word": "já",
+     "start": 33.89,
+     "end": 34.04
+    },
+    {
+     "word": "chega",
+     "start": 34.04,
+     "end": 34.35
+    },
+    {
+     "word": "a",
+     "start": 34.35,
+     "end": 34.5
+    },
+    {
+     "word": "vinte",
+     "start": 34.5,
+     "end": 34.8
+    },
+    {
+     "word": "e",
+     "start": 34.8,
+     "end": 34.95
+    },
+    {
+     "word": "cinco",
+     "start": 34.95,
+     "end": 35.26
+    },
+    {
+     "word": "bilhões",
+     "start": 35.26,
+     "end": 35.65
+    },
+    {
+     "word": "de",
+     "start": 35.65,
+     "end": 35.8
+    },
+    {
+     "word": "dólares.",
+     "start": 35.8,
+     "end": 36.26
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 36.78,
+   "end": 38.06,
+   "text": "A IA acelerou o futuro",
+   "words": [
+    {
+     "word": "A",
+     "start": 36.78,
+     "end": 36.89
+    },
+    {
+     "word": "IA",
+     "start": 36.89,
+     "end": 37.15
+    },
+    {
+     "word": "acelerou",
+     "start": 37.15,
+     "end": 37.6
+    },
+    {
+     "word": "o",
+     "start": 37.6,
+     "end": 37.72
+    },
+    {
+     "word": "futuro",
+     "start": 37.72,
+     "end": 38.06
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 38.58,
+   "end": 39.38,
+   "text": "e o risco também.",
+   "words": [
+    {
+     "word": "e",
+     "start": 38.58,
+     "end": 38.71
+    },
+    {
+     "word": "o",
+     "start": 38.71,
+     "end": 38.84
+    },
+    {
+     "word": "risco",
+     "start": 38.84,
+     "end": 39.1
+    },
+    {
+     "word": "também.",
+     "start": 39.1,
+     "end": 39.38
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Uma",
+   "start": 0.24,
+   "end": 0.54
+  },
+  {
+   "word": "onda",
+   "start": 0.54,
+   "end": 0.83
+  },
+  {
+   "word": "global",
+   "start": 0.83,
+   "end": 1.13
+  },
+  {
+   "word": "de",
+   "start": 1.13,
+   "end": 1.27
+  },
+  {
+   "word": "ataques",
+   "start": 1.27,
+   "end": 1.72
+  },
+  {
+   "word": "com",
+   "start": 1.72,
+   "end": 1.86
+  },
+  {
+   "word": "IA",
+   "start": 1.86,
+   "end": 2.19
+  },
+  {
+   "word": "colocou",
+   "start": 2.19,
+   "end": 2.63
+  },
+  {
+   "word": "os",
+   "start": 2.63,
+   "end": 2.78
+  },
+  {
+   "word": "bancos",
+   "start": 2.78,
+   "end": 3.08
+  },
+  {
+   "word": "em",
+   "start": 3.08,
+   "end": 3.22
+  },
+  {
+   "word": "alerta",
+   "start": 3.22,
+   "end": 3.67
+  },
+  {
+   "word": "máximo.",
+   "start": 3.67,
+   "end": 4.14
+  },
+  {
+   "word": "Só",
+   "start": 4.66,
+   "end": 4.82
+  },
+  {
+   "word": "na",
+   "start": 4.82,
+   "end": 4.98
+  },
+  {
+   "word": "China,",
+   "start": 4.98,
+   "end": 5.33
+  },
+  {
+   "word": "hackers",
+   "start": 5.33,
+   "end": 5.72
+  },
+  {
+   "word": "invadiram",
+   "start": 5.72,
+   "end": 6.36
+  },
+  {
+   "word": "mais",
+   "start": 6.36,
+   "end": 6.52
+  },
+  {
+   "word": "de",
+   "start": 6.52,
+   "end": 6.68
+  },
+  {
+   "word": "cinquenta",
+   "start": 6.68,
+   "end": 7.19
+  },
+  {
+   "word": "instituições",
+   "start": 7.19,
+   "end": 7.87
+  },
+  {
+   "word": "de",
+   "start": 7.87,
+   "end": 8.03
+  },
+  {
+   "word": "pagamento.",
+   "start": 8.03,
+   "end": 8.7
+  },
+  {
+   "word": "Com",
+   "start": 9.22,
+   "end": 9.37
+  },
+  {
+   "word": "IA",
+   "start": 9.37,
+   "end": 9.71
+  },
+  {
+   "word": "autônoma,",
+   "start": 9.71,
+   "end": 10.25
+  },
+  {
+   "word": "os",
+   "start": 10.25,
+   "end": 10.4
+  },
+  {
+   "word": "ataques",
+   "start": 10.4,
+   "end": 10.86
+  },
+  {
+   "word": "acontecem",
+   "start": 10.86,
+   "end": 11.46
+  },
+  {
+   "word": "em",
+   "start": 11.46,
+   "end": 11.62
+  },
+  {
+   "word": "massa",
+   "start": 11.62,
+   "end": 11.92
+  },
+  {
+   "word": "e",
+   "start": 12.12,
+   "end": 12.34
+  },
+  {
+   "word": "em",
+   "start": 12.34,
+   "end": 12.56
+  },
+  {
+   "word": "segundos.",
+   "start": 12.56,
+   "end": 13.26
+  },
+  {
+   "word": "O",
+   "start": 13.78,
+   "end": 13.93
+  },
+  {
+   "word": "maior",
+   "start": 13.93,
+   "end": 14.08
+  },
+  {
+   "word": "perigo?",
+   "start": 14.08,
+   "end": 14.56
+  },
+  {
+   "word": "Um",
+   "start": 14.9,
+   "end": 15.06
+  },
+  {
+   "word": "apagão",
+   "start": 15.06,
+   "end": 15.54
+  },
+  {
+   "word": "nos",
+   "start": 15.54,
+   "end": 15.7
+  },
+  {
+   "word": "pagamentos.",
+   "start": 15.7,
+   "end": 16.38
+  },
+  {
+   "word": "Mais",
+   "start": 16.9,
+   "end": 17.05
+  },
+  {
+   "word": "de",
+   "start": 17.05,
+   "end": 17.21
+  },
+  {
+   "word": "setenta",
+   "start": 17.21,
+   "end": 17.66
+  },
+  {
+   "word": "por",
+   "start": 17.66,
+   "end": 17.82
+  },
+  {
+   "word": "cento",
+   "start": 17.82,
+   "end": 18.12
+  },
+  {
+   "word": "dos",
+   "start": 18.12,
+   "end": 18.28
+  },
+  {
+   "word": "bancos",
+   "start": 18.28,
+   "end": 18.58
+  },
+  {
+   "word": "centrais",
+   "start": 18.58,
+   "end": 18.89
+  },
+  {
+   "word": "temem",
+   "start": 18.89,
+   "end": 19.19
+  },
+  {
+   "word": "uma",
+   "start": 19.19,
+   "end": 19.5
+  },
+  {
+   "word": "parada",
+   "start": 19.5,
+   "end": 19.96
+  },
+  {
+   "word": "de",
+   "start": 19.96,
+   "end": 20.11
+  },
+  {
+   "word": "vinte",
+   "start": 20.11,
+   "end": 20.42
+  },
+  {
+   "word": "e",
+   "start": 20.42,
+   "end": 20.57
+  },
+  {
+   "word": "quatro",
+   "start": 20.57,
+   "end": 20.87
+  },
+  {
+   "word": "horas",
+   "start": 20.87,
+   "end": 21.18
+  },
+  {
+   "word": "e",
+   "start": 21.66,
+   "end": 21.81
+  },
+  {
+   "word": "só",
+   "start": 21.81,
+   "end": 21.95
+  },
+  {
+   "word": "oito",
+   "start": 21.95,
+   "end": 22.25
+  },
+  {
+   "word": "por",
+   "start": 22.25,
+   "end": 22.39
+  },
+  {
+   "word": "cento",
+   "start": 22.39,
+   "end": 22.69
+  },
+  {
+   "word": "têm",
+   "start": 22.69,
+   "end": 22.84
+  },
+  {
+   "word": "plano",
+   "start": 22.84,
+   "end": 23.13
+  },
+  {
+   "word": "offline.",
+   "start": 23.13,
+   "end": 23.54
+  },
+  {
+   "word": "Um",
+   "start": 24.06,
+   "end": 24.21
+  },
+  {
+   "word": "único",
+   "start": 24.21,
+   "end": 24.66
+  },
+  {
+   "word": "fornecedor",
+   "start": 24.66,
+   "end": 25.23
+  },
+  {
+   "word": "invadido",
+   "start": 25.23,
+   "end": 25.84
+  },
+  {
+   "word": "pode",
+   "start": 25.84,
+   "end": 26.14
+  },
+  {
+   "word": "derrubar",
+   "start": 26.14,
+   "end": 26.59
+  },
+  {
+   "word": "vários",
+   "start": 26.59,
+   "end": 26.89
+  },
+  {
+   "word": "bancos",
+   "start": 26.89,
+   "end": 27.19
+  },
+  {
+   "word": "juntos.",
+   "start": 27.19,
+   "end": 27.52
+  },
+  {
+   "word": "O",
+   "start": 28.04,
+   "end": 28.17
+  },
+  {
+   "word": "Banco",
+   "start": 28.17,
+   "end": 28.44
+  },
+  {
+   "word": "Central",
+   "start": 28.44,
+   "end": 28.71
+  },
+  {
+   "word": "Europeu",
+   "start": 28.71,
+   "end": 29.11
+  },
+  {
+   "word": "já",
+   "start": 29.11,
+   "end": 29.24
+  },
+  {
+   "word": "recomenda",
+   "start": 29.24,
+   "end": 29.78
+  },
+  {
+   "word": "ter",
+   "start": 29.78,
+   "end": 29.91
+  },
+  {
+   "word": "dinheiro",
+   "start": 29.91,
+   "end": 30.31
+  },
+  {
+   "word": "em",
+   "start": 30.31,
+   "end": 30.44
+  },
+  {
+   "word": "espécie",
+   "start": 30.44,
+   "end": 30.85
+  },
+  {
+   "word": "para",
+   "start": 30.85,
+   "end": 31.11
+  },
+  {
+   "word": "emergências.",
+   "start": 31.11,
+   "end": 31.7
+  },
+  {
+   "word": "A",
+   "start": 32.22,
+   "end": 32.37
+  },
+  {
+   "word": "conta",
+   "start": 32.37,
+   "end": 32.68
+  },
+  {
+   "word": "para",
+   "start": 32.68,
+   "end": 32.98
+  },
+  {
+   "word": "blindar",
+   "start": 32.98,
+   "end": 33.28
+  },
+  {
+   "word": "o",
+   "start": 33.28,
+   "end": 33.44
+  },
+  {
+   "word": "sistema",
+   "start": 33.44,
+   "end": 33.89
+  },
+  {
+   "word": "já",
+   "start": 33.89,
+   "end": 34.04
+  },
+  {
+   "word": "chega",
+   "start": 34.04,
+   "end": 34.35
+  },
+  {
+   "word": "a",
+   "start": 34.35,
+   "end": 34.5
+  },
+  {
+   "word": "vinte",
+   "start": 34.5,
+   "end": 34.8
+  },
+  {
+   "word": "e",
+   "start": 34.8,
+   "end": 34.95
+  },
+  {
+   "word": "cinco",
+   "start": 34.95,
+   "end": 35.26
+  },
+  {
+   "word": "bilhões",
+   "start": 35.26,
+   "end": 35.65
+  },
+  {
+   "word": "de",
+   "start": 35.65,
+   "end": 35.8
+  },
+  {
+   "word": "dólares.",
+   "start": 35.8,
+   "end": 36.26
+  },
+  {
+   "word": "A",
+   "start": 36.78,
+   "end": 36.89
+  },
+  {
+   "word": "IA",
+   "start": 36.89,
+   "end": 37.15
+  },
+  {
+   "word": "acelerou",
+   "start": 37.15,
+   "end": 37.6
+  },
+  {
+   "word": "o",
+   "start": 37.6,
+   "end": 37.72
+  },
+  {
+   "word": "futuro",
+   "start": 37.72,
+   "end": 38.06
+  },
+  {
+   "word": "e",
+   "start": 38.58,
+   "end": 38.71
+  },
+  {
+   "word": "o",
+   "start": 38.71,
+   "end": 38.84
+  },
+  {
+   "word": "risco",
+   "start": 38.84,
+   "end": 39.1
+  },
+  {
+   "word": "também.",
+   "start": 39.1,
+   "end": 39.38
+  }
+ ]
+}
