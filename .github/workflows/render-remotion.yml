@@ -78,13 +78,13 @@ jobs:
                 "assets/legendas/${OUTPUT_NAME}.json" \
                 "assets/sfx/${OUTPUT_NAME}-sfx.json"
 
-      - name: Renderizar (Remotion headless, 30fps h264)
+      - name: Renderizar (Remotion headless, h264 + WebGL swangle)
         working-directory: engines/remotion-studio
         run: |
           mkdir -p ../../exportacao
           npx remotion render src/index.ts "$COMPOSITION_ID" \
             "../../exportacao/${OUTPUT_NAME}-raw.mp4" \
-            --codec=h264 --pixel-format=yuv420p --crf=18 --overwrite
+            --codec=h264 --pixel-format=yuv420p --crf=18 --gl=swangle --overwrite
 
       - name: Pós-processamento FFmpeg (loudnorm -14 LUFS)
         run: |
