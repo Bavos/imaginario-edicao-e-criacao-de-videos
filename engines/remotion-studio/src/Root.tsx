@@ -57,6 +57,13 @@ import {
   TOTAL_FRAMES as AGY_CEL_FRAMES,
   W as AGY_CEL_W,
 } from "./antigravitycelular/tokens";
+import { AlertaBancosIAVideo } from "./alertabancosia/AlertaBancosIAVideo";
+import {
+  FPS as BANCOS_FPS,
+  H as BANCOS_H,
+  TOTAL_FRAMES as BANCOS_FRAMES,
+  W as BANCOS_W,
+} from "./alertabancosia/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -153,6 +160,14 @@ export const RemotionRoot: React.FC = () => {
         fps={AGY_CEL_FPS}
         width={AGY_CEL_W}
         height={AGY_CEL_H}
+      />
+      <Composition
+        id="AlertaBancosIA"
+        component={AlertaBancosIAVideo}
+        durationInFrames={BANCOS_FRAMES}
+        fps={BANCOS_FPS}
+        width={BANCOS_W}
+        height={BANCOS_H}
       />
     </>
   );

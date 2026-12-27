@@ -1,0 +1,141 @@
+{
+ "project": "alerta-bancos-ia-30s",
+ "fps": 30,
+ "volume_sfx_db": -14,
+ "trilha": {
+  "arquivo": null,
+  "nota": "Foco em voz jornalística urgente + SFX de alerta/impacto/transição. Normalização -14 LUFS no CI."
+ },
+ "voz": {
+  "arquivo": "assets/audio/alerta-bancos-ia-30s.wav",
+  "inicio_frame": 7,
+  "fim_frame": 891
+ },
+ "cenas_sincronizadas_com_audio": [
+  {
+   "cena": "gancho_global",
+   "frame_inicio": 0,
+   "frame_fim": 107
+  },
+  {
+   "cena": "caso_china_ia",
+   "frame_inicio": 107,
+   "frame_fim": 304
+  },
+  {
+   "cena": "risco_apagao",
+   "frame_inicio": 304,
+   "frame_fim": 496
+  },
+  {
+   "cena": "efeito_domino",
+   "frame_inicio": 496,
+   "frame_fim": 710
+  },
+  {
+   "cena": "custo_fechamento",
+   "frame_inicio": 710,
+   "frame_fim": 900
+  }
+ ],
+ "sfx": [
+  {
+   "frame": 4,
+   "tempo": 0.13,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 1: pulso de radar e badge ALERTA CIBERNÉTICO"
+  },
+  {
+   "frame": 62,
+   "tempo": 2.07,
+   "tipo": "alert",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 1: alerta nos nós globais"
+  },
+  {
+   "frame": 107,
+   "tempo": 3.57,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição para Cena 2"
+  },
+  {
+   "frame": 148,
+   "tempo": 4.93,
+   "tipo": "alert",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 2: contador +50 INSTITUIÇÕES"
+  },
+  {
+   "frame": 216,
+   "tempo": 7.2,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 2: IA autônoma dispara conexões em massa"
+  },
+  {
+   "frame": 304,
+   "tempo": 10.13,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição para Cena 3 (Risco de Apagão)"
+  },
+  {
+   "frame": 334,
+   "tempo": 11.13,
+   "tipo": "alert",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 3: status OFFLINE 24H"
+  },
+  {
+   "frame": 384,
+   "tempo": 12.8,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 3: gráfico circular 70%+"
+  },
+  {
+   "frame": 496,
+   "tempo": 16.53,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição para Cena 4 (Efeito Dominó)"
+  },
+  {
+   "frame": 548,
+   "tempo": 18.27,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 4: 1 fornecedor derruba 4 bancos"
+  },
+  {
+   "frame": 612,
+   "tempo": 20.4,
+   "tipo": "alert",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 4: card BCE reserva em dinheiro físico"
+  },
+  {
+   "frame": 710,
+   "tempo": 23.67,
+   "tipo": "whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Transição para Cena 5 (Custo Bilionário)"
+  },
+  {
+   "frame": 778,
+   "tempo": 25.93,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: salto para US$ 25 bi"
+  },
+  {
+   "frame": 845,
+   "tempo": 28.17,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: fechamento IA NA PRÁTICA • SEGURANÇA EM ALERTA"
+  }
+ ]
+}
