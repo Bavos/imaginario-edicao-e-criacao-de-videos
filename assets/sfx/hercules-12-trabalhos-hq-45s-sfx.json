@@ -1,0 +1,198 @@
+{
+ "project": "hercules-12-trabalhos-hq-45s",
+ "fps": 30,
+ "playback_rate": 1.28,
+ "volume_sfx_db": -14,
+ "trilha": {
+  "arquivo": null,
+  "nota": "Narração épica + SFX de impacto/ação HQ. Normalização -14 LUFS no CI."
+ },
+ "voz": {
+  "arquivo": "assets/audio/hercules-12-trabalhos-hq-45s.wav",
+  "inicio_frame": 6,
+  "fim_frame": 1325
+ },
+ "cenas_sincronizadas_com_audio": [
+  {
+   "cena": "gancho_epico",
+   "frame_inicio": 0,
+   "frame_fim": 120
+  },
+  {
+   "cena": "bloco1_monstros",
+   "frame_inicio": 120,
+   "frame_fim": 406
+  },
+  {
+   "cena": "bloco2_forca",
+   "frame_inicio": 406,
+   "frame_fim": 720
+  },
+  {
+   "cena": "bloco3_limites",
+   "frame_inicio": 720,
+   "frame_fim": 1072
+  },
+  {
+   "cena": "gloria_cta",
+   "frame_inicio": 1072,
+   "frame_fim": 1350
+  }
+ ],
+ "trabalhos_frames": [
+  125,
+  189,
+  255,
+  328,
+  411,
+  505,
+  581,
+  641,
+  724,
+  803,
+  895,
+  982
+ ],
+ "cta_frames": {
+  "penitencias": 1078,
+  "remotion": 1170,
+  "iamazing": 1249,
+  "pratica": 1281,
+  "link": 1309
+ },
+ "sfx": [
+  {
+   "frame": 6,
+   "tempo": 0.2,
+   "tipo": "comic_crash",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 1: POW! OS 12 TRABALHOS DE HÉRCULES"
+  },
+  {
+   "frame": 125,
+   "tempo": 4.17,
+   "tipo": "lion_roar",
+   "arquivo": "impact-80s.wav",
+   "nota": "1 • LEÃO DE NEMEIA (SMASH!)"
+  },
+  {
+   "frame": 189,
+   "tempo": 6.3,
+   "tipo": "sword_slash",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "2 • HIDRA DE LERNA (CHOP!)"
+  },
+  {
+   "frame": 255,
+   "tempo": 8.5,
+   "tipo": "swift_whoosh",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "3 • CERVA DE OURO"
+  },
+  {
+   "frame": 328,
+   "tempo": 10.93,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "4 • JAVALI GIGANTE (BAM!)"
+  },
+  {
+   "frame": 406,
+   "tempo": 13.53,
+   "tipo": "page_turn",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Virada de página para Bloco 2"
+  },
+  {
+   "frame": 411,
+   "tempo": 13.7,
+   "tipo": "water_splash",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "5 • ESTÁBULOS DE ÁUGIAS (WHOOSH!)"
+  },
+  {
+   "frame": 505,
+   "tempo": 16.83,
+   "tipo": "metallic_clang",
+   "arquivo": "clique-neon.wav",
+   "nota": "6 • AVES DO ESTÍNFALO"
+  },
+  {
+   "frame": 581,
+   "tempo": 19.37,
+   "tipo": "snort_impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "7 • TOURO DE CRETA"
+  },
+  {
+   "frame": 641,
+   "tempo": 21.37,
+   "tipo": "stampede",
+   "arquivo": "clique-neon.wav",
+   "nota": "8 • ÉGUAS DE DIOMEDES"
+  },
+  {
+   "frame": 720,
+   "tempo": 24.0,
+   "tipo": "page_turn",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "Virada de página para Bloco 3 (Fogo/Submundo)"
+  },
+  {
+   "frame": 724,
+   "tempo": 24.13,
+   "tipo": "clashing_steel",
+   "arquivo": "clique-neon.wav",
+   "nota": "9 • CINTURÃO DE HIPÓLITA"
+  },
+  {
+   "frame": 803,
+   "tempo": 26.77,
+   "tipo": "heavy_stomp",
+   "arquivo": "impact-80s.wav",
+   "nota": "10 • BOIS DE GERIÃO"
+  },
+  {
+   "frame": 895,
+   "tempo": 29.83,
+   "tipo": "cosmic_glow",
+   "arquivo": "whoosh-80s.wav",
+   "nota": "11 • POMOS DE OURO"
+  },
+  {
+   "frame": 982,
+   "tempo": 32.73,
+   "tipo": "triple_roar",
+   "arquivo": "impact-80s.wav",
+   "nota": "12 • CÉRBERO DO SUBMUNDO (BOOM!)"
+  },
+  {
+   "frame": 1072,
+   "tempo": 35.73,
+   "tipo": "thunder",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: Hércules em glória olímpica"
+  },
+  {
+   "frame": 1249,
+   "tempo": 41.63,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: IAMAZING SCHOOL"
+  },
+  {
+   "frame": 1281,
+   "tempo": 42.7,
+   "tipo": "pop",
+   "arquivo": "clique-neon.wav",
+   "nota": "Cena 5: IA NA PRÁTICA!"
+  },
+  {
+   "frame": 1309,
+   "tempo": 43.63,
+   "tipo": "impact",
+   "arquivo": "impact-80s.wav",
+   "nota": "Cena 5: LINK NA BIO + COMECE HOJE!"
+  }
+ ]
+}

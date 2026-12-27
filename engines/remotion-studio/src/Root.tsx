@@ -71,6 +71,13 @@ import {
   TOTAL_FRAMES as BANCOS_BRUT_FRAMES,
   W as BANCOS_BRUT_W,
 } from "./alertabancosbrutalista/tokens";
+import { HerculesHQVideo } from "./herculeshq/HerculesHQVideo";
+import {
+  FPS as HERC_FPS,
+  H as HERC_H,
+  TOTAL_FRAMES as HERC_FRAMES,
+  W as HERC_W,
+} from "./herculeshq/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -183,6 +190,14 @@ export const RemotionRoot: React.FC = () => {
         fps={BANCOS_BRUT_FPS}
         width={BANCOS_BRUT_W}
         height={BANCOS_BRUT_H}
+      />
+      <Composition
+        id="Hercules12TrabalhosHQ"
+        component={HerculesHQVideo}
+        durationInFrames={HERC_FRAMES}
+        fps={HERC_FPS}
+        width={HERC_W}
+        height={HERC_H}
       />
     </>
   );
