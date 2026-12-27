@@ -210,7 +210,7 @@ export const GanchoEpicoCena: React.FC = () => {
 
   return (
     <MotionComicFrame
-      src="assets/hercules-hq/01-capa.png"
+      src="hercules-hq/01-capa.png"
       scale={scale}
       px={0.5}
       py={py}
@@ -227,7 +227,7 @@ export const GanchoEpicoCena: React.FC = () => {
  */
 export const Bloco1MonstrosCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
   <FourPanelTourCena
-    src="assets/hercules-hq/02-parte1-monstros.png"
+    src="hercules-hq/02-parte1-monstros.png"
     sceneStartGlobal={startFrame}
     panelGlobalFrames={[
       TRABALHOS_FRAMES[0],
@@ -244,7 +244,7 @@ export const Bloco1MonstrosCena: React.FC<{ startFrame: number }> = ({ startFram
  */
 export const Bloco2ForcaCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
   <FourPanelTourCena
-    src="assets/hercules-hq/03-parte2-forca.png"
+    src="hercules-hq/03-parte2-forca.png"
     sceneStartGlobal={startFrame}
     panelGlobalFrames={[
       TRABALHOS_FRAMES[4],
@@ -261,7 +261,7 @@ export const Bloco2ForcaCena: React.FC<{ startFrame: number }> = ({ startFrame }
  */
 export const Bloco3LimitesCena: React.FC<{ startFrame: number }> = ({ startFrame }) => (
   <FourPanelTourCena
-    src="assets/hercules-hq/04-parte3-alem.png"
+    src="hercules-hq/04-parte3-alem.png"
     sceneStartGlobal={startFrame}
     panelGlobalFrames={[
       TRABALHOS_FRAMES[8],
@@ -313,7 +313,7 @@ export const GloriaCtaCena: React.FC<{ startFrame: number }> = ({ startFrame }) 
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       <MotionComicFrame
-        src="assets/hercules-hq/05-conclusao-cta.png"
+        src="hercules-hq/05-conclusao-cta.png"
         scale={baseScale + endSettle}
         px={0.5}
         py={py}

@@ -71,15 +71,20 @@ jobs:
       - name: Extrair páginas PNG da HQ (Plano B via pdftoppm)
         run: |
           HQ_DIR="engines/remotion-studio/public/assets/hercules-hq"
+          HQ_PUBLIC="assets/hercules-hq"
           HQ_PDF="${HQ_DIR}/hercules-12-trabalhos-hq.pdf"
-          if [ -f "$HQ_PDF" ] && [ ! -f "${HQ_DIR}/01-capa.png" ]; then
-            pdftoppm -png -r 200 "$HQ_PDF" "${HQ_DIR}/page"
-            mv "${HQ_DIR}/page-1.png" "${HQ_DIR}/01-capa.png"
-            mv "${HQ_DIR}/page-2.png" "${HQ_DIR}/02-parte1-monstros.png"
-            mv "${HQ_DIR}/page-3.png" "${HQ_DIR}/03-parte2-forca.png"
-            mv "${HQ_DIR}/page-4.png" "${HQ_DIR}/04-parte3-alem.png"
-            mv "${HQ_DIR}/page-5.png" "${HQ_DIR}/05-conclusao-cta.png"
-            ls -lh "${HQ_DIR}"/*.png
+          if [ -f "$HQ_PDF" ]; then
+            mkdir -p "$HQ_PUBLIC"
+            if [ ! -f "${HQ_DIR}/01-capa.png" ]; then
+              pdftoppm -png -r 200 "$HQ_PDF" "${HQ_DIR}/page"
+              mv "${HQ_DIR}/page-1.png" "${HQ_DIR}/01-capa.png"
+              mv "${HQ_DIR}/page-2.png" "${HQ_DIR}/02-parte1-monstros.png"
+              mv "${HQ_DIR}/page-3.png" "${HQ_DIR}/03-parte2-forca.png"
+              mv "${HQ_DIR}/page-4.png" "${HQ_DIR}/04-parte3-alem.png"
+              mv "${HQ_DIR}/page-5.png" "${HQ_DIR}/05-conclusao-cta.png"
+            fi
+            cp "${HQ_DIR}"/*.png "${HQ_PUBLIC}/"
+            ls -lh "${HQ_PUBLIC}"/*.png
           fi
 
       - name: npm install
