@@ -72,11 +72,12 @@ jobs:
         working-directory: engines/remotion-studio
         run: npm install --no-audit --no-fund
 
-      - name: Verificar assets do projeto
+      - name: Verificar assets do projeto (opcional para Previs 3D sem áudio)
         run: |
           ls -l "assets/audio/${OUTPUT_NAME}".* \
                 "assets/legendas/${OUTPUT_NAME}.json" \
-                "assets/sfx/${OUTPUT_NAME}-sfx.json"
+                "assets/sfx/${OUTPUT_NAME}-sfx.json" 2>/dev/null || \
+          echo "ℹ️ Assets de áudio/legenda/SFX não encontrados (composição puramente visual / Previs 3D)."
 
       - name: Renderizar (Remotion headless, h264 + WebGL swangle)
         working-directory: engines/remotion-studio
@@ -86,14 +87,22 @@ jobs:
             "../../exportacao/${OUTPUT_NAME}-raw.mp4" \
             --codec=h264 --pixel-format=yuv420p --crf=18 --gl=swangle --overwrite
 
-      - name: Pós-processamento FFmpeg (loudnorm -14 LUFS)
+      - name: Pós-processamento FFmpeg (loudnorm -14 LUFS ou cópia limpa sem áudio)
         run: |
-          ffmpeg -y -i "exportacao/${OUTPUT_NAME}-raw.mp4" \
-            -c:v copy \
-            -af "loudnorm=I=-14:TP=-1.5:LRA=11" \
-            -c:a aac -b:a 192k -ar 48000 \
-            -movflags +faststart \
-            "exportacao/${OUTPUT_NAME}.mp4"
+          HAS_AUDIO=$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "exportacao/${OUTPUT_NAME}-raw.mp4" || true)
+          if [ -n "$HAS_AUDIO" ]; then
+            ffmpeg -y -i "exportacao/${OUTPUT_NAME}-raw.mp4" \
+              -c:v copy \
+              -af "loudnorm=I=-14:TP=-1.5:LRA=11" \
+              -c:a aac -b:a 192k -ar 48000 \
+              -movflags +faststart \
+              "exportacao/${OUTPUT_NAME}.mp4"
+          else
+            ffmpeg -y -i "exportacao/${OUTPUT_NAME}-raw.mp4" \
+              -c:v copy -an \
+              -movflags +faststart \
+              "exportacao/${OUTPUT_NAME}.mp4"
+          fi
 
       - name: Validar com ffprobe
         run: |

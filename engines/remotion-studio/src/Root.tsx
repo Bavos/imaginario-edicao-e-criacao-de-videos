@@ -43,6 +43,13 @@ import {
   TOTAL_FRAMES as SUMIE_FRAMES,
   W as SUMIE_W,
 } from "./caixadepandorasumie/tokens";
+import {
+  PREVIS_TREM_DURATION_IN_FRAMES,
+  PREVIS_TREM_FPS,
+  PREVIS_TREM_HEIGHT,
+  PREVIS_TREM_WIDTH,
+  PrevisTrem3D,
+} from "./previs3d/PrevisTrem3D";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -123,6 +130,14 @@ export const RemotionRoot: React.FC = () => {
         fps={SUMIE_FPS}
         width={SUMIE_W}
         height={SUMIE_H}
+      />
+      <Composition
+        id="PrevisTrem3D"
+        component={PrevisTrem3D}
+        durationInFrames={PREVIS_TREM_DURATION_IN_FRAMES}
+        fps={PREVIS_TREM_FPS}
+        width={PREVIS_TREM_WIDTH}
+        height={PREVIS_TREM_HEIGHT}
       />
     </>
   );
