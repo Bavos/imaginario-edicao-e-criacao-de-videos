@@ -27,21 +27,27 @@ Os agentes operam em linha de montagem comunicando-se exclusivamente por **artef
 │   │   └── swarm-protocolo.md         # Handoff, prioridade de skills e trava PRECISO DE VOCÊ
 │   ├── agents/                        # diretor, roteirista, audio-sync, dev-motion, qa-render
 │   ├── skills/
-│   │   ├── video/SKILL.md             # Padrões técnicos obrigatórios (determinismo, safe zones, FFmpeg)
-│   │   ├── estilo-canvas-fluxograma/  # Estilo nativo Canvas / Fluxograma Animado (Miro / n8n)
-│   │   ├── estilo-editorial-consultoria/ # Estilo nativo Editorial Consultoria / Diagrama Radial
-│   │   ├── estilo-voxel-3d/           # Estilo nativo Voxel / Diorama Isométrico 3D (@remotion/three)
-│   │   ├── previs-3d/SKILL.md         # Previs 3D & Animatics low-poly (@remotion/three, --gl=swangle)
-│   │   ├── model-engine/SKILL.md      # Modo híbrido (Google Flow / Arte IA + edição em código)
-│   │   ├── thumbnail/SKILL.md         # Geração de capas (<Still> ou prompt otimizado)
-│   │   └── vendor/                    # Skills oficiais auditadas (Remotion & HyperFrames)
+│   │   ├── video/SKILL.md                  # Padrões técnicos obrigatórios (determinismo, safe zones, FFmpeg)
+│   │   ├── estilo-canvas-fluxograma/       # Canvas / Fluxograma Animado (Miro / n8n)
+│   │   ├── estilo-editorial-consultoria/   # Editorial Consultoria / Diagrama Radial
+│   │   ├── estilo-voxel-3d/                # Voxel / Diorama Isométrico 3D (@remotion/three)
+│   │   ├── estilo-mosaico-editorial/       # Grade 2x2 ou 2x3 simultânea + manchete editorial
+│   │   ├── estilo-comercial-blockbuster/   # Modo Híbrido: 3 atos, cortes 0,8s–1,8s, Teal & Orange
+│   │   ├── estilo-luxo-editorial/          # Modo Híbrido: golden hour, créditos de cinema
+│   │   ├── estilo-macro-sensorial/         # Modo Híbrido: macro slow-motion, match-cuts, packshot
+│   │   ├── estilo-comercial-humor-twist/   # Modo Híbrido: humor, diálogo ácido ou visual mudo
+│   │   ├── estilo-edit-comparacao-viral/   # Modo Híbrido/2D: meme top bar + beat-drop glitch
+│   │   ├── previs-3d/SKILL.md              # Previs 3D & Animatics low-poly (@remotion/three, --gl=swangle)
+│   │   ├── model-engine/SKILL.md           # Modo híbrido (Google Flow / Arte IA + edição em código)
+│   │   ├── thumbnail/SKILL.md              # Geração de capas (<Still> ou prompt otimizado)
+│   │   └── vendor/                         # Skills oficiais auditadas (Remotion & HyperFrames)
 │   └── workflows/
 │       └── video.md                   # Workflow principal acionado por /video
 ├── .github/workflows/
 │   └── render-remotion.yml            # Renderização headless 1080p (--gl=swangle) + FFmpeg -14 LUFS na nuvem
 ├── referencia-de-estilo/
 │   ├── estilo.md                      # Folha de estilo ativa (personalizações preservadas)
-│   ├── catalogo-estilos.md            # 33 estilos nativos + 6 subestilos do Modo Híbrido
+│   ├── catalogo-estilos.md            # 34 estilos nativos + 11 subestilos/skills do Modo Híbrido
 │   └── conhecimento/                  # Base modular: cameras-e-movimento, ilustracao-e-composicao, principios-animacao
 ├── engines/
 │   ├── remotion-studio/               # Motor React/TS (dados, explicativos, 16:9 e 9:16 complexos)
@@ -74,38 +80,40 @@ Carregadas **sob demanda** pelos agentes (`@diretor` e `@dev-motion`), sem sobre
 
 ## 🎨 Catálogo de Estilos Visuais
 
-Catálogo completo detalhado em `referencia-de-estilo/catalogo-estilos.md` (**33 presets nativos + 6 subestilos do Modo Híbrido**), com determinismo 100% e *safe zones* `9:16` (`15%` topo / `22%` base / `12%` direita).
+Catálogo técnico completo em `referencia-de-estilo/catalogo-estilos.md` (**34 presets nativos + 11 subestilos/skills do Modo Híbrido**), com determinismo 100%, *safe zones* `9:16` (`15%` topo / `22%` base / `12%` direita) e normalização `-14 LUFS` no CI.
 
-### Remotion 2D (Código)
+### Remotion 2D (100% Código)
 
-| Estilo | Identificador / Skill | Uso Ideal |
+| Skill | Estética | Uso Ideal |
 | :--- | :--- | :--- |
-| **Canvas / Fluxograma Animado (Miro / n8n)** *(novo)* | `canvas_fluxograma` • `estilo-canvas-fluxograma` | Automações, arquiteturas de agentes de IA (Swarm), fluxos de trabalho, funis e bastidores técnicos. |
-| **Editorial Consultoria / Diagrama Radial** *(novo)* | `editorial_consultoria` • `estilo-editorial-consultoria` | Vídeos B2B, estratégia empresarial, análises executivas, frameworks de IA e autoridade. |
-| **Tipografia Cinética Brutalista (Colagem / Zine)** | `tipografia_cinetica` / Colagem Zine | Ganchos virais de altíssimo contraste, notícias tech e Reels/Shorts de impacto. |
-| **Lousa de Giz (Chalkboard / Quadro Negro)** | `lousa_escolar` | Utilidade pública, aulas didáticas, traço desenhado ao vivo (`strokeDashoffset`) e câmera na lousa. |
-| **Mercado Tecnológico (Infográfico Dark Mode)** | `infografico_editorial` + `ui_dark_mode` | Jornalismo de dados, métricas financeiras, gráficos animados e alertas tech. |
-| **Demais 26 presets 2D do catálogo** | `quadro_branco`, `planta_tecnica`, `isometrico`, `papel_recortado`, `nanquim`, `vitral`, `hq_pop_art`, `amber_noir`, `pixel_theater`, `avatar_explainer`, etc. | Cobertura completa de explicativos, arte, UI/tech, viral/cinema e narrativo. |
+| `tipografia-cinetica-brutalista` | Letras gigantes, faixas diagonais, alto contraste | Alertas, notícias rápidas, ganchos fortes |
+| `lousa-de-giz` | Quadro-negro texturizado, SVGs desenhados ao vivo | Aulas, explicativos, utilidade pública |
+| `canvas-fluxograma` | Mapa estilo Miro/n8n com zoom nos nós e conexões | Automações, Swarm, arquiteturas de IA |
+| `editorial-consultoria` | Diagrama radial preto/branco + tipografia serifada | B2B, estratégia, frameworks executivos |
+| `estilo-mosaico-editorial` | Grade 2x2 ou 2x3 simultânea + manchete na base | Curadoria, "Top 6", portfólio e comparativos |
 
-### Remotion 3D (`@remotion/three` — `--gl=swangle` no GitHub Actions)
+### Remotion 3D (`@remotion/three` + `--gl=swangle`)
 
-| Estilo | Identificador / Skill | Uso Ideal |
+| Skill | Estética | Uso Ideal |
 | :--- | :--- | :--- |
-| **Voxel / Diorama Isométrico 3D** *(novo)* | `voxel_3d` • `estilo-voxel-3d` | Construção passo a passo em blocos (`InstancedMesh`), gamificação, métricas 3D e arquitetura de sistemas. |
-| **Previs 3D / Animatic Low-Poly (24fps)** | `previs-3d` | Bloqueio 3D determinístico com `<ThreeCanvas>` para guiar Video-to-Video (V2V). |
+| `previs-3d` | Animatics e bloqueio de câmera em 24fps | Planejamento cinematográfico |
+| `voxel-3d` | Diorama isométrico em blocos + HUD opcional | Construção passo a passo, gamificação |
 
-### Modo Híbrido (Arte IA + Câmera Remotion)
+### Modo Híbrido (Arte/Clipes IA + Câmera e Acabamento Remotion)
 
-Artes geradas por IA ou importadas de PDF/PNG em `engines/remotion-studio/public/assets/<projeto>/` (espelhadas em `assets/<projeto>/`) animadas com `<Img>`, *Ken Burns*, *pan/zoom* por quadrinho e legendas sincronizadas:
-
-| Subestilo Híbrido | Identificador | Uso Ideal |
+| Skill | Estética | Uso Ideal |
 | :--- | :--- | :--- |
-| **HQ / Pop Art (Motion Comic)** *(já validado)* | `hibrido_hq_motion_comic` | Mitologia, narrativas épicas e passeio de câmera 2×2 quadrinho a quadrinho. |
-| **3D Clay / Boneco Estilizado** | `hibrido_3d_clay` | Personagens carismáticos, humor e explicações leves. |
-| **Anime / Ilustração Urbana Dramática** | `hibrido_anime_urbano` | Ação, mitologia moderna e ganchos fortes. |
-| **Lápis de Cor / Livro Infantil** | `hibrido_livro_infantil` | Fábulas, histórias afetivas e conteúdo infantil. |
-| **Risografia / Textura Retrô Granulada** | `hibrido_risografia` | Design gráfico moderno, cultura e ensaios visuais. |
-| **Flat 2D Cozy / Lo-Fi** | `hibrido_flat_cozy_lofi` | Vídeos calmos e reflexivos (híbrido ou SVG puro). |
+| `hq-pop-art` | Páginas de quadrinhos + câmera passeando nos quadros | Motion comics, histórias, mitologia |
+| `estilo-comercial-blockbuster` | 3 atos, cortes 0,8s–1,8s, Teal & Orange, legendas amarelas | Comerciais épicos de alta retenção |
+| `estilo-luxo-editorial` | Golden hour, macro suave, créditos espaçados de cinema | Campanhas premium e alto padrão |
+| `estilo-macro-sensorial` | Texturas em slow-motion, match-cuts e packshot final | Produtos físicos, gastronomia, hardware |
+| `estilo-comercial-humor-twist` | Quebra de expectativa, diálogo ácido ou visual mudo | Anúncios virais e criativos com humor |
+| `estilo-edit-comparacao-viral` | Barra branca de meme + beat-drop glitch + cortes na batida | Comparações rápidas ("Antes vs Depois", "A vs B") |
+
+### Exemplos rápidos de chamada (`/video`)
+- **Mosaico Editorial:** `/video MODO DIRETO | Estilo: estilo-mosaico-editorial | 30s | Top 6 automações com IA`
+- **Comercial Blockbuster:** `/video MODO DIRETO | Estilo: estilo-comercial-blockbuster | 30s | Comercial Iamazing Consultoria`
+- **Edit Comparação Viral:** `/video MODO DIRETO | Estilo: estilo-edit-comparacao-viral | 20s | Planilha manual vs Agente de IA`
 
 ---
 

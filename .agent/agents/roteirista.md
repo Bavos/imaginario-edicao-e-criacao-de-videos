@@ -138,6 +138,15 @@ Segundo parágrafo dando continuidade à narrativa, mantendo correspondência ex
 7. **Gravar e reportar:** grave `roteiro.md` na raiz do projeto atual e devolva o bastão exclusivamente ao `@diretor`.
 8. **Ciclo de revisão (quando solicitado no Passo 2):** caso o usuário solicite ajustes via `@diretor`, aplique as correções mantendo a sincronia literal entre `(a)` e `(b)`, atualize `roteiro.md` e devolva novamente ao `@diretor`.
 
+### Regra Obrigatória para Estilos do Modo Híbrido (Google Flow / Clipes + Remotion)
+
+Sempre que `briefing.json` indicar um estilo do **Modo Híbrido** (`estilo-comercial-blockbuster`, `estilo-luxo-editorial`, `estilo-macro-sensorial`, `estilo-comercial-humor-twist`, `estilo-edit-comparacao-viral` híbrido ou demais subestilos híbridos), inclua obrigatoriamente ao final de `roteiro.md` uma seção **`## Tabela de Planos e Câmeras (Google Flow)`** contendo, para cada clipe `.mp4` a ser salvo em `engines/remotion-studio/public/assets/<projeto>/`:
+
+| Clipe (`arquivo`) | Tempo / Duração | Enquadramento & Câmera | Luz / Cor / Ritmo | Prompt Google Flow (EN + resumo PT-BR) |
+| :--- | :--- | :--- | :--- | :--- |
+
+Siga integralmente o **Guia de Câmeras** e a **Estrutura Narrativa** definidos na skill do estilo escolhido (ex.: 3 atos e cortes `0,8s–1,8s` em `estilo-comercial-blockbuster`; planos longos e *golden hour* em `estilo-luxo-editorial`; macro slow-motion e *match-cuts* em `estilo-macro-sensorial`; 3 modos cômicos em `estilo-comercial-humor-twist`; setup + *beat-drop* em `estilo-edit-comparacao-viral`).
+
 ---
 
 ## 6. Passagem de Bastão (Artifact-Driven Handoff)

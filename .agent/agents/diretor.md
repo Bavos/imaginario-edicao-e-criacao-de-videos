@@ -215,7 +215,9 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
      - `canvas_fluxograma` / Miro / n8n → `.agent/skills/estilo-canvas-fluxograma/SKILL.md` (motor Remotion);
      - `editorial_consultoria` / Diagrama Radial / consultoria → `.agent/skills/estilo-editorial-consultoria/SKILL.md` (motor Remotion);
      - `voxel_3d` / Diorama Isométrico 3D → `.agent/skills/estilo-voxel-3d/SKILL.md` (motor Remotion com `@remotion/three`, compatível com `--gl=swangle`);
-     - **Modo Híbrido** (`hibrido_hq_motion_comic`, `hibrido_3d_clay`, `hibrido_anime_urbano`, `hibrido_livro_infantil`, `hibrido_risografia`, `hibrido_flat_cozy_lofi` ou Google Flow) → `.agent/skills/model-engine/SKILL.md` + seção Modo Híbrido de `catalogo-estilos.md`.
+     - `estilo-mosaico-editorial` / Mosaico Editorial → `.agent/skills/estilo-mosaico-editorial/SKILL.md` (motor Remotion 2D);
+     - **Modo Híbrido (Google Flow / Clipes + Remotion):** `estilo-comercial-blockbuster`, `estilo-luxo-editorial`, `estilo-macro-sensorial`, `estilo-comercial-humor-twist`, `estilo-edit-comparacao-viral` (quando híbrido), `hibrido_hq_motion_comic` e demais subestilos híbridos → incluir a skill dedicada em `.agent/skills/<estilo>/SKILL.md` + `.agent/skills/model-engine/SKILL.md`.
+   - **Trava HITL obrigatória no Modo Híbrido:** sempre que o estilo escolhido pertencer ao **Modo Híbrido**, após o `@roteirista` entregar `roteiro.md` com a tabela de prompts de câmera do Google Flow, acione obrigatoriamente `## PRECISO DE VOCÊ` aguardando o usuário salvar os clipes `.mp4` (ou artes) em `engines/remotion-studio/public/assets/<projeto>/` (espelhados em `assets/<projeto>/`) antes de disparar o `@dev-motion`.
 4. **Mapeamento e declaração explícita de skills instaladas:**
    - **Antes** de gravar `briefing.json`, mapeie explicitamente e liste ao usuário quais skills instaladas (globais + `.agent/skills/` + `.agents/skills/`) serão usadas em cada fase (`diretor`, `roteirista`, `audio_sync`, `dev_motion`, `qa_render`), registrando tudo em `skills_selecionadas` no `briefing.json`.
 5. **Verificação de sobrescrita e gravação:**

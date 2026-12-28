@@ -1,6 +1,6 @@
-# Catálogo Técnico de Estilos Visuais (33 Presets + Modo Híbrido) — `meu-estudio`
+# Catálogo Técnico de Estilos Visuais (34 Presets + Modo Híbrido) — `meu-estudio`
 
-Referência completa de implementação em código (**Remotion 2D**, **Remotion 3D com `@remotion/three`** e **HyperFrames**) para os **33 presets visuais nativos** suportados pelo estúdio, além da seção dedicada aos **6 subestilos do Modo Híbrido (Arte IA + Câmera Remotion)**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec`, `spring`, `interpolate` com `clamp` e `noise2D` — zero `Math.random()`), **Técnica em Código (CSS/SVG/Canvas/Three.js)** e **Melhor uso**.
+Referência completa de implementação em código (**Remotion 2D**, **Remotion 3D com `@remotion/three`** e **HyperFrames**) para os **34 presets visuais nativos** suportados pelo estúdio, além da seção dedicada ao **Modo Híbrido (Arte/Clipes IA + Câmera e Acabamento Remotion)** com **11 subestilos/skills**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec`, `spring`, `interpolate` com `clamp` e `noise2D` — zero `Math.random()`), **Técnica em Código (CSS/SVG/Canvas/Three.js)** e **Melhor uso**.
 
 ---
 
@@ -604,15 +604,28 @@ Referência completa de implementação em código (**Remotion 2D**, **Remotion 
 - **Componentes obrigatórios**: `VoxelGridBuilder` (com `InstancedMesh` para performance no CI), `IsometricCameraRig` e `PixelHudOverlay` opcional (contador de blocos, barra de `ENERGIA`, `FASE 1 / 2`).
 - **Melhor uso**: Construção passo a passo de conceitos, gamificação, métricas em blocos, arquitetura de sistemas e storytelling visual 3D diferenciado.
 
+### 34. Mosaico Editorial (Grade 2x2 / 2x3 Simultânea)
+- **Identificador (`estilo_base`)**: `mosaico_editorial`
+- **Skill dedicada**: `.agent/skills/estilo-mosaico-editorial/SKILL.md`
+- **Paleta (Hex)**:
+  - Fundo escuro neutro (`#0F1115`) ou off-white editorial (`#F8F8F6`), molduras limpas (`#27272A` / `#E4E4E7`), destaque em cor da marca ou amarelo editorial (`#FACC15`).
+- **Componentes obrigatórios**: `MosaicGridStage` (grade 2×2 ou 2×3 com `<OffthreadVideo>` ou previews vetoriais e destaque `scale: 1.03` no item ativo), `EditorialBottomHeadline` (acima da safe zone de `22%`) e `SideIndexBadge` (`01`–`06`).
+- **Melhor uso**: Curadoria de notícias, "Top 6 ferramentas/vídeos de IA", portfólio da Iamazing Consultoria/School e comparativos visuais.
+
 ---
 
-## Modo Híbrido — Arte IA + Câmera Remotion (6 Subestilos)
+## Modo Híbrido — Arte/Clipes IA + Câmera e Acabamento Remotion (11 Subestilos / Skills)
 
-No **Modo Híbrido**, as ilustrações, páginas ou quadros-chave são gerados externamente por IA (ou importados de PDF/PNG) e salvos em `engines/remotion-studio/public/assets/<projeto>/` (espelhados em `assets/<projeto>/` conforme `publicDir` no `remotion.config.ts`). O **Remotion** anima a arte com `<Img src={staticFile(...)} />`, movimentos cinematográficos determinísticos (*Ken Burns*, *pan/zoom* por quadrinho, micro-shake via `noise2D`), SFX e legendas curtas acima da safe zone inferior (`22%`).
+No **Modo Híbrido**, ilustrações ou clipes `.mp4` são gerados externamente (Google Flow / IA ou gravados) e salvos em `engines/remotion-studio/public/assets/<projeto>/` (espelhados em `assets/<projeto>/` conforme `publicDir` no `remotion.config.ts`). O **Remotion** faz a montagem, câmera cinematográfica determinística (`<Img>` / `<OffthreadVideo>`, *Ken Burns*, *pan/zoom*, *impact transitions*, *match-cuts*, *beat-synced cuts*), SFX e legendas dentro das safe zones (`15%` topo, `22%` base, `12%` direita).
 
-| Subestilo Híbrido | Identificador | Características Visuais & Câmera | Uso Ideal |
+| Subestilo / Skill Híbrida | Identificador / Skill | Características Visuais & Câmera | Uso Ideal |
 | :--- | :--- | :--- | :--- |
 | **HQ / Pop Art (Motion Comic)** *(já validado)* | `hibrido_hq_motion_comic` | Páginas ilustradas de gibi com *zoom-in* dramático na capa e passeio de câmera 2×2 (`scale ~1.85`) sincronizado quadrinho a quadrinho. | Mitologia, narrativas épicas, biografias rápidas e storytelling em capítulos. |
+| **Comercial Blockbuster** *(nova skill)* | `estilo-comercial-blockbuster` | 3 atos, cortes secos `0,8s–1,8s`, 1 corte de contraste, evolução para Teal & Orange, `FrameModeAdapter`, `ImpactTransitions` e `RetentionCaptions` amarelas. | Comerciais de 20s–45s de alto impacto, lançamentos e anúncios Iamazing. |
+| **Luxo Editorial** *(nova skill)* | `estilo-luxo-editorial` | *Golden hour*, planos longos (*dolly-in*, *rack focus*), `CinemaTitleCard` serifado espaçado (`damping: 200`), `LetterboxFraming` e `PoeticSubtitle`. | Campanhas premium, alto padrão, imóveis, arquitetura e trailers conceituais. |
+| **Macro Sensorial** *(nova skill)* | `estilo-macro-sensorial` | Macro extremo em slow-motion, `SensoryMatchCut` (6–10 frames), `MinimalSpecBadge`, `PackshotEndCard` e ASMR/SFX orgânicos. | Produtos físicos, gastronomia, café, hardware/tech e acabamento. |
+| **Comercial Humor & Twist** *(nova skill)* | `estilo-comercial-humor-twist` | 3 modos (Quebra de Expectativa, Diálogo Ácido ou Visual Mudo), `PunchlineReveal` (pausa `0,4s–0,6s`), `ComicDialogueCaptions` e `CleanBrandEndSlate`. | Anúncios virais, mascotes CGI, sátiras cotidianas e campanhas compartilháveis. |
+| **Edit Comparação Viral** *(nova skill, Híbrido ou 2D)* | `estilo-edit-comparacao-viral` | Setup com `ViralTopCaptionBar` branca (abaixo de `15%`) + `BeatDropGlitch` RGB + `BeatSyncedCuts` (`0,3s–0,6s` na batida). | Comparações rápidas (`15s–25s`, "Antes vs Depois", "A vs B") e memes virais. |
 | **3D Clay / Boneco Estilizado** | `hibrido_3d_clay` | Personagens em massinha/argila 3D com iluminação de estúdio, *push-in* suave nas expressões e cortes rítmicos de humor. | Personagens carismáticos, humor, explicações leves e bastidores criativos. |
 | **Anime / Ilustração Urbana Dramática** | `hibrido_anime_urbano` | Quadros em alto contraste com iluminação cinematográfica, *pan* diagonal rápido, flash de impacto e micro-shake determinístico. | Ação, mitologia moderna, cultura pop e ganchos virais de alta energia. |
 | **Lápis de Cor / Livro Infantil** | `hibrido_livro_infantil` | Ilustrações artesanais em textura de papel e lápis de cor com *Ken Burns* lento, transições suaves e legendas acolhedoras. | Fábulas, histórias afetivas, conteúdo infantil e storytelling educativo. |
