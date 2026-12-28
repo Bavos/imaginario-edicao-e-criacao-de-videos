@@ -1,6 +1,8 @@
 # Dependências e builds
 node_modules/
 dist/
+!.agents/plugins/agy-fast/dist/
+!.agents/plugins/agy-fast/dist/**
 build/
 .remotion/
 .cache/
