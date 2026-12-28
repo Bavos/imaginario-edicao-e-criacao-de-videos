@@ -1,7 +1,8 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONT_DISPLAY, FONT_MONO, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FONT_DISPLAY, FONT_MONO, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
 import { SceneShell } from "./SceneShell";
+import { RADIAL_BLUEPRINT_MASK, ReticleOverlay } from "./SvgAssets";
 
 const OPERATORS: Array<{ title: string; detail: string; accent: string }> = [
   { title: "EUA", detail: "A / B / C", accent: PALETTE.cyan },
@@ -28,6 +29,10 @@ export const Scene3: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  const bgParallaxY = interpolate(frame, [0, 150], [18, -28], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <SceneShell
@@ -35,12 +40,40 @@ export const Scene3: React.FC = () => {
       sectionLabel="ESCALA GLOBAL // OPERADORES"
       globalFrameOffset={SCENES.scene3.from}
     >
-      {/* Bloco do contador hero 883 + radar sutil */}
+      {/* Textura de fundo com 01-f35-hero escurecida, levemente desfocada e com parallax lento */}
+      <div
+        style={{
+          position: "absolute",
+          inset: -24,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          opacity: 0.26,
+          pointerEvents: "none",
+          transform: `translate3d(0, ${bgParallaxY}px, 0) scale(1.12)`,
+          maskImage: RADIAL_BLUEPRINT_MASK,
+          WebkitMaskImage: RADIAL_BLUEPRINT_MASK,
+        }}
+      >
+        <Img
+          src={staticFile(IMAGES.hero)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "50% 45%",
+            mixBlendMode: "screen",
+            filter: "blur(3px) brightness(0.75) contrast(1.1)",
+          }}
+        />
+      </div>
+
+      {/* Bloco do contador hero 883 + retícula radar */}
       <div
         style={{
           position: "relative",
           padding: "28px 26px",
-          backgroundColor: PALETTE.panelStrong,
+          backgroundColor: "rgba(7, 26, 47, 0.88)",
           border: `1.5px solid ${PALETTE.cyan}`,
           borderRadius: 6,
           overflow: "hidden",
@@ -52,29 +85,12 @@ export const Scene3: React.FC = () => {
           )}px)`,
         }}
       >
-        {/* Varredura radar SVG */}
-        <svg
-          viewBox="0 0 220 220"
-          style={{
-            position: "absolute",
-            right: -30,
-            top: -30,
-            width: 240,
-            height: 240,
-            opacity: 0.34,
-            pointerEvents: "none",
-          }}
-        >
-          <circle cx="110" cy="110" r="92" fill="none" stroke={PALETTE.cyan} strokeWidth="1.4" />
-          <circle cx="110" cy="110" r="60" fill="none" stroke={PALETTE.grid} strokeWidth="1.4" />
-          <circle cx="110" cy="110" r="28" fill="none" stroke={PALETTE.grid} strokeWidth="1.4" />
-          <line x1="18" y1="110" x2="202" y2="110" stroke={PALETTE.grid} strokeWidth="1" />
-          <line x1="110" y1="18" x2="110" y2="202" stroke={PALETTE.grid} strokeWidth="1" />
-          <g transform={`rotate(${radarAngle} 110 110)`}>
-            <line x1="110" y1="110" x2="110" y2="18" stroke={PALETTE.cyan} strokeWidth="2.5" />
-            <circle cx="110" cy="48" r="4" fill={PALETTE.amber} />
-          </g>
-        </svg>
+        <ReticleOverlay
+          size={240}
+          opacity={0.34}
+          rotation={radarAngle}
+          style={{ position: "absolute", right: -34, top: -34 }}
+        />
 
         <div
           style={{
@@ -140,6 +156,7 @@ export const Scene3: React.FC = () => {
       {/* Título da grade */}
       <div
         style={{
+          position: "relative",
           marginTop: 28,
           marginBottom: 14,
           display: "flex",
@@ -158,6 +175,7 @@ export const Scene3: React.FC = () => {
       {/* Grid compacto de operadores */}
       <div
         style={{
+          position: "relative",
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 14,
@@ -170,7 +188,7 @@ export const Scene3: React.FC = () => {
               key={op.title}
               style={{
                 padding: "16px 18px",
-                backgroundColor: PALETTE.panel,
+                backgroundColor: "rgba(9, 32, 58, 0.88)",
                 border: `1px solid ${PALETTE.border}`,
                 borderLeft: `4px solid ${op.accent}`,
                 borderRadius: 5,
@@ -209,6 +227,7 @@ export const Scene3: React.FC = () => {
       {/* Nota discreta */}
       <div
         style={{
+          position: "relative",
           marginTop: 22,
           fontFamily: FONT_MONO,
           fontSize: 17,

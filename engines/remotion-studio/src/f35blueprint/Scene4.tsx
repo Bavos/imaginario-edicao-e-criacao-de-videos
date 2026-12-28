@@ -1,28 +1,33 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONT_DISPLAY, FONT_MONO, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FONT_DISPLAY, FONT_MONO, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
 import { SceneShell } from "./SceneShell";
-import { F35ExplodedSvg } from "./SvgAssets";
+import { RADIAL_BLUEPRINT_MASK } from "./SvgAssets";
 
 export const Scene4: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const explode = interpolate(frame, [12, 85], [0.1, 1], {
+  const imgScale = interpolate(frame, [0, 180], [1.0, 1.09], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const rotX = interpolate(frame, [0, 180], [18, 8], {
+  const rotX = interpolate(frame, [0, 180], [11, 4], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const alert1 = spring({ frame: frame - 26, fps, config: SPRING_CLEAN });
-  const alert2 = spring({ frame: frame - 52, fps, config: SPRING_CLEAN });
+  const rotZ = interpolate(frame, [0, 180], [-2.5, 1.2], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const pulseOpacity = 0.22 + 0.14 * Math.sin(frame * 0.24);
+  const alert1 = spring({ frame: frame - 24, fps, config: SPRING_CLEAN });
+  const alert2 = spring({ frame: frame - 50, fps, config: SPRING_CLEAN });
   const timelineProgress = interpolate(frame, [82, 150], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const totalIn = spring({ frame: frame - 105, fps, config: SPRING_CLEAN });
+  const totalIn = spring({ frame: frame - 102, fps, config: SPRING_CLEAN });
 
   return (
     <SceneShell
@@ -47,7 +52,7 @@ export const Scene4: React.FC = () => {
         <div
           style={{
             fontFamily: FONT_DISPLAY,
-            fontSize: 56,
+            fontSize: 54,
             fontWeight: 700,
             color: PALETTE.text,
             lineHeight: 1.02,
@@ -60,19 +65,57 @@ export const Scene4: React.FC = () => {
         </div>
       </div>
 
-      {/* Vista explodida 2.5D */}
+      {/* Vista explodida real 03-f35-explodida em destaque com rotação 2.5D e pulsação âmbar/coral */}
       <div
         style={{
-          marginTop: 14,
+          position: "relative",
+          marginTop: 10,
           width: "100%",
-          height: 360,
+          height: 460,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          transform: `perspective(1200px) rotateX(${rotX}deg) rotateZ(-4deg)`,
+          overflow: "hidden",
         }}
       >
-        <F35ExplodedSvg explode={explode} />
+        {/* Halo de alerta pulsante âmbar/coral */}
+        <div
+          style={{
+            position: "absolute",
+            width: 560,
+            height: 360,
+            borderRadius: "50%",
+            background: `radial-gradient(circle, rgba(239,68,68,${pulseOpacity}) 0%, rgba(245,158,11,${
+              pulseOpacity * 0.6
+            }) 45%, transparent 72%)`,
+            pointerEvents: "none",
+          }}
+        />
+
+        <div
+          style={{
+            width: 820,
+            height: 460,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transform: `perspective(1200px) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${imgScale})`,
+            maskImage: RADIAL_BLUEPRINT_MASK,
+            WebkitMaskImage: RADIAL_BLUEPRINT_MASK,
+          }}
+        >
+          <Img
+            src={staticFile(IMAGES.explodida)}
+            style={{
+              width: "100%",
+              height: "190%",
+              objectFit: "cover",
+              objectPosition: "50% 47%",
+              mixBlendMode: "screen",
+              filter: "contrast(1.18) brightness(1.06) saturate(1.22)",
+            }}
+          />
+        </div>
       </div>
 
       {/* Badges de alerta coral / âmbar */}
@@ -81,12 +124,12 @@ export const Scene4: React.FC = () => {
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 16,
-          marginTop: 10,
+          marginTop: 8,
         }}
       >
         <div
           style={{
-            padding: "18px 20px",
+            padding: "16px 18px",
             backgroundColor: PALETTE.coralSoft,
             border: `2px solid ${PALETTE.coral}`,
             borderRadius: 6,
@@ -97,7 +140,7 @@ export const Scene4: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_DISPLAY,
-              fontSize: 54,
+              fontSize: 52,
               fontWeight: 700,
               color: PALETTE.coral,
               lineHeight: 0.95,
@@ -120,7 +163,7 @@ export const Scene4: React.FC = () => {
 
         <div
           style={{
-            padding: "18px 20px",
+            padding: "16px 18px",
             backgroundColor: PALETTE.amberSoft,
             border: `2px solid ${PALETTE.amber}`,
             borderRadius: 6,
@@ -131,7 +174,7 @@ export const Scene4: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_DISPLAY,
-              fontSize: 54,
+              fontSize: 52,
               fontWeight: 700,
               color: PALETTE.amber,
               lineHeight: 0.95,
@@ -156,8 +199,8 @@ export const Scene4: React.FC = () => {
       {/* Linha do tempo até 2088 */}
       <div
         style={{
-          marginTop: 28,
-          padding: "22px 24px",
+          marginTop: 18,
+          padding: "18px 22px",
           backgroundColor: PALETTE.panelStrong,
           border: `1.5px solid ${PALETTE.amber}`,
           borderRadius: 6,
@@ -172,14 +215,13 @@ export const Scene4: React.FC = () => {
             fontFamily: FONT_MONO,
             fontSize: 18,
             color: PALETTE.textMuted,
-            marginBottom: 10,
+            marginBottom: 8,
           }}
         >
           <span>2001 (JSF)</span>
           <span style={{ color: PALETTE.amber, fontWeight: 700 }}>2088</span>
         </div>
 
-        {/* Barra de linha do tempo */}
         <div
           style={{
             position: "relative",
@@ -201,9 +243,9 @@ export const Scene4: React.FC = () => {
 
         <div
           style={{
-            marginTop: 14,
+            marginTop: 10,
             fontFamily: FONT_DISPLAY,
-            fontSize: 52,
+            fontSize: 48,
             fontWeight: 700,
             color: PALETTE.amber,
             lineHeight: 1.0,
@@ -213,7 +255,7 @@ export const Scene4: React.FC = () => {
         </div>
         <div
           style={{
-            marginTop: 6,
+            marginTop: 4,
             fontFamily: FONT_MONO,
             fontSize: 18,
             color: PALETTE.textMuted,

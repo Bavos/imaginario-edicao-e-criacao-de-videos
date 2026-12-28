@@ -1,50 +1,58 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONT_DISPLAY, FONT_MONO, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FONT_DISPLAY, FONT_MONO, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
 import { SceneShell } from "./SceneShell";
-import { F35VariantIcon } from "./SvgAssets";
+import { RADIAL_WIDE_MASK } from "./SvgAssets";
 
-const VARIANTS: Array<{
-  code: "A" | "B" | "C";
-  title: string;
-  spec: string;
-  badge: string;
-  accent: string;
-  delay: number;
-}> = [
+const CALLOUTS = [
   {
-    code: "A",
-    title: "F-35A",
-    spec: "Convencional • Pouso e decolagem em pista padrão",
+    code: "F-35A",
     badge: "CTOL",
+    label: "Convencional",
+    sub: "Pista padrão",
     accent: PALETTE.cyan,
-    delay: 64,
+    startFrame: 62,
+    yTop: "16%",
+    dotY: 168,
+    dotX: 390,
   },
   {
-    code: "B",
-    title: "F-35B",
-    spec: "Decolagem curta / pouso vertical",
+    code: "F-35B",
     badge: "STOVL",
+    label: "Decolagem curta",
+    sub: "/ pouso vertical",
     accent: PALETTE.amber,
-    delay: 96,
+    startFrame: 96,
+    yTop: "47%",
+    dotY: 405,
+    dotX: 365,
   },
   {
-    code: "C",
-    title: "F-35C",
-    spec: "Catapulta e cabos em porta-aviões",
+    code: "F-35C",
     badge: "CV",
+    label: "Porta-aviões",
+    sub: "/ catapulta e cabos",
     accent: PALETTE.cyan,
-    delay: 126,
+    startFrame: 126,
+    yTop: "77%",
+    dotY: 642,
+    dotX: 390,
   },
-];
+] as const;
 
 export const Scene2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const headerIn = spring({ frame, fps, config: SPRING_CLEAN });
-  const badgeIn = spring({ frame: frame - 18, fps, config: SPRING_CLEAN });
+  const badgeIn = spring({ frame: frame - 16, fps, config: SPRING_CLEAN });
+  const imgIn = spring({ frame: frame - 8, fps, config: SPRING_CLEAN });
   const footerIn = spring({ frame: frame - 144, fps, config: SPRING_CLEAN });
+
+  const rotY = interpolate(frame, [0, 180], [-3, 1.5], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <SceneShell
@@ -52,157 +60,232 @@ export const Scene2: React.FC = () => {
       sectionLabel="ORIGEM // 3 VARIANTES"
       globalFrameOffset={SCENES.scene2.from}
     >
-      {/* Cabeçalho */}
+      {/* Cabeçalho compacto para deixar área livre para a imagem alta */}
       <div
         style={{
-          opacity: interpolate(headerIn, [0, 1], [0, 1]),
-          transform: `translateY(${interpolate(headerIn, [0, 1], [16, 0])}px)`,
-        }}
-      >
-        <div
-          style={{
-            fontFamily: FONT_MONO,
-            fontSize: 20,
-            color: PALETTE.cyan,
-            letterSpacing: "0.14em",
-            fontWeight: 600,
-          }}
-        >
-          PROGRAMA JOINT STRIKE FIGHTER
-        </div>
-        <div
-          style={{
-            fontFamily: FONT_DISPLAY,
-            fontSize: 60,
-            fontWeight: 700,
-            color: PALETTE.text,
-            lineHeight: 1.02,
-            marginTop: 6,
-          }}
-        >
-          TRÊS VERSÕES,
-          <br />
-          UM PROJETO BASE
-        </div>
-      </div>
-
-      {/* Selo de vitória X-35 vs X-32 */}
-      <div
-        style={{
-          marginTop: 22,
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 12,
-          padding: "12px 18px",
-          backgroundColor: PALETTE.amberSoft,
-          border: `1.5px solid ${PALETTE.amber}`,
-          borderRadius: 4,
-          fontFamily: FONT_MONO,
-          fontSize: 21,
-          fontWeight: 700,
-          color: PALETTE.amber,
-          opacity: interpolate(badgeIn, [0, 1], [0, 1]),
-          transform: `scale(${interpolate(badgeIn, [0, 1], [0.92, 1])})`,
-          transformOrigin: "left center",
-        }}
-      >
-        <span>★</span>
-        <span>X-35 venceu Boeing X-32 (2001 • JSF)</span>
-      </div>
-
-      {/* 3 Cards Isométricos */}
-      <div
-        style={{
-          marginTop: 34,
           display: "flex",
-          flexDirection: "column",
-          gap: 20,
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: 12,
+          opacity: interpolate(headerIn, [0, 1], [0, 1]),
+          transform: `translateY(${interpolate(headerIn, [0, 1], [14, 0])}px)`,
         }}
       >
-        {VARIANTS.map((v) => {
-          const p = spring({ frame: frame - v.delay, fps, config: SPRING_CLEAN });
-          const slide = interpolate(p, [0, 1], [38, 0]);
-          const op = interpolate(p, [0, 1], [0, 1]);
-          const rotY = interpolate(p, [0, 1], [-12, -3]);
+        <div>
+          <div
+            style={{
+              fontFamily: FONT_MONO,
+              fontSize: 18,
+              color: PALETTE.cyan,
+              letterSpacing: "0.14em",
+              fontWeight: 600,
+            }}
+          >
+            JOINT STRIKE FIGHTER
+          </div>
+          <div
+            style={{
+              fontFamily: FONT_DISPLAY,
+              fontSize: 48,
+              fontWeight: 700,
+              color: PALETTE.text,
+              lineHeight: 1.0,
+              marginTop: 2,
+            }}
+          >
+            3 VERSÕES DO F-35
+          </div>
+        </div>
+        <div
+          style={{
+            padding: "8px 12px",
+            backgroundColor: PALETTE.amberSoft,
+            border: `1.5px solid ${PALETTE.amber}`,
+            borderRadius: 4,
+            fontFamily: FONT_MONO,
+            fontSize: 15,
+            fontWeight: 700,
+            color: PALETTE.amber,
+            opacity: interpolate(badgeIn, [0, 1], [0, 1]),
+            whiteSpace: "nowrap",
+          }}
+        >
+          ★ X-35 &gt; X-32 (2001)
+        </div>
+      </div>
 
-          return (
-            <div
-              key={v.code}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 18,
-                padding: "20px 22px",
-                backgroundColor: PALETTE.panel,
-                border: `1.5px solid ${v.accent}`,
-                borderLeft: `6px solid ${v.accent}`,
-                borderRadius: 6,
-                opacity: op,
-                transform: `perspective(1200px) rotateX(6deg) rotateY(${rotY}deg) translateX(${slide}px)`,
-                boxShadow: "0 12px 28px rgba(0,0,0,0.34)",
-              }}
-            >
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      {/* Palco central com 02-f35-variantes (objectFit: contain, escala segura sem encostar no título nem legenda) */}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: 820,
+          marginTop: 14,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        {/* Imagem vertical das 3 variantes alinhada à esquerda */}
+        <div
+          style={{
+            position: "relative",
+            width: 490,
+            height: 800,
+            marginLeft: -12,
+            opacity: interpolate(imgIn, [0, 1], [0, 1]),
+            transform: `perspective(1200px) rotateX(4deg) rotateY(${rotY}deg) scale(${interpolate(
+              imgIn,
+              [0, 1],
+              [0.94, 1]
+            )})`,
+            maskImage: RADIAL_WIDE_MASK,
+            WebkitMaskImage: RADIAL_WIDE_MASK,
+          }}
+        >
+          <Img
+            src={staticFile(IMAGES.variantes)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              objectPosition: "center center",
+              mixBlendMode: "screen",
+              filter: "contrast(1.16) brightness(1.08) saturate(1.14)",
+            }}
+          />
+        </div>
+
+        {/* Linhas de chamada SVG conectando topo/meio/baixo aos 3 labels */}
+        <svg
+          viewBox="0 0 869 820"
+          fill="none"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            pointerEvents: "none",
+          }}
+        >
+          {CALLOUTS.map((c) => {
+            const p = interpolate(frame, [c.startFrame, c.startFrame + 24], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+            const dashLen = 190;
+            return (
+              <g key={c.code} opacity={p > 0.02 ? 1 : 0}>
+                <line
+                  x1={c.dotX}
+                  y1={c.dotY}
+                  x2={505}
+                  y2={c.dotY}
+                  stroke={c.accent}
+                  strokeWidth="2.4"
+                  strokeDasharray={dashLen}
+                  strokeDashoffset={dashLen * (1 - p)}
+                />
+                <circle cx={c.dotX} cy={c.dotY} r="6" fill={c.accent} opacity={p} />
+                <circle
+                  cx={c.dotX}
+                  cy={c.dotY}
+                  r={12 + p * 6}
+                  fill="none"
+                  stroke={c.accent}
+                  strokeWidth="1.5"
+                  opacity={p * 0.55}
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Coluna de badges sincronizados com a voz */}
+        <div
+          style={{
+            position: "absolute",
+            right: 0,
+            top: 0,
+            width: 360,
+            height: 820,
+          }}
+        >
+          {CALLOUTS.map((c) => {
+            const p = spring({ frame: frame - c.startFrame, fps, config: SPRING_CLEAN });
+            return (
+              <div
+                key={c.code}
+                style={{
+                  position: "absolute",
+                  top: c.yTop,
+                  right: 0,
+                  width: 356,
+                  padding: "16px 18px",
+                  backgroundColor: PALETTE.panelStrong,
+                  border: `1.5px solid ${c.accent}`,
+                  borderLeft: `5px solid ${c.accent}`,
+                  borderRadius: 6,
+                  opacity: interpolate(p, [0, 1], [0, 1]),
+                  transform: `translateX(${interpolate(p, [0, 1], [26, 0])}px)`,
+                  boxShadow: "0 10px 24px rgba(0,0,0,0.42)",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span
                     style={{
                       fontFamily: FONT_DISPLAY,
-                      fontSize: 42,
+                      fontSize: 34,
                       fontWeight: 700,
                       color: PALETTE.text,
+                      lineHeight: 1,
                     }}
                   >
-                    {v.title}
+                    {c.code}
                   </span>
                   <span
                     style={{
-                      padding: "4px 10px",
+                      padding: "3px 8px",
                       fontFamily: FONT_MONO,
-                      fontSize: 16,
+                      fontSize: 14,
                       fontWeight: 700,
                       color: PALETTE.bg,
-                      backgroundColor: v.accent,
+                      backgroundColor: c.accent,
                       borderRadius: 3,
-                      letterSpacing: "0.1em",
                     }}
                   >
-                    {v.badge}
+                    {c.badge}
                   </span>
                 </div>
                 <div
                   style={{
-                    marginTop: 8,
+                    marginTop: 6,
                     fontFamily: FONT_MONO,
-                    fontSize: 20,
-                    lineHeight: 1.32,
+                    fontSize: 18,
                     color: PALETTE.textMuted,
+                    lineHeight: 1.25,
                   }}
                 >
-                  {v.spec}
+                  {c.label} {c.sub}
                 </div>
               </div>
-              <div style={{ flexShrink: 0 }}>
-                <F35VariantIcon variant={v.code} accent={v.accent} />
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
-      {/* Rodapé substituição */}
+      {/* Rodapé substituição (acima das legendas) */}
       <div
         style={{
-          marginTop: 28,
-          padding: "14px 18px",
+          marginTop: 6,
+          padding: "11px 16px",
           backgroundColor: "rgba(56,189,248,0.08)",
           border: `1px dashed ${PALETTE.cyanLine}`,
           borderRadius: 4,
           fontFamily: FONT_MONO,
-          fontSize: 20,
+          fontSize: 18,
           color: PALETTE.text,
           opacity: interpolate(footerIn, [0, 1], [0, 1]),
-          transform: `translateY(${interpolate(footerIn, [0, 1], [10, 0])}px)`,
         }}
       >
         <span style={{ color: PALETTE.cyan, fontWeight: 700 }}>SUBSTITUI: </span>

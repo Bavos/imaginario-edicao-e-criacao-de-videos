@@ -1,16 +1,15 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONT_DISPLAY, FONT_MONO, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FONT_DISPLAY, FONT_MONO, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
 import { SceneShell } from "./SceneShell";
-import { F35TopBlueprint } from "./SvgAssets";
+import { RADIAL_BLUEPRINT_MASK, ReticleOverlay } from "./SvgAssets";
 
 export const Scene6: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const silIn = spring({ frame, fps, config: SPRING_CLEAN });
-  const ctaIn = spring({ frame: frame - 26, fps, config: SPRING_CLEAN });
-  const rotZ = interpolate(frame, [0, 120], [-6, 6], {
+  const ctaIn = spring({ frame: frame - 22, fps, config: SPRING_CLEAN });
+  const zoomOut = interpolate(frame, [0, 120], [1.1, 0.98], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -22,30 +21,51 @@ export const Scene6: React.FC = () => {
       sectionLabel="BLUEPRINT // PRÓXIMO ALVO"
       globalFrameOffset={SCENES.scene6.from}
     >
-      {/* Silhueta completa em destaque */}
+      {/* Plano geral estável com 01-f35-hero e zoom-out suave */}
       <div
         style={{
+          position: "relative",
           width: "100%",
-          height: 410,
+          height: 460,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          marginTop: 8,
+          overflow: "hidden",
         }}
       >
+        <ReticleOverlay
+          size={390}
+          opacity={0.2}
+          rotation={interpolate(frame, [0, 120], [0, -24], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })}
+          style={{ position: "absolute" }}
+        />
+
         <div
           style={{
-            width: 440,
-            height: 380,
-            transform: `perspective(1200px) rotateX(22deg) rotateZ(${rotZ}deg) scale(${interpolate(
-              silIn,
-              [0, 1],
-              [0.88, 1]
-            )})`,
-            filter: "drop-shadow(0 0 26px rgba(56,189,248,0.34))",
+            width: 780,
+            height: 460,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transform: `perspective(1200px) rotateX(6deg) scale(${zoomOut})`,
+            maskImage: RADIAL_BLUEPRINT_MASK,
+            WebkitMaskImage: RADIAL_BLUEPRINT_MASK,
           }}
         >
-          <F35TopBlueprint progress={1} />
+          <Img
+            src={staticFile(IMAGES.hero)}
+            style={{
+              width: "100%",
+              height: "180%",
+              objectFit: "cover",
+              objectPosition: "50% 47%",
+              mixBlendMode: "screen",
+              filter: "contrast(1.16) brightness(1.06) saturate(1.14)",
+            }}
+          />
         </div>
       </div>
 
@@ -57,10 +77,9 @@ export const Scene6: React.FC = () => {
           fontSize: 18,
           letterSpacing: "0.08em",
           color: PALETTE.textMuted,
-          padding: "10px 14px",
+          padding: "12px 14px",
           borderTop: `1px solid ${PALETTE.grid}`,
           borderBottom: `1px solid ${PALETTE.grid}`,
-          opacity: interpolate(silIn, [0, 1], [0, 1]),
         }}
       >
         Lockheed Martin • Northrop Grumman • BAE Systems
@@ -69,8 +88,8 @@ export const Scene6: React.FC = () => {
       {/* CTA Central */}
       <div
         style={{
-          marginTop: 34,
-          padding: "32px 26px",
+          marginTop: 28,
+          padding: "30px 26px",
           backgroundColor: PALETTE.panelStrong,
           border: `2px solid ${PALETTE.cyan}`,
           borderRadius: 8,
@@ -83,7 +102,7 @@ export const Scene6: React.FC = () => {
         <div
           style={{
             fontFamily: FONT_DISPLAY,
-            fontSize: 50,
+            fontSize: 48,
             fontWeight: 700,
             color: PALETTE.text,
             lineHeight: 1.06,
@@ -99,7 +118,7 @@ export const Scene6: React.FC = () => {
 
         <div
           style={{
-            marginTop: 24,
+            marginTop: 22,
             display: "inline-flex",
             alignItems: "center",
             gap: 12,
@@ -108,7 +127,7 @@ export const Scene6: React.FC = () => {
             color: PALETTE.bgDeep,
             borderRadius: 6,
             fontFamily: FONT_MONO,
-            fontSize: 26,
+            fontSize: 25,
             fontWeight: 700,
             letterSpacing: "0.08em",
             transform: `scale(${pulse})`,

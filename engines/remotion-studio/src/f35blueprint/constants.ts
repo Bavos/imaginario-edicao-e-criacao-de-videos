@@ -61,6 +61,14 @@ export const SUM_FRAMES =
 
 export const AUDIO_FILE = `audio/${OUTPUT_NAME}.wav`;
 
+// Imagens reais blueprint 2.5D (espelhadas para assets/f35-blueprint-30s/ no CI)
+export const IMAGES = {
+  hero: "f35-blueprint-30s/01-f35-hero.png.jpeg",
+  variantes: "f35-blueprint-30s/02-f35-variantes.png.jpeg",
+  explodida: "f35-blueprint-30s/03-f35-explodida.png.jpeg",
+  motor: "f35-blueprint-30s/04-f135-motor.png.jpeg",
+} as const;
+
 export interface SfxCue {
   frame: number;
   file: string;
