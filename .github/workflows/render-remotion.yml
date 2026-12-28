@@ -109,6 +109,18 @@ jobs:
             ls -lh "${DST_DIR}/"
           fi
 
+      - name: Espelhar imagens isométricas (f35-iso-30s -> assets/)
+        run: |
+          SRC_DIR="engines/remotion-studio/public/assets/f35-iso-30s"
+          DST_DIR="assets/f35-iso-30s"
+          if [ -d "$SRC_DIR" ]; then
+            mkdir -p "$DST_DIR"
+            cp -v "${SRC_DIR}"/*.jpeg "${DST_DIR}/" 2>/dev/null || true
+            cp -v "${SRC_DIR}"/*.jpg "${DST_DIR}/" 2>/dev/null || true
+            cp -v "${SRC_DIR}"/*.png "${DST_DIR}/" 2>/dev/null || true
+            ls -lh "${DST_DIR}/"
+          fi
+
       - name: npm install
         working-directory: engines/remotion-studio
         run: npm install --no-audit --no-fund

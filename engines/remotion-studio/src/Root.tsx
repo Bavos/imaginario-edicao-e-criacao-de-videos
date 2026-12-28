@@ -100,6 +100,14 @@ import {
   TOTAL_FRAMES as F35_FRAMES,
   W as F35_W,
 } from "./f35blueprint/constants";
+import { F35IsoVideo } from "./f35iso/Video";
+import {
+  COMPOSITION_ID as F35_ISO_ID,
+  FPS as F35_ISO_FPS,
+  H as F35_ISO_H,
+  TOTAL_FRAMES as F35_ISO_FRAMES,
+  W as F35_ISO_W,
+} from "./f35iso/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -245,6 +253,14 @@ export const RemotionRoot: React.FC = () => {
         width={F35_W}
         height={F35_H}
         defaultProps={{ showSafeGuides: false }}
+      />
+      <Composition
+        id={F35_ISO_ID}
+        component={F35IsoVideo}
+        durationInFrames={F35_ISO_FRAMES}
+        fps={F35_ISO_FPS}
+        width={F35_ISO_W}
+        height={F35_ISO_H}
       />
     </>
   );

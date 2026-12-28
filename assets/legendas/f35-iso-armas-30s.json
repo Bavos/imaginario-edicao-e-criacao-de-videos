@@ -1,0 +1,877 @@
+{
+  "project": "f35-iso-armas-30s",
+  "audio": "assets/audio/f35-iso-armas-30s.wav",
+  "language": "pt",
+  "duration": 30.0,
+  "voice_end": 29.55,
+  "method": "síntese por cena (Gemini TTS Orus pt-BR) + peso silábico",
+  "text": "F-35 Lightning II: velocidade, furtividade e poder de fogo. Três versões: A convencional, B com pouso vertical e C para porta-aviões. O motor F135 chega a Mach 1,6 e suporta 9G, com radar AESA e visão 360 graus no capacete. No modo furtivo, esconde mísseis AMRAAM e bombas guiadas na barriga, mais o canhão de 25 milímetros. No Modo Fera, leva até oito toneladas nas asas: mísseis Sidewinder, cruzeiro ou 16 bombas. Furtivo ou armado ao limite. Qual caça vem agora?",
+  "segments": [
+    {
+      "id": 0,
+      "scene_id": "scene1_hero",
+      "start": 0.16,
+      "end": 3.82,
+      "text": "F-35 Lightning II: velocidade, furtividade e poder de fogo.",
+      "words": [
+        {
+          "word": "F-35",
+          "start": 0.16,
+          "end": 0.581
+        },
+        {
+          "word": "Lightning",
+          "start": 0.581,
+          "end": 0.992
+        },
+        {
+          "word": "II:",
+          "start": 0.992,
+          "end": 1.158
+        },
+        {
+          "word": "velocidade,",
+          "start": 1.158,
+          "end": 1.985
+        },
+        {
+          "word": "furtividade",
+          "start": 1.985,
+          "end": 2.828
+        },
+        {
+          "word": "e",
+          "start": 2.828,
+          "end": 2.977
+        },
+        {
+          "word": "poder",
+          "start": 2.977,
+          "end": 3.324
+        },
+        {
+          "word": "de",
+          "start": 3.324,
+          "end": 3.489
+        },
+        {
+          "word": "fogo.",
+          "start": 3.489,
+          "end": 3.82
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "scene_id": "scene2_variantes",
+      "start": 4.12,
+      "end": 8.82,
+      "text": "Três versões: A convencional, B com pouso vertical e C para porta-aviões.",
+      "words": [
+        {
+          "word": "Três",
+          "start": 4.12,
+          "end": 4.36
+        },
+        {
+          "word": "versões:",
+          "start": 4.36,
+          "end": 4.821
+        },
+        {
+          "word": "A",
+          "start": 4.821,
+          "end": 5.003
+        },
+        {
+          "word": "convencional,",
+          "start": 5.003,
+          "end": 5.886
+        },
+        {
+          "word": "B",
+          "start": 5.886,
+          "end": 6.068
+        },
+        {
+          "word": "com",
+          "start": 6.068,
+          "end": 6.288
+        },
+        {
+          "word": "pouso",
+          "start": 6.288,
+          "end": 6.71
+        },
+        {
+          "word": "vertical",
+          "start": 6.71,
+          "end": 7.353
+        },
+        {
+          "word": "e",
+          "start": 7.353,
+          "end": 7.535
+        },
+        {
+          "word": "C",
+          "start": 7.535,
+          "end": 7.716
+        },
+        {
+          "word": "para",
+          "start": 7.716,
+          "end": 8.119
+        },
+        {
+          "word": "porta-aviões.",
+          "start": 8.119,
+          "end": 8.82
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scene_id": "scene3_motor_sensores",
+      "start": 9.12,
+      "end": 14.82,
+      "text": "O motor F135 chega a Mach 1,6 e suporta 9G, com radar AESA e visão 360 graus no capacete.",
+      "words": [
+        {
+          "word": "O",
+          "start": 9.12,
+          "end": 9.26
+        },
+        {
+          "word": "motor",
+          "start": 9.26,
+          "end": 9.583
+        },
+        {
+          "word": "F135",
+          "start": 9.583,
+          "end": 10.166
+        },
+        {
+          "word": "chega",
+          "start": 10.166,
+          "end": 10.49
+        },
+        {
+          "word": "a",
+          "start": 10.49,
+          "end": 10.63
+        },
+        {
+          "word": "Mach",
+          "start": 10.63,
+          "end": 10.814
+        },
+        {
+          "word": "1,6",
+          "start": 10.814,
+          "end": 11.193
+        },
+        {
+          "word": "e",
+          "start": 11.193,
+          "end": 11.332
+        },
+        {
+          "word": "suporta",
+          "start": 11.332,
+          "end": 11.811
+        },
+        {
+          "word": "9G,",
+          "start": 11.811,
+          "end": 12.015
+        },
+        {
+          "word": "com",
+          "start": 12.015,
+          "end": 12.184
+        },
+        {
+          "word": "radar",
+          "start": 12.184,
+          "end": 12.508
+        },
+        {
+          "word": "AESA",
+          "start": 12.508,
+          "end": 12.817
+        },
+        {
+          "word": "e",
+          "start": 12.817,
+          "end": 12.957
+        },
+        {
+          "word": "visão",
+          "start": 12.957,
+          "end": 13.28
+        },
+        {
+          "word": "360",
+          "start": 13.28,
+          "end": 13.848
+        },
+        {
+          "word": "graus",
+          "start": 13.848,
+          "end": 14.048
+        },
+        {
+          "word": "no",
+          "start": 14.048,
+          "end": 14.202
+        },
+        {
+          "word": "capacete.",
+          "start": 14.202,
+          "end": 14.82
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scene_id": "scene4_furtivo",
+      "start": 15.12,
+      "end": 20.82,
+      "text": "No modo furtivo, esconde mísseis AMRAAM e bombas guiadas na barriga, mais o canhão de 25 milímetros.",
+      "words": [
+        {
+          "word": "No",
+          "start": 15.12,
+          "end": 15.282
+        },
+        {
+          "word": "modo",
+          "start": 15.282,
+          "end": 15.607
+        },
+        {
+          "word": "furtivo,",
+          "start": 15.607,
+          "end": 16.11
+        },
+        {
+          "word": "esconde",
+          "start": 16.11,
+          "end": 16.613
+        },
+        {
+          "word": "mísseis",
+          "start": 16.613,
+          "end": 16.985
+        },
+        {
+          "word": "AMRAAM",
+          "start": 16.985,
+          "end": 17.341
+        },
+        {
+          "word": "e",
+          "start": 17.341,
+          "end": 17.488
+        },
+        {
+          "word": "bombas",
+          "start": 17.488,
+          "end": 17.844
+        },
+        {
+          "word": "guiadas",
+          "start": 17.844,
+          "end": 18.216
+        },
+        {
+          "word": "na",
+          "start": 18.216,
+          "end": 18.379
+        },
+        {
+          "word": "barriga,",
+          "start": 18.379,
+          "end": 18.882
+        },
+        {
+          "word": "mais",
+          "start": 18.882,
+          "end": 19.075
+        },
+        {
+          "word": "o",
+          "start": 19.075,
+          "end": 19.222
+        },
+        {
+          "word": "canhão",
+          "start": 19.222,
+          "end": 19.578
+        },
+        {
+          "word": "de",
+          "start": 19.578,
+          "end": 19.741
+        },
+        {
+          "word": "25",
+          "start": 19.741,
+          "end": 20.139
+        },
+        {
+          "word": "milímetros.",
+          "start": 20.139,
+          "end": 20.82
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scene_id": "scene5_fera",
+      "start": 21.12,
+      "end": 26.32,
+      "text": "No Modo Fera, leva até oito toneladas nas asas: mísseis Sidewinder, cruzeiro ou 16 bombas.",
+      "words": [
+        {
+          "word": "No",
+          "start": 21.12,
+          "end": 21.276
+        },
+        {
+          "word": "Modo",
+          "start": 21.276,
+          "end": 21.587
+        },
+        {
+          "word": "Fera,",
+          "start": 21.587,
+          "end": 21.898
+        },
+        {
+          "word": "leva",
+          "start": 21.898,
+          "end": 22.209
+        },
+        {
+          "word": "até",
+          "start": 22.209,
+          "end": 22.505
+        },
+        {
+          "word": "oito",
+          "start": 22.505,
+          "end": 22.817
+        },
+        {
+          "word": "toneladas",
+          "start": 22.817,
+          "end": 23.454
+        },
+        {
+          "word": "nas",
+          "start": 23.454,
+          "end": 23.625
+        },
+        {
+          "word": "asas:",
+          "start": 23.625,
+          "end": 23.936
+        },
+        {
+          "word": "mísseis",
+          "start": 23.936,
+          "end": 24.292
+        },
+        {
+          "word": "Sidewinder,",
+          "start": 24.292,
+          "end": 24.945
+        },
+        {
+          "word": "cruzeiro",
+          "start": 24.945,
+          "end": 25.442
+        },
+        {
+          "word": "ou",
+          "start": 25.442,
+          "end": 25.597
+        },
+        {
+          "word": "16",
+          "start": 25.597,
+          "end": 25.979
+        },
+        {
+          "word": "bombas.",
+          "start": 25.979,
+          "end": 26.32
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scene_id": "scene6_cta",
+      "start": 26.62,
+      "end": 29.55,
+      "text": "Furtivo ou armado ao limite. Qual caça vem agora?",
+      "words": [
+        {
+          "word": "Furtivo",
+          "start": 26.62,
+          "end": 27.116
+        },
+        {
+          "word": "ou",
+          "start": 27.116,
+          "end": 27.276
+        },
+        {
+          "word": "armado",
+          "start": 27.276,
+          "end": 27.757
+        },
+        {
+          "word": "ao",
+          "start": 27.757,
+          "end": 27.917
+        },
+        {
+          "word": "limite.",
+          "start": 27.917,
+          "end": 28.398
+        },
+        {
+          "word": "Qual",
+          "start": 28.398,
+          "end": 28.589
+        },
+        {
+          "word": "caça",
+          "start": 28.589,
+          "end": 28.909
+        },
+        {
+          "word": "vem",
+          "start": 28.909,
+          "end": 29.085
+        },
+        {
+          "word": "agora?",
+          "start": 29.085,
+          "end": 29.55
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "F-35",
+      "start": 0.16,
+      "end": 0.581
+    },
+    {
+      "word": "Lightning",
+      "start": 0.581,
+      "end": 0.992
+    },
+    {
+      "word": "II:",
+      "start": 0.992,
+      "end": 1.158
+    },
+    {
+      "word": "velocidade,",
+      "start": 1.158,
+      "end": 1.985
+    },
+    {
+      "word": "furtividade",
+      "start": 1.985,
+      "end": 2.828
+    },
+    {
+      "word": "e",
+      "start": 2.828,
+      "end": 2.977
+    },
+    {
+      "word": "poder",
+      "start": 2.977,
+      "end": 3.324
+    },
+    {
+      "word": "de",
+      "start": 3.324,
+      "end": 3.489
+    },
+    {
+      "word": "fogo.",
+      "start": 3.489,
+      "end": 3.82
+    },
+    {
+      "word": "Três",
+      "start": 4.12,
+      "end": 4.36
+    },
+    {
+      "word": "versões:",
+      "start": 4.36,
+      "end": 4.821
+    },
+    {
+      "word": "A",
+      "start": 4.821,
+      "end": 5.003
+    },
+    {
+      "word": "convencional,",
+      "start": 5.003,
+      "end": 5.886
+    },
+    {
+      "word": "B",
+      "start": 5.886,
+      "end": 6.068
+    },
+    {
+      "word": "com",
+      "start": 6.068,
+      "end": 6.288
+    },
+    {
+      "word": "pouso",
+      "start": 6.288,
+      "end": 6.71
+    },
+    {
+      "word": "vertical",
+      "start": 6.71,
+      "end": 7.353
+    },
+    {
+      "word": "e",
+      "start": 7.353,
+      "end": 7.535
+    },
+    {
+      "word": "C",
+      "start": 7.535,
+      "end": 7.716
+    },
+    {
+      "word": "para",
+      "start": 7.716,
+      "end": 8.119
+    },
+    {
+      "word": "porta-aviões.",
+      "start": 8.119,
+      "end": 8.82
+    },
+    {
+      "word": "O",
+      "start": 9.12,
+      "end": 9.26
+    },
+    {
+      "word": "motor",
+      "start": 9.26,
+      "end": 9.583
+    },
+    {
+      "word": "F135",
+      "start": 9.583,
+      "end": 10.166
+    },
+    {
+      "word": "chega",
+      "start": 10.166,
+      "end": 10.49
+    },
+    {
+      "word": "a",
+      "start": 10.49,
+      "end": 10.63
+    },
+    {
+      "word": "Mach",
+      "start": 10.63,
+      "end": 10.814
+    },
+    {
+      "word": "1,6",
+      "start": 10.814,
+      "end": 11.193
+    },
+    {
+      "word": "e",
+      "start": 11.193,
+      "end": 11.332
+    },
+    {
+      "word": "suporta",
+      "start": 11.332,
+      "end": 11.811
+    },
+    {
+      "word": "9G,",
+      "start": 11.811,
+      "end": 12.015
+    },
+    {
+      "word": "com",
+      "start": 12.015,
+      "end": 12.184
+    },
+    {
+      "word": "radar",
+      "start": 12.184,
+      "end": 12.508
+    },
+    {
+      "word": "AESA",
+      "start": 12.508,
+      "end": 12.817
+    },
+    {
+      "word": "e",
+      "start": 12.817,
+      "end": 12.957
+    },
+    {
+      "word": "visão",
+      "start": 12.957,
+      "end": 13.28
+    },
+    {
+      "word": "360",
+      "start": 13.28,
+      "end": 13.848
+    },
+    {
+      "word": "graus",
+      "start": 13.848,
+      "end": 14.048
+    },
+    {
+      "word": "no",
+      "start": 14.048,
+      "end": 14.202
+    },
+    {
+      "word": "capacete.",
+      "start": 14.202,
+      "end": 14.82
+    },
+    {
+      "word": "No",
+      "start": 15.12,
+      "end": 15.282
+    },
+    {
+      "word": "modo",
+      "start": 15.282,
+      "end": 15.607
+    },
+    {
+      "word": "furtivo,",
+      "start": 15.607,
+      "end": 16.11
+    },
+    {
+      "word": "esconde",
+      "start": 16.11,
+      "end": 16.613
+    },
+    {
+      "word": "mísseis",
+      "start": 16.613,
+      "end": 16.985
+    },
+    {
+      "word": "AMRAAM",
+      "start": 16.985,
+      "end": 17.341
+    },
+    {
+      "word": "e",
+      "start": 17.341,
+      "end": 17.488
+    },
+    {
+      "word": "bombas",
+      "start": 17.488,
+      "end": 17.844
+    },
+    {
+      "word": "guiadas",
+      "start": 17.844,
+      "end": 18.216
+    },
+    {
+      "word": "na",
+      "start": 18.216,
+      "end": 18.379
+    },
+    {
+      "word": "barriga,",
+      "start": 18.379,
+      "end": 18.882
+    },
+    {
+      "word": "mais",
+      "start": 18.882,
+      "end": 19.075
+    },
+    {
+      "word": "o",
+      "start": 19.075,
+      "end": 19.222
+    },
+    {
+      "word": "canhão",
+      "start": 19.222,
+      "end": 19.578
+    },
+    {
+      "word": "de",
+      "start": 19.578,
+      "end": 19.741
+    },
+    {
+      "word": "25",
+      "start": 19.741,
+      "end": 20.139
+    },
+    {
+      "word": "milímetros.",
+      "start": 20.139,
+      "end": 20.82
+    },
+    {
+      "word": "No",
+      "start": 21.12,
+      "end": 21.276
+    },
+    {
+      "word": "Modo",
+      "start": 21.276,
+      "end": 21.587
+    },
+    {
+      "word": "Fera,",
+      "start": 21.587,
+      "end": 21.898
+    },
+    {
+      "word": "leva",
+      "start": 21.898,
+      "end": 22.209
+    },
+    {
+      "word": "até",
+      "start": 22.209,
+      "end": 22.505
+    },
+    {
+      "word": "oito",
+      "start": 22.505,
+      "end": 22.817
+    },
+    {
+      "word": "toneladas",
+      "start": 22.817,
+      "end": 23.454
+    },
+    {
+      "word": "nas",
+      "start": 23.454,
+      "end": 23.625
+    },
+    {
+      "word": "asas:",
+      "start": 23.625,
+      "end": 23.936
+    },
+    {
+      "word": "mísseis",
+      "start": 23.936,
+      "end": 24.292
+    },
+    {
+      "word": "Sidewinder,",
+      "start": 24.292,
+      "end": 24.945
+    },
+    {
+      "word": "cruzeiro",
+      "start": 24.945,
+      "end": 25.442
+    },
+    {
+      "word": "ou",
+      "start": 25.442,
+      "end": 25.597
+    },
+    {
+      "word": "16",
+      "start": 25.597,
+      "end": 25.979
+    },
+    {
+      "word": "bombas.",
+      "start": 25.979,
+      "end": 26.32
+    },
+    {
+      "word": "Furtivo",
+      "start": 26.62,
+      "end": 27.116
+    },
+    {
+      "word": "ou",
+      "start": 27.116,
+      "end": 27.276
+    },
+    {
+      "word": "armado",
+      "start": 27.276,
+      "end": 27.757
+    },
+    {
+      "word": "ao",
+      "start": 27.757,
+      "end": 27.917
+    },
+    {
+      "word": "limite.",
+      "start": 27.917,
+      "end": 28.398
+    },
+    {
+      "word": "Qual",
+      "start": 28.398,
+      "end": 28.589
+    },
+    {
+      "word": "caça",
+      "start": 28.589,
+      "end": 28.909
+    },
+    {
+      "word": "vem",
+      "start": 28.909,
+      "end": 29.085
+    },
+    {
+      "word": "agora?",
+      "start": 29.085,
+      "end": 29.55
+    }
+  ]
+}
