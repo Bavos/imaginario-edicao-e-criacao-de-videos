@@ -62,7 +62,7 @@ Conforme a matriz de propriedade de escrita definida em `.agent/rules/swarm-prot
 ### 4.1 Entradas obrigatórias
 - Solicitação inicial do usuário acionando `/video`;
 - `referencia-de-estilo/estilo.md` (tokens ativos do estúdio — padrão `quadro_branco`, voz padrão `pt-BR-AntonioNeural` / `pt-BR-FranciscaNeural`, `volume_sfx_db: -16`, `max_palavras_por_bloco: 5`);
-- `referencia-de-estilo/catalogo-estilos.md` (os **30 presets visuais profissionais** divididos em 5 categorias: Explicativo & Técnico, Arte & Ilustração, Tech/UI & Futurista, Viral/Cinema & Editorial e Narrativo & Séries);
+- `referencia-de-estilo/catalogo-estilos.md` (os **33 presets visuais nativos** divididos em 6 categorias — incluindo os 3 novos com skills dedicadas: `estilo-canvas-fluxograma`, `estilo-editorial-consultoria` e `estilo-voxel-3d` — mais os **6 subestilos do Modo Híbrido (Arte IA + Câmera Remotion)**);
 - Inventário real de skills instaladas (globais e locais);
 - Nas fases subsequentes: `roteiro.md` (Passo 2), resumo de artefatos de `@audio-sync` (Passo 3), status técnico de `@dev-motion` (Passo 4), URL de preview e auditoria de `@qa-render` (Passo 5) e relatório `ffprobe` de `@qa-render` (Passo 6).
 
@@ -200,18 +200,22 @@ Todo campo abaixo é obrigatório. Nenhum agente posterior pode iniciar sem um `
         - **Validação automática de Safe Zone:**
           - **TikTok / Reels / YouTube Shorts (`9:16`):** aplicar `topo_pct: 15`, `base_pct: 22`, `direita_pct: 12`, `esquerda_pct: 5`;
           - **YouTube / LinkedIn (`16:9`):** aplicar title-safe `5%` em todas as bordas (`topo_pct: 5`, `base_pct: 5`, `esquerda_pct: 5`, `direita_pct: 5`).
-     4. **Estilo visual:** deseja manter o padrão ativo em `referencia-de-estilo/estilo.md` (`quadro_branco`) ou escolher um dos **30 presets** de `referencia-de-estilo/catalogo-estilos.md` (Categorias: *Explicativo & Técnico*, *Arte & Ilustração*, *Tech, UI & Futurista*, *Viral, Cinema & Editorial* ou *Narrativo & Séries*)?
+     4. **Estilo visual:** deseja manter o padrão ativo em `referencia-de-estilo/estilo.md` (`quadro_branco`) ou escolher um dos **33 presets nativos** (incluindo `canvas_fluxograma`, `editorial_consultoria` e `voxel_3d`) ou dos **6 subestilos do Modo Híbrido** de `referencia-de-estilo/catalogo-estilos.md`?
      5. **Narração:** gerar voz via **`edge-tts`** (padrão `pt-BR-AntonioNeural` masculina ou `pt-BR-FranciscaNeural` feminina, podendo ajustar taxa/tom) ou utilizar um **áudio próprio** já gravado (informando o caminho do arquivo)?
      6. **Personalização:** deseja manter os padrões do estilo escolhido ou ajustar **cores**, **letras (fontes)** e **ritmo** (velocidade, frequência de cortes, `chicote_rapido` vs `camera_continua`)?
      7. **Aprovação de roteiro:** confirma que deseja revisar o roteiro e a tabela de storyboard antes de sintetizarmos o áudio e gerarmos o código?
-     8. **Modo de produção *(opcional)*:** prefere **Modo Código Puro (Remotion/HyperFrames)** ou **Modo Híbrido (Google Flow + Remotion/FFmpeg)** (usando a skill `.agent/skills/model-engine/SKILL.md` para prompts ópticos e *source footage*)?
+     8. **Modo de produção *(opcional)*:** prefere **Modo Código Puro (Remotion 2D/3D ou HyperFrames)** ou **Modo Híbrido (Arte IA / Google Flow + Câmera Remotion/FFmpeg)** (usando `.agent/skills/model-engine/SKILL.md` ou os 6 subestilos híbridos do catálogo)?
 3. **Validação de gancho (3s) e recomendação explícita do motor:**
    - Valide se `gancho_3s` está claro, direto e capaz de prender atenção antes dos 3 segundos iniciais.
    - Com base nas respostas, recomende o motor adequado explicando brevemente o motivo:
-     - **Remotion (`engines/remotion-studio/`):** recomendar para **`16:9`**, vídeos explicativos complexos, gráficos/visualização de dados, componentes React ricos e cenas longas;
+     - **Remotion (`engines/remotion-studio/`):** recomendar para **`16:9`**, vídeos explicativos complexos, gráficos/visualização de dados, componentes React ricos, cenas 3D (`@remotion/three`) e Modo Híbrido (Arte IA + câmera Remotion);
      - **HyperFrames (`engines/hyperframes-studio/`):** recomendar para **`9:16`**, Reels, Shorts, TikTok e vídeos curtos/dinâmicos de alto ritmo e tipografia cinética.
    - Confirme explicitamente com o usuário o motor escolhido antes de gravar `briefing.json`.
-   - Caso o usuário escolha o **Modo Híbrido (Google Flow + Remotion/FFmpeg)**, inclua `.agent/skills/model-engine/SKILL.md` em `skills_selecionadas` para orientar o `@roteirista` (prompts EN + PT-BR), o `@audio-sync` (fallback `.wav` Gemini TTS se necessário) e o `@dev-motion` (tratamento como *source footage*).
+   - **Detecção automática de skills de estilo e Modo Híbrido:** quando o usuário citar no `/video` um dos estilos abaixo, adicione automaticamente a skill correspondente em `skills_selecionadas`:
+     - `canvas_fluxograma` / Miro / n8n → `.agent/skills/estilo-canvas-fluxograma/SKILL.md` (motor Remotion);
+     - `editorial_consultoria` / Diagrama Radial / consultoria → `.agent/skills/estilo-editorial-consultoria/SKILL.md` (motor Remotion);
+     - `voxel_3d` / Diorama Isométrico 3D → `.agent/skills/estilo-voxel-3d/SKILL.md` (motor Remotion com `@remotion/three`, compatível com `--gl=swangle`);
+     - **Modo Híbrido** (`hibrido_hq_motion_comic`, `hibrido_3d_clay`, `hibrido_anime_urbano`, `hibrido_livro_infantil`, `hibrido_risografia`, `hibrido_flat_cozy_lofi` ou Google Flow) → `.agent/skills/model-engine/SKILL.md` + seção Modo Híbrido de `catalogo-estilos.md`.
 4. **Mapeamento e declaração explícita de skills instaladas:**
    - **Antes** de gravar `briefing.json`, mapeie explicitamente e liste ao usuário quais skills instaladas (globais + `.agent/skills/` + `.agents/skills/`) serão usadas em cada fase (`diretor`, `roteirista`, `audio_sync`, `dev_motion`, `qa_render`), registrando tudo em `skills_selecionadas` no `briefing.json`.
 5. **Verificação de sobrescrita e gravação:**

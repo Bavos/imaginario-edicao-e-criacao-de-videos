@@ -1,6 +1,6 @@
-# Catálogo Técnico de Estilos Visuais (30 Presets) — `meu-estudio`
+# Catálogo Técnico de Estilos Visuais (33 Presets + Modo Híbrido) — `meu-estudio`
 
-Referência completa de implementação em código (**Remotion** e **HyperFrames**) para os **30 presets visuais profissionais** suportados pelo estúdio, organizados em **5 categorias**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec` e `random(seed)`), **Técnica em Código (CSS/SVG/Canvas/Filter)** e **Melhor uso**.
+Referência completa de implementação em código (**Remotion 2D**, **Remotion 3D com `@remotion/three`** e **HyperFrames**) para os **33 presets visuais nativos** suportados pelo estúdio, além da seção dedicada aos **6 subestilos do Modo Híbrido (Arte IA + Câmera Remotion)**. Cada entrada especifica **Paleta (Hex)**, **Tipografia**, **Física/Movimento** (100% determinística via `frame`/`timeSec`, `spring`, `interpolate` com `clamp` e `noise2D` — zero `Math.random()`), **Técnica em Código (CSS/SVG/Canvas/Three.js)** e **Melhor uso**.
 
 ---
 
@@ -552,3 +552,70 @@ Referência completa de implementação em código (**Remotion** e **HyperFrames
 - **Técnica em Código (CSS/SVG/Canvas/Filter)**:
   - Layout dividido equilibrado (`40%` avatar reutilizado de `assets/biblioteca/personagens/` com *Reference Lock* + `60%` palco dinâmico de gráficos, ícones e bullets dentro das *safe zones*), profundidade por `drop-shadow` suave e destaque claro da palavra ativa na legenda.
 - **Melhor uso**: Canais educativos recorrentes, tutoriais de tecnologia/IA, resumos semanais, LinkedIn, YouTube (`16:9`) e séries com identidade visual fixa.
+
+---
+
+## Categoria F — Arquitetura, Consultoria & 3D Nativo (3 novos estilos com Skills dedicadas)
+
+### 31. Canvas / Fluxograma Animado (Estilo Miro / n8n)
+- **Identificador (`estilo_base`)**: `canvas_fluxograma`
+- **Skill dedicada**: `.agent/skills/estilo-canvas-fluxograma/SKILL.md`
+- **Paleta (Hex)**:
+  - Fundo Light Mode: `#F8FAFC` com dot-grid `#CBD5E1` (ou Dark Mode `#0F172A` com pontos `#1E293B`)
+  - Cards: `#FFFFFF` / `#1E293B` com borda suave `#E2E8F0` / `#334155`
+  - Destaques: `#2563EB` (azul ativo), `#7C3AED` (roxo IA/agentes), `#10B981` (verde status OK) e `#F59E0B` (laranja alerta)
+- **Tipografia**:
+  - Título / nós: `"Plus Jakarta Sans"` ou `"Inter"` (700/800)
+  - Contadores / pílula de progresso: `"JetBrains Mono"` (`tabular-nums`)
+- **Física/Movimento**:
+  - `CanvasCamera` abre na visão geral do fluxograma e realiza *zoom-in* cirúrgico em cada nó ativo com `spring({ damping: 24, stiffness: 120 })`.
+  - `AnimatedConnector` desenha setas curvas Bézier com `strokeDashoffset` + pulso determinístico de pacote de dados viajando pelo fio.
+- **Componentes obrigatórios**: `CanvasCamera`, `WorkflowNodeCard`, `AnimatedConnector` e `TopProgressPill` (abaixo da safe zone de 15%).
+- **Melhor uso**: Explicar automações, arquiteturas de agentes de IA (incluindo o próprio Swarm), fluxos de trabalho, funis e bastidores técnicos.
+
+---
+
+### 32. Editorial Consultoria / Diagrama Radial
+- **Identificador (`estilo_base`)**: `editorial_consultoria`
+- **Skill dedicada**: `.agent/skills/estilo-editorial-consultoria/SKILL.md`
+- **Paleta (Hex)**:
+  - Fundo: `#FAFAF9` (branco editorial quente com alto *white space*)
+  - Texto principal: `#111111` (preto carvão)
+  - Anel interno: `#0A0A0A`
+  - Fatias externas: `#E5E7EB` (inativas) e `#111111` ou cor da marca (fatia ativa), separadas por divisórias brancas `#FFFFFF`
+- **Tipografia**:
+  - `EditorialHeader`: serifada clássica (`"Playfair Display"` / `"Georgia"`) + subtítulo em itálico fino
+  - Rótulos e `FocusCallout`: `"Inter"` (500–700)
+- **Física/Movimento**:
+  - Elegante e contido: `spring({ damping: 200 })` para entradas suaves, acendimento de fatias com leve expansão (`scale: 1.04`) ou rotação contínua sincronizada aos timestamps da narração.
+- **Componentes obrigatórios**: `RadialFrameworkChart` (núcleo + anel intermediário + anel externo), `EditorialHeader` e `FocusCallout`.
+- **Melhor uso**: Vídeos B2B, estratégia empresarial, análises executivas, frameworks de IA para negócios e apresentações de autoridade.
+
+---
+
+### 33. Voxel / Diorama Isométrico 3D (`@remotion/three`)
+- **Identificador (`estilo_base`)**: `voxel_3d`
+- **Skill dedicada**: `.agent/skills/estilo-voxel-3d/SKILL.md`
+- **Motor**: Remotion 3D (`@remotion/three` + `three`, compatível com `--gl=swangle` no GitHub Actions)
+- **Paleta & Iluminação**:
+  - Tons vibrantes e aconchegantes (estética diorama/Minecraft polido) com `ambientLight`, `hemisphereLight` e `directionalLight` suave para sombras limpas e leitura isométrica nítida.
+- **Física/Movimento**:
+  - `<ThreeCanvas>` 100% guiado por `useCurrentFrame()` (proibido `useFrame()`): `VoxelGridBuilder` constrói blocos (`BoxGeometry` / `InstancedMesh`) a partir de matriz 3D determinística com queda elástica (`spring` com *stagger* por camada), enquanto `IsometricCameraRig` realiza órbita lenta e determinística.
+- **Componentes obrigatórios**: `VoxelGridBuilder` (com `InstancedMesh` para performance no CI), `IsometricCameraRig` e `PixelHudOverlay` opcional (contador de blocos, barra de `ENERGIA`, `FASE 1 / 2`).
+- **Melhor uso**: Construção passo a passo de conceitos, gamificação, métricas em blocos, arquitetura de sistemas e storytelling visual 3D diferenciado.
+
+---
+
+## Modo Híbrido — Arte IA + Câmera Remotion (6 Subestilos)
+
+No **Modo Híbrido**, as ilustrações, páginas ou quadros-chave são gerados externamente por IA (ou importados de PDF/PNG) e salvos em `engines/remotion-studio/public/assets/<projeto>/` (espelhados em `assets/<projeto>/` conforme `publicDir` no `remotion.config.ts`). O **Remotion** anima a arte com `<Img src={staticFile(...)} />`, movimentos cinematográficos determinísticos (*Ken Burns*, *pan/zoom* por quadrinho, micro-shake via `noise2D`), SFX e legendas curtas acima da safe zone inferior (`22%`).
+
+| Subestilo Híbrido | Identificador | Características Visuais & Câmera | Uso Ideal |
+| :--- | :--- | :--- | :--- |
+| **HQ / Pop Art (Motion Comic)** *(já validado)* | `hibrido_hq_motion_comic` | Páginas ilustradas de gibi com *zoom-in* dramático na capa e passeio de câmera 2×2 (`scale ~1.85`) sincronizado quadrinho a quadrinho. | Mitologia, narrativas épicas, biografias rápidas e storytelling em capítulos. |
+| **3D Clay / Boneco Estilizado** | `hibrido_3d_clay` | Personagens em massinha/argila 3D com iluminação de estúdio, *push-in* suave nas expressões e cortes rítmicos de humor. | Personagens carismáticos, humor, explicações leves e bastidores criativos. |
+| **Anime / Ilustração Urbana Dramática** | `hibrido_anime_urbano` | Quadros em alto contraste com iluminação cinematográfica, *pan* diagonal rápido, flash de impacto e micro-shake determinístico. | Ação, mitologia moderna, cultura pop e ganchos virais de alta energia. |
+| **Lápis de Cor / Livro Infantil** | `hibrido_livro_infantil` | Ilustrações artesanais em textura de papel e lápis de cor com *Ken Burns* lento, transições suaves e legendas acolhedoras. | Fábulas, histórias afetivas, conteúdo infantil e storytelling educativo. |
+| **Risografia / Textura Retrô Granulada** | `hibrido_risografia` | Camadas de cor chapada com leve desalinhamento de impressão, grão retrô e cortes editoriais secos. | Design gráfico moderno, cultura, tendências e ensaios visuais. |
+| **Flat 2D Cozy / Lo-Fi** | `hibrido_flat_cozy_lofi` | Pode operar em modo híbrido (cenários ilustrados) ou SVG puro; paleta quente aconchegante, *pan* contemplativo e ritmo calmo. | Vídeos calmos, reflexivos, produtividade, hábitos e narrações intimistas. |
+

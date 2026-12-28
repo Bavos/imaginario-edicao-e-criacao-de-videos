@@ -92,8 +92,10 @@ Inspecione o código gerado em `engines/<motor>/` (somente leitura, via `rg`/AST
 3. **Checklist 3 — Sincronia Áudio × Total de Frames × Legendas:**
    - Conferir matematicamente que `durationInFrames / fps` (Remotion) ou `window.__timelines["main"].duration()` (HyperFrames) coincide com a duração real do áudio medida via `ffprobe` e `duration` de `assets/legendas/<projeto>.json`, sem truncar a palavra final.
    - Verificar consumo de `segments[].words[]` em blocos de **2 a 4 palavras**, destaque exato em `[word.start, word.end]` e presença de todos os eventos de `assets/sfx/<projeto>-sfx.json` (`volume_sfx_db: -16`).
-4. **Checklist 4 — Conformidade com `estilo.md`, `catalogo-estilos.md` e `briefing.json`:**
-   - Confirmar fidelidade integral à paleta, tipografia, preset escolhido entre os **30 estilos**, física `spring`, ritmo (`pattern interrupts` a cada 4–6s) e preservação intacta de composições antigas e arquivos base.
+4. **Checklist 4 — Conformidade com `estilo.md`, `catalogo-estilos.md`, Skills de Estilo e `briefing.json`:**
+   - Confirmar fidelidade integral à paleta, tipografia, preset escolhido entre os **33 estilos nativos** (ou **6 subestilos do Modo Híbrido**), física `spring`, ritmo (`pattern interrupts` a cada 4–6s) e preservação intacta de composições antigas e arquivos base.
+   - Para `estilo-canvas-fluxograma`, `estilo-editorial-consultoria` e `estilo-voxel-3d`, validar a presença dos componentes obrigatórios da respectiva skill (e no 3D: `<ThreeCanvas>`, zero `useFrame()`, `InstancedMesh` quando houver muitos blocos e compatibilidade `--gl=swangle`).
+   - Para o **Modo Híbrido**, confirmar que todas as artes referenciadas por `staticFile(...)` existem sob o `publicDir` configurado (`../../assets`) e que legendas discretas não cobrem a arte principal.
 
 #### 5.3 Gate de Aprovação da Auditoria
 - **SE REPROVADO (1 ou mais defeitos encontrados):**
