@@ -85,6 +85,13 @@ import {
   TOTAL_FRAMES as LIGHT_FRAMES,
   W as LIGHT_W,
 } from "./mapalight/tokens";
+import { IamazingComercial60sVideo } from "./iamazing60s/IamazingComercial60sVideo";
+import {
+  FPS as IAMAZING60_FPS,
+  H as IAMAZING60_H,
+  TOTAL_FRAMES as IAMAZING60_FRAMES,
+  W as IAMAZING60_W,
+} from "./iamazing60s/tokens";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -213,6 +220,14 @@ export const RemotionRoot: React.FC = () => {
         fps={LIGHT_FPS}
         width={LIGHT_W}
         height={LIGHT_H}
+      />
+      <Composition
+        id="IamazingComercialJovem60s"
+        component={IamazingComercial60sVideo}
+        durationInFrames={IAMAZING60_FRAMES}
+        fps={IAMAZING60_FPS}
+        width={IAMAZING60_W}
+        height={IAMAZING60_H}
       />
     </>
   );

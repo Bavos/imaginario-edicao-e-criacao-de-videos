@@ -1,0 +1,1549 @@
+{
+  "project": "iamazing-comercial-jovem-60s",
+  "audio": "assets/audio/iamazing-comercial-jovem-60s.wav",
+  "playback_rate": 1.04,
+  "language": "pt",
+  "duration": 58.86,
+  "method": "alinhamento por envelope de energia WAV + peso silábico (Gemini TTS Aoede pt-BR, playbackRate 1.04)",
+  "text": "Esqueça aulas chatas e teoria sem fim. Bem-vindo à Iamazing School: menos teoria, mais prática e resultados reais. Aqui as turmas presenciais são pequenas, o acompanhamento é de perto e você coloca a mão na massa desde a primeira aula. Cada aula se adapta ao que você precisa. Quer dominar ChatGPT, Gemini e Claude nos estudos e no trabalho? Você aprende criando projetos reais. Quer tirar uma ideia do papel com Vibe Coding ou produzir audiovisual com IA? Você sai da tentativa e erro e ganha autonomia de verdade. Quer automatizar tarefas e criar seus próprios agentes de IA? Aqui você domina engenharia de prompt, Skills e ferramentas conectadas na prática. Um ambiente acolhedor, professores do seu lado em cada etapa e uma comunidade ativa que impulsiona o seu futuro. Inteligência artificial para a vida real. Iamazing School! Novas turmas abertas — envie um Direct agora para mais informações.",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.13,
+      "end": 7.27,
+      "text": "Esqueça aulas chatas e teoria sem fim. Bem-vindo à Iamazing School: menos teoria, mais prática e resultados reais.",
+      "words": [
+        {
+          "word": "Esqueça",
+          "start": 0.13,
+          "end": 0.71
+        },
+        {
+          "word": "aulas",
+          "start": 0.71,
+          "end": 1.04
+        },
+        {
+          "word": "chatas",
+          "start": 1.04,
+          "end": 1.33
+        },
+        {
+          "word": "e",
+          "start": 1.33,
+          "end": 1.42
+        },
+        {
+          "word": "teoria",
+          "start": 1.42,
+          "end": 2.04
+        },
+        {
+          "word": "sem",
+          "start": 2.04,
+          "end": 2.19
+        },
+        {
+          "word": "fim.",
+          "start": 2.19,
+          "end": 2.37
+        },
+        {
+          "word": "Bem-vindo",
+          "start": 2.37,
+          "end": 3.23
+        },
+        {
+          "word": "à",
+          "start": 3.23,
+          "end": 3.37
+        },
+        {
+          "word": "Iamazing",
+          "start": 3.37,
+          "end": 3.85
+        },
+        {
+          "word": "School:",
+          "start": 3.85,
+          "end": 4.13
+        },
+        {
+          "word": "menos",
+          "start": 4.13,
+          "end": 4.42
+        },
+        {
+          "word": "teoria,",
+          "start": 4.42,
+          "end": 5.25
+        },
+        {
+          "word": "mais",
+          "start": 5.25,
+          "end": 5.56
+        },
+        {
+          "word": "prática",
+          "start": 5.56,
+          "end": 5.92
+        },
+        {
+          "word": "e",
+          "start": 5.92,
+          "end": 6.17
+        },
+        {
+          "word": "resultados",
+          "start": 6.17,
+          "end": 6.79
+        },
+        {
+          "word": "reais.",
+          "start": 6.79,
+          "end": 7.27
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 7.27,
+      "end": 15.42,
+      "text": "Aqui as turmas presenciais são pequenas, o acompanhamento é de perto e você coloca a mão na massa desde a primeira aula.",
+      "words": [
+        {
+          "word": "Aqui",
+          "start": 7.27,
+          "end": 7.67
+        },
+        {
+          "word": "as",
+          "start": 7.67,
+          "end": 7.83
+        },
+        {
+          "word": "turmas",
+          "start": 7.83,
+          "end": 8.12
+        },
+        {
+          "word": "presenciais",
+          "start": 8.12,
+          "end": 9.46
+        },
+        {
+          "word": "são",
+          "start": 9.46,
+          "end": 9.75
+        },
+        {
+          "word": "pequenas,",
+          "start": 9.75,
+          "end": 10.29
+        },
+        {
+          "word": "o",
+          "start": 10.29,
+          "end": 10.4
+        },
+        {
+          "word": "acompanhamento",
+          "start": 10.4,
+          "end": 11.52
+        },
+        {
+          "word": "é",
+          "start": 11.52,
+          "end": 11.63
+        },
+        {
+          "word": "de",
+          "start": 11.63,
+          "end": 11.77
+        },
+        {
+          "word": "perto",
+          "start": 11.77,
+          "end": 12.1
+        },
+        {
+          "word": "e",
+          "start": 12.1,
+          "end": 12.29
+        },
+        {
+          "word": "você",
+          "start": 12.29,
+          "end": 12.67
+        },
+        {
+          "word": "coloca",
+          "start": 12.67,
+          "end": 13.21
+        },
+        {
+          "word": "a",
+          "start": 13.21,
+          "end": 13.31
+        },
+        {
+          "word": "mão",
+          "start": 13.31,
+          "end": 13.6
+        },
+        {
+          "word": "na",
+          "start": 13.6,
+          "end": 13.71
+        },
+        {
+          "word": "massa",
+          "start": 13.71,
+          "end": 13.96
+        },
+        {
+          "word": "desde",
+          "start": 13.96,
+          "end": 14.27
+        },
+        {
+          "word": "a",
+          "start": 14.27,
+          "end": 14.38
+        },
+        {
+          "word": "primeira",
+          "start": 14.38,
+          "end": 14.92
+        },
+        {
+          "word": "aula.",
+          "start": 14.92,
+          "end": 15.42
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 15.42,
+      "end": 24.62,
+      "text": "Cada aula se adapta ao que você precisa. Quer dominar ChatGPT, Gemini e Claude nos estudos e no trabalho? Você aprende criando projetos reais.",
+      "words": [
+        {
+          "word": "Cada",
+          "start": 15.42,
+          "end": 15.98
+        },
+        {
+          "word": "aula",
+          "start": 15.98,
+          "end": 16.31
+        },
+        {
+          "word": "se",
+          "start": 16.31,
+          "end": 16.44
+        },
+        {
+          "word": "adapta",
+          "start": 16.44,
+          "end": 16.83
+        },
+        {
+          "word": "ao",
+          "start": 16.83,
+          "end": 17.17
+        },
+        {
+          "word": "que",
+          "start": 17.17,
+          "end": 17.44
+        },
+        {
+          "word": "você",
+          "start": 17.44,
+          "end": 17.77
+        },
+        {
+          "word": "precisa.",
+          "start": 17.77,
+          "end": 18.63
+        },
+        {
+          "word": "Quer",
+          "start": 18.63,
+          "end": 18.9
+        },
+        {
+          "word": "dominar",
+          "start": 18.9,
+          "end": 19.31
+        },
+        {
+          "word": "ChatGPT,",
+          "start": 19.31,
+          "end": 19.54
+        },
+        {
+          "word": "Gemini",
+          "start": 19.54,
+          "end": 20.02
+        },
+        {
+          "word": "e",
+          "start": 20.02,
+          "end": 20.37
+        },
+        {
+          "word": "Claude",
+          "start": 20.37,
+          "end": 20.75
+        },
+        {
+          "word": "nos",
+          "start": 20.75,
+          "end": 20.98
+        },
+        {
+          "word": "estudos",
+          "start": 20.98,
+          "end": 21.46
+        },
+        {
+          "word": "e",
+          "start": 21.46,
+          "end": 21.6
+        },
+        {
+          "word": "no",
+          "start": 21.6,
+          "end": 21.73
+        },
+        {
+          "word": "trabalho?",
+          "start": 21.73,
+          "end": 22.21
+        },
+        {
+          "word": "Você",
+          "start": 22.21,
+          "end": 22.52
+        },
+        {
+          "word": "aprende",
+          "start": 22.52,
+          "end": 23.23
+        },
+        {
+          "word": "criando",
+          "start": 23.23,
+          "end": 23.69
+        },
+        {
+          "word": "projetos",
+          "start": 23.69,
+          "end": 24.15
+        },
+        {
+          "word": "reais.",
+          "start": 24.15,
+          "end": 24.62
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 24.62,
+      "end": 33.69,
+      "text": "Quer tirar uma ideia do papel com Vibe Coding ou produzir audiovisual com IA? Você sai da tentativa e erro e ganha autonomia de verdade.",
+      "words": [
+        {
+          "word": "Quer",
+          "start": 24.62,
+          "end": 24.88
+        },
+        {
+          "word": "tirar",
+          "start": 24.88,
+          "end": 25.42
+        },
+        {
+          "word": "uma",
+          "start": 25.42,
+          "end": 25.94
+        },
+        {
+          "word": "ideia",
+          "start": 25.94,
+          "end": 26.38
+        },
+        {
+          "word": "do",
+          "start": 26.38,
+          "end": 26.52
+        },
+        {
+          "word": "papel",
+          "start": 26.52,
+          "end": 26.77
+        },
+        {
+          "word": "com",
+          "start": 26.77,
+          "end": 26.92
+        },
+        {
+          "word": "Vibe",
+          "start": 26.92,
+          "end": 27.31
+        },
+        {
+          "word": "Coding",
+          "start": 27.31,
+          "end": 27.6
+        },
+        {
+          "word": "ou",
+          "start": 27.6,
+          "end": 27.88
+        },
+        {
+          "word": "produzir",
+          "start": 27.88,
+          "end": 28.5
+        },
+        {
+          "word": "audiovisual",
+          "start": 28.5,
+          "end": 29.37
+        },
+        {
+          "word": "com",
+          "start": 29.37,
+          "end": 29.52
+        },
+        {
+          "word": "IA?",
+          "start": 29.52,
+          "end": 29.79
+        },
+        {
+          "word": "Você",
+          "start": 29.79,
+          "end": 30.04
+        },
+        {
+          "word": "sai",
+          "start": 30.04,
+          "end": 30.67
+        },
+        {
+          "word": "da",
+          "start": 30.67,
+          "end": 30.81
+        },
+        {
+          "word": "tentativa",
+          "start": 30.81,
+          "end": 31.4
+        },
+        {
+          "word": "e",
+          "start": 31.4,
+          "end": 31.56
+        },
+        {
+          "word": "erro",
+          "start": 31.56,
+          "end": 31.81
+        },
+        {
+          "word": "e",
+          "start": 31.81,
+          "end": 31.92
+        },
+        {
+          "word": "ganha",
+          "start": 31.92,
+          "end": 32.37
+        },
+        {
+          "word": "autonomia",
+          "start": 32.37,
+          "end": 33.13
+        },
+        {
+          "word": "de",
+          "start": 33.13,
+          "end": 33.27
+        },
+        {
+          "word": "verdade.",
+          "start": 33.27,
+          "end": 33.69
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 33.69,
+      "end": 42.94,
+      "text": "Quer automatizar tarefas e criar seus próprios agentes de IA? Aqui você domina engenharia de prompt, Skills e ferramentas conectadas na prática.",
+      "words": [
+        {
+          "word": "Quer",
+          "start": 33.69,
+          "end": 34.0
+        },
+        {
+          "word": "automatizar",
+          "start": 34.0,
+          "end": 35.29
+        },
+        {
+          "word": "tarefas",
+          "start": 35.29,
+          "end": 35.71
+        },
+        {
+          "word": "e",
+          "start": 35.71,
+          "end": 35.88
+        },
+        {
+          "word": "criar",
+          "start": 35.88,
+          "end": 36.21
+        },
+        {
+          "word": "seus",
+          "start": 36.21,
+          "end": 36.46
+        },
+        {
+          "word": "próprios",
+          "start": 36.46,
+          "end": 36.98
+        },
+        {
+          "word": "agentes",
+          "start": 36.98,
+          "end": 37.38
+        },
+        {
+          "word": "de",
+          "start": 37.38,
+          "end": 37.54
+        },
+        {
+          "word": "IA?",
+          "start": 37.54,
+          "end": 37.75
+        },
+        {
+          "word": "Aqui",
+          "start": 37.75,
+          "end": 38.77
+        },
+        {
+          "word": "você",
+          "start": 38.77,
+          "end": 39.06
+        },
+        {
+          "word": "domina",
+          "start": 39.06,
+          "end": 39.4
+        },
+        {
+          "word": "engenharia",
+          "start": 39.4,
+          "end": 40.06
+        },
+        {
+          "word": "de",
+          "start": 40.06,
+          "end": 40.23
+        },
+        {
+          "word": "prompt,",
+          "start": 40.23,
+          "end": 40.42
+        },
+        {
+          "word": "Skills",
+          "start": 40.42,
+          "end": 40.83
+        },
+        {
+          "word": "e",
+          "start": 40.83,
+          "end": 41.0
+        },
+        {
+          "word": "ferramentas",
+          "start": 41.0,
+          "end": 41.67
+        },
+        {
+          "word": "conectadas",
+          "start": 41.67,
+          "end": 42.35
+        },
+        {
+          "word": "na",
+          "start": 42.35,
+          "end": 42.46
+        },
+        {
+          "word": "prática.",
+          "start": 42.46,
+          "end": 42.94
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 42.94,
+      "end": 51.12,
+      "text": "Um ambiente acolhedor, professores do seu lado em cada etapa e uma comunidade ativa que impulsiona o seu futuro.",
+      "words": [
+        {
+          "word": "Um",
+          "start": 42.94,
+          "end": 43.17
+        },
+        {
+          "word": "ambiente",
+          "start": 43.17,
+          "end": 44.1
+        },
+        {
+          "word": "acolhedor,",
+          "start": 44.1,
+          "end": 44.69
+        },
+        {
+          "word": "professores",
+          "start": 44.69,
+          "end": 45.52
+        },
+        {
+          "word": "do",
+          "start": 45.52,
+          "end": 45.65
+        },
+        {
+          "word": "seu",
+          "start": 45.65,
+          "end": 45.9
+        },
+        {
+          "word": "lado",
+          "start": 45.9,
+          "end": 46.15
+        },
+        {
+          "word": "em",
+          "start": 46.15,
+          "end": 46.27
+        },
+        {
+          "word": "cada",
+          "start": 46.27,
+          "end": 46.6
+        },
+        {
+          "word": "etapa",
+          "start": 46.6,
+          "end": 47.04
+        },
+        {
+          "word": "e",
+          "start": 47.04,
+          "end": 47.13
+        },
+        {
+          "word": "uma",
+          "start": 47.13,
+          "end": 47.65
+        },
+        {
+          "word": "comunidade",
+          "start": 47.65,
+          "end": 48.33
+        },
+        {
+          "word": "ativa",
+          "start": 48.33,
+          "end": 48.77
+        },
+        {
+          "word": "que",
+          "start": 48.77,
+          "end": 49.1
+        },
+        {
+          "word": "impulsiona",
+          "start": 49.1,
+          "end": 49.83
+        },
+        {
+          "word": "o",
+          "start": 49.83,
+          "end": 49.98
+        },
+        {
+          "word": "seu",
+          "start": 49.98,
+          "end": 50.33
+        },
+        {
+          "word": "futuro.",
+          "start": 50.33,
+          "end": 51.12
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 51.12,
+      "end": 58.77,
+      "text": "Inteligência artificial para a vida real. Iamazing School! Novas turmas abertas — envie um Direct agora para mais informações.",
+      "words": [
+        {
+          "word": "Inteligência",
+          "start": 51.12,
+          "end": 52.02
+        },
+        {
+          "word": "artificial",
+          "start": 52.02,
+          "end": 52.71
+        },
+        {
+          "word": "para",
+          "start": 52.71,
+          "end": 52.98
+        },
+        {
+          "word": "a",
+          "start": 52.98,
+          "end": 53.08
+        },
+        {
+          "word": "vida",
+          "start": 53.08,
+          "end": 53.63
+        },
+        {
+          "word": "real.",
+          "start": 53.63,
+          "end": 53.88
+        },
+        {
+          "word": "Iamazing",
+          "start": 53.88,
+          "end": 54.46
+        },
+        {
+          "word": "School!",
+          "start": 54.46,
+          "end": 55.04
+        },
+        {
+          "word": "Novas",
+          "start": 55.04,
+          "end": 55.31
+        },
+        {
+          "word": "turmas",
+          "start": 55.31,
+          "end": 55.63
+        },
+        {
+          "word": "abertas",
+          "start": 55.63,
+          "end": 56.12
+        },
+        {
+          "word": "envie",
+          "start": 56.12,
+          "end": 56.69
+        },
+        {
+          "word": "um",
+          "start": 56.69,
+          "end": 56.83
+        },
+        {
+          "word": "Direct",
+          "start": 56.83,
+          "end": 57.1
+        },
+        {
+          "word": "agora",
+          "start": 57.1,
+          "end": 57.52
+        },
+        {
+          "word": "para",
+          "start": 57.52,
+          "end": 57.79
+        },
+        {
+          "word": "mais",
+          "start": 57.79,
+          "end": 58.02
+        },
+        {
+          "word": "informações.",
+          "start": 58.02,
+          "end": 58.77
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Esqueça",
+      "start": 0.13,
+      "end": 0.71
+    },
+    {
+      "word": "aulas",
+      "start": 0.71,
+      "end": 1.04
+    },
+    {
+      "word": "chatas",
+      "start": 1.04,
+      "end": 1.33
+    },
+    {
+      "word": "e",
+      "start": 1.33,
+      "end": 1.42
+    },
+    {
+      "word": "teoria",
+      "start": 1.42,
+      "end": 2.04
+    },
+    {
+      "word": "sem",
+      "start": 2.04,
+      "end": 2.19
+    },
+    {
+      "word": "fim.",
+      "start": 2.19,
+      "end": 2.37
+    },
+    {
+      "word": "Bem-vindo",
+      "start": 2.37,
+      "end": 3.23
+    },
+    {
+      "word": "à",
+      "start": 3.23,
+      "end": 3.37
+    },
+    {
+      "word": "Iamazing",
+      "start": 3.37,
+      "end": 3.85
+    },
+    {
+      "word": "School:",
+      "start": 3.85,
+      "end": 4.13
+    },
+    {
+      "word": "menos",
+      "start": 4.13,
+      "end": 4.42
+    },
+    {
+      "word": "teoria,",
+      "start": 4.42,
+      "end": 5.25
+    },
+    {
+      "word": "mais",
+      "start": 5.25,
+      "end": 5.56
+    },
+    {
+      "word": "prática",
+      "start": 5.56,
+      "end": 5.92
+    },
+    {
+      "word": "e",
+      "start": 5.92,
+      "end": 6.17
+    },
+    {
+      "word": "resultados",
+      "start": 6.17,
+      "end": 6.79
+    },
+    {
+      "word": "reais.",
+      "start": 6.79,
+      "end": 7.27
+    },
+    {
+      "word": "Aqui",
+      "start": 7.27,
+      "end": 7.67
+    },
+    {
+      "word": "as",
+      "start": 7.67,
+      "end": 7.83
+    },
+    {
+      "word": "turmas",
+      "start": 7.83,
+      "end": 8.12
+    },
+    {
+      "word": "presenciais",
+      "start": 8.12,
+      "end": 9.46
+    },
+    {
+      "word": "são",
+      "start": 9.46,
+      "end": 9.75
+    },
+    {
+      "word": "pequenas,",
+      "start": 9.75,
+      "end": 10.29
+    },
+    {
+      "word": "o",
+      "start": 10.29,
+      "end": 10.4
+    },
+    {
+      "word": "acompanhamento",
+      "start": 10.4,
+      "end": 11.52
+    },
+    {
+      "word": "é",
+      "start": 11.52,
+      "end": 11.63
+    },
+    {
+      "word": "de",
+      "start": 11.63,
+      "end": 11.77
+    },
+    {
+      "word": "perto",
+      "start": 11.77,
+      "end": 12.1
+    },
+    {
+      "word": "e",
+      "start": 12.1,
+      "end": 12.29
+    },
+    {
+      "word": "você",
+      "start": 12.29,
+      "end": 12.67
+    },
+    {
+      "word": "coloca",
+      "start": 12.67,
+      "end": 13.21
+    },
+    {
+      "word": "a",
+      "start": 13.21,
+      "end": 13.31
+    },
+    {
+      "word": "mão",
+      "start": 13.31,
+      "end": 13.6
+    },
+    {
+      "word": "na",
+      "start": 13.6,
+      "end": 13.71
+    },
+    {
+      "word": "massa",
+      "start": 13.71,
+      "end": 13.96
+    },
+    {
+      "word": "desde",
+      "start": 13.96,
+      "end": 14.27
+    },
+    {
+      "word": "a",
+      "start": 14.27,
+      "end": 14.38
+    },
+    {
+      "word": "primeira",
+      "start": 14.38,
+      "end": 14.92
+    },
+    {
+      "word": "aula.",
+      "start": 14.92,
+      "end": 15.42
+    },
+    {
+      "word": "Cada",
+      "start": 15.42,
+      "end": 15.98
+    },
+    {
+      "word": "aula",
+      "start": 15.98,
+      "end": 16.31
+    },
+    {
+      "word": "se",
+      "start": 16.31,
+      "end": 16.44
+    },
+    {
+      "word": "adapta",
+      "start": 16.44,
+      "end": 16.83
+    },
+    {
+      "word": "ao",
+      "start": 16.83,
+      "end": 17.17
+    },
+    {
+      "word": "que",
+      "start": 17.17,
+      "end": 17.44
+    },
+    {
+      "word": "você",
+      "start": 17.44,
+      "end": 17.77
+    },
+    {
+      "word": "precisa.",
+      "start": 17.77,
+      "end": 18.63
+    },
+    {
+      "word": "Quer",
+      "start": 18.63,
+      "end": 18.9
+    },
+    {
+      "word": "dominar",
+      "start": 18.9,
+      "end": 19.31
+    },
+    {
+      "word": "ChatGPT,",
+      "start": 19.31,
+      "end": 19.54
+    },
+    {
+      "word": "Gemini",
+      "start": 19.54,
+      "end": 20.02
+    },
+    {
+      "word": "e",
+      "start": 20.02,
+      "end": 20.37
+    },
+    {
+      "word": "Claude",
+      "start": 20.37,
+      "end": 20.75
+    },
+    {
+      "word": "nos",
+      "start": 20.75,
+      "end": 20.98
+    },
+    {
+      "word": "estudos",
+      "start": 20.98,
+      "end": 21.46
+    },
+    {
+      "word": "e",
+      "start": 21.46,
+      "end": 21.6
+    },
+    {
+      "word": "no",
+      "start": 21.6,
+      "end": 21.73
+    },
+    {
+      "word": "trabalho?",
+      "start": 21.73,
+      "end": 22.21
+    },
+    {
+      "word": "Você",
+      "start": 22.21,
+      "end": 22.52
+    },
+    {
+      "word": "aprende",
+      "start": 22.52,
+      "end": 23.23
+    },
+    {
+      "word": "criando",
+      "start": 23.23,
+      "end": 23.69
+    },
+    {
+      "word": "projetos",
+      "start": 23.69,
+      "end": 24.15
+    },
+    {
+      "word": "reais.",
+      "start": 24.15,
+      "end": 24.62
+    },
+    {
+      "word": "Quer",
+      "start": 24.62,
+      "end": 24.88
+    },
+    {
+      "word": "tirar",
+      "start": 24.88,
+      "end": 25.42
+    },
+    {
+      "word": "uma",
+      "start": 25.42,
+      "end": 25.94
+    },
+    {
+      "word": "ideia",
+      "start": 25.94,
+      "end": 26.38
+    },
+    {
+      "word": "do",
+      "start": 26.38,
+      "end": 26.52
+    },
+    {
+      "word": "papel",
+      "start": 26.52,
+      "end": 26.77
+    },
+    {
+      "word": "com",
+      "start": 26.77,
+      "end": 26.92
+    },
+    {
+      "word": "Vibe",
+      "start": 26.92,
+      "end": 27.31
+    },
+    {
+      "word": "Coding",
+      "start": 27.31,
+      "end": 27.6
+    },
+    {
+      "word": "ou",
+      "start": 27.6,
+      "end": 27.88
+    },
+    {
+      "word": "produzir",
+      "start": 27.88,
+      "end": 28.5
+    },
+    {
+      "word": "audiovisual",
+      "start": 28.5,
+      "end": 29.37
+    },
+    {
+      "word": "com",
+      "start": 29.37,
+      "end": 29.52
+    },
+    {
+      "word": "IA?",
+      "start": 29.52,
+      "end": 29.79
+    },
+    {
+      "word": "Você",
+      "start": 29.79,
+      "end": 30.04
+    },
+    {
+      "word": "sai",
+      "start": 30.04,
+      "end": 30.67
+    },
+    {
+      "word": "da",
+      "start": 30.67,
+      "end": 30.81
+    },
+    {
+      "word": "tentativa",
+      "start": 30.81,
+      "end": 31.4
+    },
+    {
+      "word": "e",
+      "start": 31.4,
+      "end": 31.56
+    },
+    {
+      "word": "erro",
+      "start": 31.56,
+      "end": 31.81
+    },
+    {
+      "word": "e",
+      "start": 31.81,
+      "end": 31.92
+    },
+    {
+      "word": "ganha",
+      "start": 31.92,
+      "end": 32.37
+    },
+    {
+      "word": "autonomia",
+      "start": 32.37,
+      "end": 33.13
+    },
+    {
+      "word": "de",
+      "start": 33.13,
+      "end": 33.27
+    },
+    {
+      "word": "verdade.",
+      "start": 33.27,
+      "end": 33.69
+    },
+    {
+      "word": "Quer",
+      "start": 33.69,
+      "end": 34.0
+    },
+    {
+      "word": "automatizar",
+      "start": 34.0,
+      "end": 35.29
+    },
+    {
+      "word": "tarefas",
+      "start": 35.29,
+      "end": 35.71
+    },
+    {
+      "word": "e",
+      "start": 35.71,
+      "end": 35.88
+    },
+    {
+      "word": "criar",
+      "start": 35.88,
+      "end": 36.21
+    },
+    {
+      "word": "seus",
+      "start": 36.21,
+      "end": 36.46
+    },
+    {
+      "word": "próprios",
+      "start": 36.46,
+      "end": 36.98
+    },
+    {
+      "word": "agentes",
+      "start": 36.98,
+      "end": 37.38
+    },
+    {
+      "word": "de",
+      "start": 37.38,
+      "end": 37.54
+    },
+    {
+      "word": "IA?",
+      "start": 37.54,
+      "end": 37.75
+    },
+    {
+      "word": "Aqui",
+      "start": 37.75,
+      "end": 38.77
+    },
+    {
+      "word": "você",
+      "start": 38.77,
+      "end": 39.06
+    },
+    {
+      "word": "domina",
+      "start": 39.06,
+      "end": 39.4
+    },
+    {
+      "word": "engenharia",
+      "start": 39.4,
+      "end": 40.06
+    },
+    {
+      "word": "de",
+      "start": 40.06,
+      "end": 40.23
+    },
+    {
+      "word": "prompt,",
+      "start": 40.23,
+      "end": 40.42
+    },
+    {
+      "word": "Skills",
+      "start": 40.42,
+      "end": 40.83
+    },
+    {
+      "word": "e",
+      "start": 40.83,
+      "end": 41.0
+    },
+    {
+      "word": "ferramentas",
+      "start": 41.0,
+      "end": 41.67
+    },
+    {
+      "word": "conectadas",
+      "start": 41.67,
+      "end": 42.35
+    },
+    {
+      "word": "na",
+      "start": 42.35,
+      "end": 42.46
+    },
+    {
+      "word": "prática.",
+      "start": 42.46,
+      "end": 42.94
+    },
+    {
+      "word": "Um",
+      "start": 42.94,
+      "end": 43.17
+    },
+    {
+      "word": "ambiente",
+      "start": 43.17,
+      "end": 44.1
+    },
+    {
+      "word": "acolhedor,",
+      "start": 44.1,
+      "end": 44.69
+    },
+    {
+      "word": "professores",
+      "start": 44.69,
+      "end": 45.52
+    },
+    {
+      "word": "do",
+      "start": 45.52,
+      "end": 45.65
+    },
+    {
+      "word": "seu",
+      "start": 45.65,
+      "end": 45.9
+    },
+    {
+      "word": "lado",
+      "start": 45.9,
+      "end": 46.15
+    },
+    {
+      "word": "em",
+      "start": 46.15,
+      "end": 46.27
+    },
+    {
+      "word": "cada",
+      "start": 46.27,
+      "end": 46.6
+    },
+    {
+      "word": "etapa",
+      "start": 46.6,
+      "end": 47.04
+    },
+    {
+      "word": "e",
+      "start": 47.04,
+      "end": 47.13
+    },
+    {
+      "word": "uma",
+      "start": 47.13,
+      "end": 47.65
+    },
+    {
+      "word": "comunidade",
+      "start": 47.65,
+      "end": 48.33
+    },
+    {
+      "word": "ativa",
+      "start": 48.33,
+      "end": 48.77
+    },
+    {
+      "word": "que",
+      "start": 48.77,
+      "end": 49.1
+    },
+    {
+      "word": "impulsiona",
+      "start": 49.1,
+      "end": 49.83
+    },
+    {
+      "word": "o",
+      "start": 49.83,
+      "end": 49.98
+    },
+    {
+      "word": "seu",
+      "start": 49.98,
+      "end": 50.33
+    },
+    {
+      "word": "futuro.",
+      "start": 50.33,
+      "end": 51.12
+    },
+    {
+      "word": "Inteligência",
+      "start": 51.12,
+      "end": 52.02
+    },
+    {
+      "word": "artificial",
+      "start": 52.02,
+      "end": 52.71
+    },
+    {
+      "word": "para",
+      "start": 52.71,
+      "end": 52.98
+    },
+    {
+      "word": "a",
+      "start": 52.98,
+      "end": 53.08
+    },
+    {
+      "word": "vida",
+      "start": 53.08,
+      "end": 53.63
+    },
+    {
+      "word": "real.",
+      "start": 53.63,
+      "end": 53.88
+    },
+    {
+      "word": "Iamazing",
+      "start": 53.88,
+      "end": 54.46
+    },
+    {
+      "word": "School!",
+      "start": 54.46,
+      "end": 55.04
+    },
+    {
+      "word": "Novas",
+      "start": 55.04,
+      "end": 55.31
+    },
+    {
+      "word": "turmas",
+      "start": 55.31,
+      "end": 55.63
+    },
+    {
+      "word": "abertas",
+      "start": 55.63,
+      "end": 56.12
+    },
+    {
+      "word": "envie",
+      "start": 56.12,
+      "end": 56.69
+    },
+    {
+      "word": "um",
+      "start": 56.69,
+      "end": 56.83
+    },
+    {
+      "word": "Direct",
+      "start": 56.83,
+      "end": 57.1
+    },
+    {
+      "word": "agora",
+      "start": 57.1,
+      "end": 57.52
+    },
+    {
+      "word": "para",
+      "start": 57.52,
+      "end": 57.79
+    },
+    {
+      "word": "mais",
+      "start": 57.79,
+      "end": 58.02
+    },
+    {
+      "word": "informações.",
+      "start": 58.02,
+      "end": 58.77
+    }
+  ]
+}

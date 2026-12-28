@@ -1,0 +1,183 @@
+{
+  "project": "iamazing-comercial-jovem-60s",
+  "fps": 30,
+  "total_frames": 1800,
+  "playback_rate": 1.04,
+  "volume_sfx_db": -16,
+  "voz": {
+    "arquivo": "audio/iamazing-comercial-jovem-60s.wav",
+    "inicio_frame": 0,
+    "fim_frame": 1766
+  },
+  "cenas_sincronizadas_com_audio": [
+    {
+      "cena": "entrada",
+      "frame_inicio": 0,
+      "frame_fim": 240
+    },
+    {
+      "cena": "estacoes",
+      "frame_inicio": 240,
+      "frame_fim": 450
+    },
+    {
+      "cena": "jovem1",
+      "frame_inicio": 450,
+      "frame_fim": 750
+    },
+    {
+      "cena": "jovem2",
+      "frame_inicio": 750,
+      "frame_fim": 1050
+    },
+    {
+      "cena": "jovem3",
+      "frame_inicio": 1050,
+      "frame_fim": 1350
+    },
+    {
+      "cena": "comunidade",
+      "frame_inicio": 1350,
+      "frame_fim": 1560
+    },
+    {
+      "cena": "end_card",
+      "frame_inicio": 1560,
+      "frame_fim": 1800
+    }
+  ],
+  "sfx": [
+    {
+      "frame": 8,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "MENOS TEORIA."
+    },
+    {
+      "frame": 78,
+      "arquivo": "pop-blockbuster.wav",
+      "tipo": "pop",
+      "nota": "MAIS PRÁTICA."
+    },
+    {
+      "frame": 130,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "sub-corte impacto entrada"
+    },
+    {
+      "frame": 152,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "RESULTADOS REAIS."
+    },
+    {
+      "frame": 240,
+      "arquivo": "whoosh-80s.wav",
+      "tipo": "whoosh",
+      "nota": "virada ato 2 estacoes"
+    },
+    {
+      "frame": 314,
+      "arquivo": "pop-blockbuster.wav",
+      "tipo": "pop",
+      "nota": "MÃO NA MASSA"
+    },
+    {
+      "frame": 382,
+      "arquivo": "clique-neon.wav",
+      "tipo": "pop",
+      "nota": "DESDE O DIA 1"
+    },
+    {
+      "frame": 450,
+      "arquivo": "whoosh-80s.wav",
+      "tipo": "whoosh",
+      "nota": "whip pan jovem 1 pov"
+    },
+    {
+      "frame": 546,
+      "arquivo": "pop-blockbuster.wav",
+      "tipo": "pop",
+      "nota": "CHATGPT GEMINI CLAUDE"
+    },
+    {
+      "frame": 590,
+      "arquivo": "whoosh-80s.wav",
+      "tipo": "whoosh",
+      "nota": "whip pan jovem 1 gemini"
+    },
+    {
+      "frame": 652,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "PROJETOS REAIS"
+    },
+    {
+      "frame": 750,
+      "arquivo": "whoosh-80s.wav",
+      "tipo": "whoosh",
+      "nota": "whip pan jovem 2"
+    },
+    {
+      "frame": 850,
+      "arquivo": "pop-blockbuster.wav",
+      "tipo": "pop",
+      "nota": "AUDIOVISUAL COM IA"
+    },
+    {
+      "frame": 950,
+      "arquivo": "clique-neon.wav",
+      "tipo": "pop",
+      "nota": "AUTONOMIA REAL"
+    },
+    {
+      "frame": 1050,
+      "arquivo": "whoosh-80s.wav",
+      "tipo": "whoosh",
+      "nota": "whip pan jovem 3"
+    },
+    {
+      "frame": 1148,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "AGENTES DE IA"
+    },
+    {
+      "frame": 1250,
+      "arquivo": "pop-blockbuster.wav",
+      "tipo": "pop",
+      "nota": "NA PRÁTICA"
+    },
+    {
+      "frame": 1350,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "professor apoio"
+    },
+    {
+      "frame": 1462,
+      "arquivo": "whoosh-80s.wav",
+      "tipo": "whoosh",
+      "nota": "corte comunidade"
+    },
+    {
+      "frame": 1506,
+      "arquivo": "riser-blockbuster.wav",
+      "tipo": "riser",
+      "nota": "riser para tela final"
+    },
+    {
+      "frame": 1560,
+      "arquivo": "impact-80s.wav",
+      "tipo": "punch",
+      "nota": "entrada IAMAZING SCHOOL"
+    },
+    {
+      "frame": 1602,
+      "arquivo": "pop-blockbuster.wav",
+      "tipo": "pop",
+      "nota": "botao NOVAS TURMAS ABERTAS"
+    }
+  ]
+}

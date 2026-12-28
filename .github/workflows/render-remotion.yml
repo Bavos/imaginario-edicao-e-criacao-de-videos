@@ -87,6 +87,16 @@ jobs:
             ls -lh "${HQ_PUBLIC}"/*.png
           fi
 
+      - name: Espelhar clipes híbridos (iamazing-comercial-60s -> assets/)
+        run: |
+          SRC_DIR="engines/remotion-studio/public/assets/iamazing-comercial-60s"
+          DST_DIR="assets/iamazing-comercial-60s"
+          if compgen -G "${SRC_DIR}/*.mp4" > /dev/null; then
+            mkdir -p "$DST_DIR"
+            cp "${SRC_DIR}"/*.mp4 "${DST_DIR}/"
+            ls -lh "${DST_DIR}"/*.mp4
+          fi
+
       - name: npm install
         working-directory: engines/remotion-studio
         run: npm install --no-audit --no-fund
