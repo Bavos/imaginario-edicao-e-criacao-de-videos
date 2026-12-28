@@ -92,6 +92,14 @@ import {
   TOTAL_FRAMES as IAMAZING60_FRAMES,
   W as IAMAZING60_W,
 } from "./iamazing60s/tokens";
+import { F35BlueprintVideo } from "./f35blueprint/Video";
+import {
+  COMPOSITION_ID as F35_ID,
+  FPS as F35_FPS,
+  H as F35_H,
+  TOTAL_FRAMES as F35_FRAMES,
+  W as F35_W,
+} from "./f35blueprint/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -228,6 +236,15 @@ export const RemotionRoot: React.FC = () => {
         fps={IAMAZING60_FPS}
         width={IAMAZING60_W}
         height={IAMAZING60_H}
+      />
+      <Composition
+        id={F35_ID}
+        component={F35BlueprintVideo}
+        durationInFrames={F35_FRAMES}
+        fps={F35_FPS}
+        width={F35_W}
+        height={F35_H}
+        defaultProps={{ showSafeGuides: false }}
       />
     </>
   );

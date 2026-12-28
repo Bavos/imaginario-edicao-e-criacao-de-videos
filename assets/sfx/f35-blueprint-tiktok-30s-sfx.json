@@ -1,0 +1,184 @@
+{
+  "project": "f35-blueprint-tiktok-30s",
+  "fps": 30,
+  "volume_sfx_db": -16,
+  "trilha": {
+    "arquivo": null,
+    "nota": "Engenharia blueprint limpa + SFX sutis. Normalização -14 LUFS no GitHub Actions."
+  },
+  "voz": {
+    "arquivo": "assets/audio/f35-blueprint-tiktok-30s.wav",
+    "inicio_frame": 5,
+    "fim_frame": 886
+  },
+  "cenas_sincronizadas_com_audio": [
+    {
+      "cena": "scene1_gancho",
+      "frame_inicio": 0,
+      "frame_fim": 120
+    },
+    {
+      "cena": "scene2_variantes",
+      "frame_inicio": 120,
+      "frame_fim": 300
+    },
+    {
+      "cena": "scene3_frota",
+      "frame_inicio": 300,
+      "frame_fim": 450
+    },
+    {
+      "cena": "scene4_atrasos",
+      "frame_inicio": 450,
+      "frame_fim": 630
+    },
+    {
+      "cena": "scene5_custo_motor",
+      "frame_inicio": 630,
+      "frame_fim": 780
+    },
+    {
+      "cena": "scene6_cta",
+      "frame_inicio": 780,
+      "frame_fim": 900
+    }
+  ],
+  "sfx": [
+    {
+      "frame": 2,
+      "tempo": 0.07,
+      "tipo": "riser",
+      "arquivo": "riser-blockbuster.wav",
+      "volume": 0.14,
+      "nota": "Cena 1: inicialização do blueprint"
+    },
+    {
+      "frame": 14,
+      "tempo": 0.47,
+      "tipo": "radar",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.14,
+      "nota": "Cena 1: lock no F-35 Lightning II"
+    },
+    {
+      "frame": 120,
+      "tempo": 4.0,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.16,
+      "nota": "Transição Cena 2"
+    },
+    {
+      "frame": 152,
+      "tempo": 5.07,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "nota": "Cena 2: selo X-35 2001"
+    },
+    {
+      "frame": 205,
+      "tempo": 6.83,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.12,
+      "nota": "Cena 2: card F-35A"
+    },
+    {
+      "frame": 236,
+      "tempo": 7.87,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.12,
+      "nota": "Cena 2: card F-35B"
+    },
+    {
+      "frame": 266,
+      "tempo": 8.87,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.12,
+      "nota": "Cena 2: card F-35C"
+    },
+    {
+      "frame": 300,
+      "tempo": 10.0,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.16,
+      "nota": "Transição Cena 3"
+    },
+    {
+      "frame": 334,
+      "tempo": 11.13,
+      "tipo": "radar",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.14,
+      "nota": "Cena 3: contador 883"
+    },
+    {
+      "frame": 450,
+      "tempo": 15.0,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.16,
+      "nota": "Transição Cena 4"
+    },
+    {
+      "frame": 476,
+      "tempo": 15.87,
+      "tipo": "impact",
+      "arquivo": "impact-80s.wav",
+      "volume": 0.16,
+      "nota": "Cena 4: alerta +80% e 10 anos"
+    },
+    {
+      "frame": 565,
+      "tempo": 18.83,
+      "tipo": "radar",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.13,
+      "nota": "Cena 4: projeção 2088 US$ 2 trilhões"
+    },
+    {
+      "frame": 630,
+      "tempo": 21.0,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.16,
+      "nota": "Transição Cena 5"
+    },
+    {
+      "frame": 665,
+      "tempo": 22.17,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.13,
+      "nota": "Cena 5: barras de custo Lotes 18-19"
+    },
+    {
+      "frame": 715,
+      "tempo": 23.83,
+      "tipo": "radar",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.14,
+      "nota": "Cena 5: zoom motor F135"
+    },
+    {
+      "frame": 780,
+      "tempo": 26.0,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.16,
+      "nota": "Transição Cena 6"
+    },
+    {
+      "frame": 825,
+      "tempo": 27.5,
+      "tipo": "impact",
+      "arquivo": "impact-80s.wav",
+      "volume": 0.14,
+      "nota": "Cena 6: CTA final"
+    }
+  ]
+}
