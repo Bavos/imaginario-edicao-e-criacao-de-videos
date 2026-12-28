@@ -1,6 +1,6 @@
 import React from "react";
-import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONT_DISPLAY, FONT_MONO, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
+import { Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FONT_DISPLAY, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
 import { SceneShell } from "./SceneShell";
 import { RADIAL_BLUEPRINT_MASK } from "./SvgAssets";
 
@@ -10,45 +10,28 @@ const UNIT_COSTS = [
   { label: "F-35B", text: "US$ 121,4M", color: PALETTE.amber, pct: 100 },
 ] as const;
 
-export const Scene5: React.FC = () => {
-  const frame = useCurrentFrame();
+const PartABars: React.FC = () => {
+  const frame = useCurrentFrame(); // 0..77
   const { fps } = useVideoConfig();
 
   const headerIn = spring({ frame, fps, config: SPRING_CLEAN });
-  // Transição suave entre o comparativo de barras (sobre motor escurecido) e o zoom nítido no motor F135
-  const focusMotor = interpolate(frame, [62, 86], [0, 1], {
+  // Fade-out completo até o frame 78 — depois é desmontado pelo <Sequence>
+  const exitOpacity = interpolate(frame, [62, 77], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const motorScale = interpolate(focusMotor, [0, 1], [1.0, 1.18]);
-  const motorOpacity = interpolate(focusMotor, [0, 1], [0.28, 1]);
-  const motorBlur = interpolate(focusMotor, [0, 1], [4, 0]);
-  const calloutOffset = interpolate(frame, [78, 108], [260, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const badgeIn = spring({ frame: frame - 82, fps, config: SPRING_CLEAN });
 
   return (
-    <SceneShell
-      docCode="LOTE 18-19"
-      sectionLabel="CUSTO UNITÁRIO // F135"
-      globalFrameOffset={SCENES.scene5.from}
-      accent={PALETTE.amber}
-    >
-      {/* Camada de fundo / transição para motor 04-f135-motor nítido */}
+    <div style={{ position: "relative", width: "100%", height: "100%", opacity: exitOpacity }}>
+      {/* Fundo sutil com motor escurecido */}
       <div
         style={{
           position: "absolute",
-          left: -18,
-          right: -18,
-          top: interpolate(focusMotor, [0, 1], [120, 260]),
-          height: 540,
+          inset: 0,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          opacity: motorOpacity,
-          transform: `perspective(1200px) rotateX(${interpolate(focusMotor, [0, 1], [8, 2])}deg) scale(${motorScale})`,
+          opacity: 0.22,
           maskImage: RADIAL_BLUEPRINT_MASK,
           WebkitMaskImage: RADIAL_BLUEPRINT_MASK,
           pointerEvents: "none",
@@ -58,16 +41,16 @@ export const Scene5: React.FC = () => {
           src={staticFile(IMAGES.motor)}
           style={{
             width: "100%",
-            height: "195%",
+            height: "140%",
             objectFit: "cover",
-            objectPosition: "50% 49%",
+            objectPosition: "50% 48%",
             mixBlendMode: "screen",
-            filter: `blur(${motorBlur}px) contrast(1.18) brightness(1.08) saturate(1.2)`,
+            filter: "blur(3px) brightness(0.7)",
           }}
         />
       </div>
 
-      {/* Título */}
+      {/* Título Parte A */}
       <div
         style={{
           position: "relative",
@@ -77,64 +60,59 @@ export const Scene5: React.FC = () => {
       >
         <div
           style={{
-            fontFamily: FONT_MONO,
-            fontSize: 19,
-            fontWeight: 600,
+            fontFamily: FONT_DISPLAY,
+            fontSize: 24,
+            fontWeight: 700,
             color: PALETTE.amber,
-            letterSpacing: "0.1em",
           }}
         >
-          Lotes 18–19 • 296 aeronaves • valores de 2026
+          Lotes 18–19 • 296 aeronaves • 2026
         </div>
         <div
           style={{
             fontFamily: FONT_DISPLAY,
-            fontSize: 54,
+            fontSize: 60,
             fontWeight: 700,
             color: PALETTE.text,
             lineHeight: 1.02,
-            marginTop: 4,
+            marginTop: 6,
           }}
         >
-          {focusMotor < 0.55 ? "QUANTO CUSTA CADA CAÇA?" : "SÓ O MOTOR F135:"}
+          QUANTO CUSTA
+          <br />
+          CADA CAÇA?
         </div>
         <div
           style={{
-            marginTop: 4,
-            fontFamily: FONT_MONO,
-            fontSize: 18,
-            color: PALETTE.textMuted,
+            marginTop: 8,
+            fontFamily: FONT_DISPLAY,
+            fontSize: 24,
+            fontWeight: 500,
+            color: PALETTE.textSoft,
           }}
         >
-          {focusMotor < 0.55 ? "Valores c/ motor e radar incluídos" : "Módulo traseiro • Pratt & Whitney"}
+          Valores c/ motor e radar incluídos
         </div>
       </div>
 
-      {/* Gráfico de barras 2.5D (encolhe/sobe suavemente quando o zoom no motor entra) */}
+      {/* Gráfico de barras 2.5D (único elemento visual da Parte A) */}
       <div
         style={{
           position: "relative",
-          marginTop: 22,
+          marginTop: 42,
           display: "flex",
           flexDirection: "column",
-          gap: 16,
-          padding: "20px 22px",
-          backgroundColor: "rgba(9, 32, 58, 0.90)",
-          border: `1.5px solid ${PALETTE.border}`,
-          borderRadius: 6,
-          opacity: interpolate(focusMotor, [0, 0.9], [1, 0.14], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-          transform: `perspective(1200px) rotateX(6deg) translateY(${interpolate(
-            focusMotor,
-            [0, 1],
-            [0, -28]
-          )}px) scale(${interpolate(focusMotor, [0, 1], [1, 0.92])})`,
+          gap: 30,
+          padding: "32px 28px",
+          backgroundColor: PALETTE.panelStrong,
+          border: `2px solid ${PALETTE.border}`,
+          borderRadius: 10,
+          transform: "perspective(1200px) rotateX(5deg)",
+          boxShadow: "0 16px 36px rgba(0,0,0,0.45)",
         }}
       >
         {UNIT_COSTS.map((bar, i) => {
-          const p = spring({ frame: frame - (14 + i * 12), fps, config: SPRING_CLEAN });
+          const p = spring({ frame: frame - (10 + i * 10), fps, config: SPRING_CLEAN });
           const widthPct = interpolate(p, [0, 1], [0, bar.pct]);
           return (
             <div key={bar.label}>
@@ -143,13 +121,13 @@ export const Scene5: React.FC = () => {
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "baseline",
-                  marginBottom: 6,
+                  marginBottom: 10,
                 }}
               >
                 <span
                   style={{
-                    fontFamily: FONT_MONO,
-                    fontSize: 23,
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 32,
                     fontWeight: 700,
                     color: PALETTE.text,
                   }}
@@ -159,7 +137,7 @@ export const Scene5: React.FC = () => {
                 <span
                   style={{
                     fontFamily: FONT_DISPLAY,
-                    fontSize: 32,
+                    fontSize: 40,
                     fontWeight: 700,
                     color: bar.color,
                   }}
@@ -170,10 +148,10 @@ export const Scene5: React.FC = () => {
               <div
                 style={{
                   width: "100%",
-                  height: 26,
+                  height: 36,
                   backgroundColor: "rgba(18,58,92,0.55)",
-                  border: `1px solid ${PALETTE.grid}`,
-                  borderRadius: 4,
+                  border: `1.5px solid ${PALETTE.grid}`,
+                  borderRadius: 6,
                   overflow: "hidden",
                 }}
               >
@@ -182,7 +160,7 @@ export const Scene5: React.FC = () => {
                     width: `${widthPct}%`,
                     height: "100%",
                     background: `linear-gradient(90deg, ${bar.color}AA 0%, ${bar.color} 100%)`,
-                    boxShadow: `0 0 18px ${bar.color}55`,
+                    boxShadow: `0 0 20px ${bar.color}55`,
                   }}
                 />
               </div>
@@ -190,72 +168,132 @@ export const Scene5: React.FC = () => {
           );
         })}
       </div>
+    </div>
+  );
+};
 
-      {/* Linha de chamada apontando para a câmara/núcleo âmbar do F135 */}
-      <svg
-        viewBox="0 0 869 1160"
-        fill="none"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          pointerEvents: "none",
-          opacity: focusMotor,
-        }}
-      >
-        <polyline
-          points="468,510 568,668 836,668"
-          stroke={PALETTE.amber}
-          strokeWidth="2.8"
-          strokeDasharray="260"
-          strokeDashoffset={calloutOffset}
-        />
-        <circle cx="468" cy="510" r="8" fill={PALETTE.amber} />
-        <circle cx="468" cy="510" r="18" fill="none" stroke={PALETTE.amber} strokeWidth="1.8" opacity="0.65" />
-      </svg>
+const PartBMotor: React.FC = () => {
+  const frame = useCurrentFrame(); // 0..71 (relativo ao frame 78 da cena)
+  const { fps } = useVideoConfig();
 
-      {/* Card final do motor F135 */}
+  const enter = spring({ frame, fps, config: SPRING_CLEAN });
+  const zoom = interpolate(frame, [0, 72], [1.0, 1.12], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const cardIn = spring({ frame: frame - 10, fps, config: SPRING_CLEAN });
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        opacity: interpolate(enter, [0, 1], [0, 1]),
+      }}
+    >
+      {/* Cabeçalho Parte B */}
+      <div>
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontSize: 24,
+            fontWeight: 700,
+            color: PALETTE.amber,
+          }}
+        >
+          ● MÓDULO TRASEIRO // 2025
+        </div>
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontSize: 58,
+            fontWeight: 700,
+            color: PALETTE.text,
+            lineHeight: 1.02,
+            marginTop: 6,
+          }}
+        >
+          SÓ O MOTOR F135
+        </div>
+      </div>
+
+      {/* Motor limpo e nítido em destaque, sem barras fantasmas */}
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 138,
-          padding: "20px 24px",
+          position: "relative",
+          marginTop: 18,
+          width: "100%",
+          height: 580,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div
+          style={{
+            width: 860,
+            height: 560,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transform: `perspective(1200px) rotateX(4deg) scale(${zoom})`,
+            maskImage: RADIAL_BLUEPRINT_MASK,
+            WebkitMaskImage: RADIAL_BLUEPRINT_MASK,
+          }}
+        >
+          <Img
+            src={staticFile(IMAGES.motor)}
+            style={{
+              width: "100%",
+              height: "175%",
+              objectFit: "cover",
+              objectPosition: "50% 48%",
+              mixBlendMode: "screen",
+              filter: "contrast(1.22) brightness(1.08) saturate(1.2)",
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Card final limpo dentro da safe zone */}
+      <div
+        style={{
+          marginTop: 18,
+          padding: "24px 26px",
           backgroundColor: PALETTE.panelStrong,
           border: `2px solid ${PALETTE.amber}`,
-          borderRadius: 8,
+          borderRadius: 10,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          opacity: interpolate(badgeIn, [0, 1], [0, 1]),
-          transform: `translateY(${interpolate(badgeIn, [0, 1], [24, 0])}px)`,
+          gap: 16,
+          opacity: interpolate(cardIn, [0, 1], [0, 1]),
+          transform: `translateY(${interpolate(cardIn, [0, 1], [18, 0])}px)`,
           boxShadow: "0 14px 34px rgba(0,0,0,0.5)",
         }}
       >
         <div>
           <div
             style={{
-              fontFamily: FONT_MONO,
-              fontSize: 17,
+              fontFamily: FONT_DISPLAY,
+              fontSize: 28,
               fontWeight: 700,
-              color: PALETTE.amber,
-              letterSpacing: "0.1em",
+              color: PALETTE.text,
             }}
           >
-            CÂMARA / NÚCLEO (2025)
+            Pratt &amp; Whitney F135
           </div>
           <div
             style={{
-              fontFamily: FONT_MONO,
-              fontSize: 22,
-              fontWeight: 600,
-              color: PALETTE.text,
+              fontFamily: FONT_DISPLAY,
+              fontSize: 24,
+              fontWeight: 500,
+              color: PALETTE.textSoft,
               marginTop: 4,
             }}
           >
-            Motor Pratt &amp; Whitney F135
+            Câmara e núcleo (2025)
           </div>
         </div>
         <div
@@ -265,11 +303,31 @@ export const Scene5: React.FC = () => {
             fontWeight: 700,
             color: PALETTE.amber,
             lineHeight: 1,
+            whiteSpace: "nowrap",
           }}
         >
           US$ 20,4M
         </div>
       </div>
-    </SceneShell>
+    </div>
   );
 };
+
+export const Scene5: React.FC = () => (
+  <SceneShell
+    docCode="LOTE 18-19"
+    sectionLabel="CUSTO UNITÁRIO"
+    globalFrameOffset={SCENES.scene5.from}
+    accent={PALETTE.amber}
+  >
+    {/* Parte A (0–78f): apenas barras 2.5D, fade-out completo e desmontado em seguida */}
+    <Sequence from={0} durationInFrames={78}>
+      <PartABars />
+    </Sequence>
+
+    {/* Parte B (78–150f): apenas motor F135 limpo + card dentro da safe zone */}
+    <Sequence from={78} durationInFrames={72}>
+      <PartBMotor />
+    </Sequence>
+  </SceneShell>
+);

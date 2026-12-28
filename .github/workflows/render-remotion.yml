@@ -134,7 +134,7 @@ jobs:
           if [ -n "$HAS_AUDIO" ]; then
             ffmpeg -y -i "exportacao/${OUTPUT_NAME}-raw.mp4" \
               -c:v copy \
-              -af "loudnorm=I=-14:TP=-1.5:LRA=11" \
+              -af "alimiter=limit=0.84:attack=5:release=50:level=disabled,loudnorm=I=-14:TP=-1.5:LRA=11" \
               -c:a aac -b:a 192k -ar 48000 \
               -movflags +faststart \
               "exportacao/${OUTPUT_NAME}.mp4"

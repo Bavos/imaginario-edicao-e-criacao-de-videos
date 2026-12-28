@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { FONT_MONO, H, PALETTE, SAFE, SAFE_W, TOTAL_FRAMES, W } from "./constants";
+import { FONT_DISPLAY, H, PALETTE, SAFE, SAFE_W, TOTAL_FRAMES, W } from "./constants";
 
 interface SceneShellProps {
   docCode: string;
@@ -39,8 +39,6 @@ export const SceneShell: React.FC<SceneShellProps> = ({
     extrapolateRight: "clamp",
   });
 
-  const cornerSize = 18;
-
   return (
     <AbsoluteFill
       style={{
@@ -52,11 +50,11 @@ export const SceneShell: React.FC<SceneShellProps> = ({
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(circle at 46% 36%, #0D3154 0%, #071A2F 58%, #04101E 100%)",
+            "radial-gradient(circle at 44% 38%, #0C2F52 0%, #071A2F 58%, #04101E 100%)",
         }}
       />
 
-      {/* Grid ortogonal fino #123A5C (dupla densidade CAD) */}
+      {/* Grid ortogonal fino #123A5C */}
       <div
         style={{
           position: "absolute",
@@ -69,24 +67,25 @@ export const SceneShell: React.FC<SceneShellProps> = ({
             linear-gradient(to bottom, ${PALETTE.grid} 1px, transparent 1px)
           `,
           backgroundSize: "32px 32px, 32px 32px, 160px 160px, 160px 160px",
-          opacity: 0.9,
+          opacity: 0.85,
         }}
       />
 
-      {/* Scanline de varredura blueprint */}
+      {/* Scanline sutil blueprint */}
       <div
         style={{
           position: "absolute",
           left: 0,
           width: W,
-          height: 120,
+          height: 110,
           top: scanY,
-          background: `linear-gradient(180deg, transparent 0%, rgba(56,189,248,0.03) 45%, rgba(56,189,248,0.14) 50%, rgba(56,189,248,0.03) 55%, transparent 100%)`,
+          background:
+            "linear-gradient(180deg, transparent 0%, rgba(56,189,248,0.03) 45%, rgba(56,189,248,0.12) 50%, rgba(56,189,248,0.03) 55%, transparent 100%)",
           pointerEvents: "none",
         }}
       />
 
-      {/* Moldura técnica dentro da safe zone TikTok */}
+      {/* Área segura TikTok (left 56, right 150, top 150, bottom 380) */}
       <div
         style={{
           position: "absolute",
@@ -96,46 +95,43 @@ export const SceneShell: React.FC<SceneShellProps> = ({
           height: H - SAFE.top - SAFE.bottom,
         }}
       >
-        {/* Cabeçalho CAD compacto */}
+        {/* Barra superior limpa (sem contador minúsculo de frame) */}
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
             alignItems: "center",
-            paddingBottom: 14,
-            borderBottom: `1px solid ${PALETTE.cyanLine}`,
-            fontFamily: FONT_MONO,
-            fontSize: 20,
-            letterSpacing: "0.14em",
-            color: PALETTE.textMuted,
+            gap: 12,
+            paddingBottom: 12,
+            fontFamily: FONT_DISPLAY,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: "0.06em",
+            color: PALETTE.textSoft,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span
-              style={{
-                width: 10,
-                height: 10,
-                backgroundColor: accent,
-                display: "inline-block",
-                boxShadow: `0 0 10px ${accent}`,
-              }}
-            />
-            <span style={{ color: PALETTE.text, fontWeight: 700 }}>{docCode}</span>
-            <span>// {sectionLabel}</span>
-          </div>
-          <span style={{ color: accent, fontWeight: 600 }}>
-            {String(Math.floor(globalFrame / 30)).padStart(2, "0")}:
-            {String(globalFrame % 30).padStart(2, "0")}f
-          </span>
+          <span
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: 2,
+              backgroundColor: accent,
+              boxShadow: `0 0 12px ${accent}`,
+              flexShrink: 0,
+            }}
+          />
+          <span style={{ color: PALETTE.text }}>{docCode}</span>
+          <span style={{ color: accent, fontWeight: 600 }}>• {sectionLabel}</span>
         </div>
 
-        {/* Barra de progresso fina blueprint */}
+        {/* Barra de progresso limpa e visível no celular */}
         <div
           style={{
             width: "100%",
-            height: 3,
-            backgroundColor: "rgba(56,189,248,0.14)",
-            marginBottom: 20,
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: "rgba(56,189,248,0.18)",
+            marginBottom: 22,
+            overflow: "hidden",
           }}
         >
           <div
@@ -143,42 +139,23 @@ export const SceneShell: React.FC<SceneShellProps> = ({
               width: `${progressPct}%`,
               height: "100%",
               backgroundColor: accent,
-              boxShadow: `0 0 8px ${accent}`,
+              boxShadow: `0 0 10px ${accent}`,
             }}
           />
         </div>
 
         {/* Conteúdo da cena */}
-        <div style={{ position: "relative", width: "100%", height: "calc(100% - 62px)" }}>
+        <div style={{ position: "relative", width: "100%", height: "calc(100% - 76px)" }}>
           {children}
         </div>
-
-        {/* Cantoneiras técnicas */}
-        {[
-          { top: -6, left: -6, borderTop: `2px solid ${accent}`, borderLeft: `2px solid ${accent}` },
-          { top: -6, right: -6, borderTop: `2px solid ${accent}`, borderRight: `2px solid ${accent}` },
-          { bottom: -6, left: -6, borderBottom: `2px solid ${accent}`, borderLeft: `2px solid ${accent}` },
-          { bottom: -6, right: -6, borderBottom: `2px solid ${accent}`, borderRight: `2px solid ${accent}` },
-        ].map((pos, idx) => (
-          <div
-            key={idx}
-            style={{
-              position: "absolute",
-              width: cornerSize,
-              height: cornerSize,
-              pointerEvents: "none",
-              ...pos,
-            }}
-          />
-        ))}
       </div>
 
-      {/* Vinheta suave para profundidade */}
+      {/* Vinheta suave */}
       <AbsoluteFill
         style={{
           pointerEvents: "none",
           background:
-            "radial-gradient(ellipse at center, transparent 58%, rgba(2, 10, 20, 0.58) 100%)",
+            "radial-gradient(ellipse at center, transparent 58%, rgba(2, 10, 20, 0.52) 100%)",
         }}
       />
     </AbsoluteFill>

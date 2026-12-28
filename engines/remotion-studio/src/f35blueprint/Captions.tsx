@@ -19,6 +19,26 @@ interface CaptionSegment {
 
 const SEGMENTS: CaptionSegment[] = (captionsData as { segments: CaptionSegment[] }).segments;
 
+/**
+ * Divide palavras em blocos equilibrados (3–5 palavras por bloco)
+ * evitando palavras órfãs como "do mundo.", "em serviço.", "2088.".
+ */
+function buildBalancedChunks(words: WordTiming[]): WordTiming[][] {
+  const n = words.length;
+  if (n <= 5) return [words];
+  const numChunks = Math.ceil(n / 5);
+  const base = Math.floor(n / numChunks);
+  const rem = n % numChunks;
+  const chunks: WordTiming[][] = [];
+  let idx = 0;
+  for (let i = 0; i < numChunks; i++) {
+    const size = base + (i < rem ? 1 : 0);
+    chunks.push(words.slice(idx, idx + size));
+    idx += size;
+  }
+  return chunks;
+}
+
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -27,15 +47,13 @@ export const Captions: React.FC = () => {
   const activeSeg = SEGMENTS.find((s) => now >= s.start - 0.08 && now <= s.end + 0.14);
   if (!activeSeg) return null;
 
-  // Divide segmentos longos em chunks de até 6 palavras para leitura rápida no TikTok
-  const chunkSize = 6;
-  const words = activeSeg.words;
-  let activeIdx = words.findIndex((w) => now >= w.start && now <= w.end);
-  if (activeIdx === -1) {
-    activeIdx = now < words[0].start ? 0 : words.length - 1;
+  const chunks = buildBalancedChunks(activeSeg.words);
+  let activeChunk = chunks.find(
+    (ch) => now >= ch[0].start - 0.08 && now <= ch[ch.length - 1].end + 0.14
+  );
+  if (!activeChunk) {
+    activeChunk = now < chunks[0][0].start ? chunks[0] : chunks[chunks.length - 1];
   }
-  const chunkIndex = Math.floor(activeIdx / chunkSize);
-  const visibleWords = words.slice(chunkIndex * chunkSize, chunkIndex * chunkSize + chunkSize);
 
   const fadeIn = interpolate(now, [activeSeg.start - 0.08, activeSeg.start + 0.06], [0, 1], {
     extrapolateLeft: "clamp",
@@ -48,7 +66,7 @@ export const Captions: React.FC = () => {
         position: "absolute",
         left: SAFE.left,
         width: SAFE_W,
-        bottom: SAFE.bottom + 24,
+        bottom: 240,
         display: "flex",
         justifyContent: "center",
         pointerEvents: "none",
@@ -61,33 +79,32 @@ export const Captions: React.FC = () => {
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          gap: "6px 10px",
-          padding: "12px 20px",
-          maxWidth: SAFE_W - 12,
-          backgroundColor: "rgba(4, 16, 30, 0.88)",
+          gap: "8px 12px",
+          padding: "16px 24px",
+          maxWidth: SAFE_W,
+          backgroundColor: "rgba(4, 16, 30, 0.92)",
           border: `1.5px solid ${PALETTE.cyanLine}`,
-          borderRadius: 6,
-          boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
+          borderRadius: 10,
+          boxShadow: "0 10px 28px rgba(0,0,0,0.52)",
         }}
       >
-        {visibleWords.map((w, idx) => {
-          const globalIdx = chunkIndex * chunkSize + idx;
-          const isCurrent = globalIdx === activeIdx;
+        {activeChunk.map((w, idx) => {
+          const isCurrent = now >= w.start && now <= w.end;
           const isPast = now > w.end;
           return (
             <span
-              key={`${activeSeg.id}-${globalIdx}-${w.word}`}
+              key={`${activeSeg.id}-${idx}-${w.word}`}
               style={{
                 fontFamily: FONT_DISPLAY,
-                fontSize: 32,
-                fontWeight: isCurrent ? 700 : 600,
+                fontSize: 40,
+                fontWeight: 700,
                 lineHeight: 1.15,
                 color: isCurrent
                   ? PALETTE.amber
                   : isPast
                   ? PALETTE.text
-                  : "rgba(241, 245, 249, 0.72)",
-                textShadow: isCurrent ? "0 0 12px rgba(245,158,11,0.45)" : "none",
+                  : "rgba(241, 245, 249, 0.80)",
+                textShadow: isCurrent ? "0 0 14px rgba(245,158,11,0.45)" : "none",
               }}
             >
               {w.word}

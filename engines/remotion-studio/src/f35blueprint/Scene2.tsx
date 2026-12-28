@@ -1,42 +1,33 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONT_DISPLAY, FONT_MONO, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
+import { FONT_DISPLAY, IMAGES, PALETTE, SCENES, SPRING_CLEAN } from "./constants";
 import { SceneShell } from "./SceneShell";
-import { RADIAL_WIDE_MASK } from "./SvgAssets";
+import { VARIANTS_EDGE_MASK } from "./SvgAssets";
 
 const CALLOUTS = [
   {
     code: "F-35A",
     badge: "CTOL",
-    label: "Convencional",
-    sub: "Pista padrão",
+    label: "Convencional • Pista padrão",
     accent: PALETTE.cyan,
-    startFrame: 62,
-    yTop: "16%",
-    dotY: 168,
-    dotX: 390,
+    startFrame: 28,
+    yTop: "9%",
   },
   {
     code: "F-35B",
     badge: "STOVL",
-    label: "Decolagem curta",
-    sub: "/ pouso vertical",
+    label: "Decolagem curta / vertical",
     accent: PALETTE.amber,
-    startFrame: 96,
-    yTop: "47%",
-    dotY: 405,
-    dotX: 365,
+    startFrame: 66,
+    yTop: "41%",
   },
   {
     code: "F-35C",
     badge: "CV",
-    label: "Porta-aviões",
-    sub: "/ catapulta e cabos",
+    label: "Porta-aviões / catapulta",
     accent: PALETTE.cyan,
-    startFrame: 126,
-    yTop: "77%",
-    dotY: 642,
-    dotX: 390,
+    startFrame: 100,
+    yTop: "73%",
   },
 ] as const;
 
@@ -45,102 +36,75 @@ export const Scene2: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const headerIn = spring({ frame, fps, config: SPRING_CLEAN });
-  const badgeIn = spring({ frame: frame - 16, fps, config: SPRING_CLEAN });
-  const imgIn = spring({ frame: frame - 8, fps, config: SPRING_CLEAN });
-  const footerIn = spring({ frame: frame - 144, fps, config: SPRING_CLEAN });
-
-  const rotY = interpolate(frame, [0, 180], [-3, 1.5], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const imgIn = spring({ frame: frame - 4, fps, config: SPRING_CLEAN });
+  const footerIn = spring({ frame: frame - 46, fps, config: SPRING_CLEAN }); // aparece mais cedo para dar tempo de ler
 
   return (
     <SceneShell
       docCode="JSF-2001"
-      sectionLabel="ORIGEM // 3 VARIANTES"
+      sectionLabel="3 VARIANTES"
       globalFrameOffset={SCENES.scene2.from}
     >
-      {/* Cabeçalho compacto para deixar área livre para a imagem alta */}
+      {/* Cabeçalho + Selo X-35 */}
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          gap: 12,
           opacity: interpolate(headerIn, [0, 1], [0, 1]),
           transform: `translateY(${interpolate(headerIn, [0, 1], [14, 0])}px)`,
         }}
       >
-        <div>
-          <div
-            style={{
-              fontFamily: FONT_MONO,
-              fontSize: 18,
-              color: PALETTE.cyan,
-              letterSpacing: "0.14em",
-              fontWeight: 600,
-            }}
-          >
-            JOINT STRIKE FIGHTER
-          </div>
-          <div
-            style={{
-              fontFamily: FONT_DISPLAY,
-              fontSize: 48,
-              fontWeight: 700,
-              color: PALETTE.text,
-              lineHeight: 1.0,
-              marginTop: 2,
-            }}
-          >
-            3 VERSÕES DO F-35
-          </div>
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontSize: 56,
+            fontWeight: 700,
+            color: PALETTE.text,
+            lineHeight: 1.0,
+          }}
+        >
+          3 VERSÕES DO F-35
         </div>
         <div
           style={{
-            padding: "8px 12px",
+            marginTop: 12,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "8px 16px",
             backgroundColor: PALETTE.amberSoft,
             border: `1.5px solid ${PALETTE.amber}`,
-            borderRadius: 4,
-            fontFamily: FONT_MONO,
-            fontSize: 15,
+            borderRadius: 6,
+            fontFamily: FONT_DISPLAY,
+            fontSize: 24,
             fontWeight: 700,
             color: PALETTE.amber,
-            opacity: interpolate(badgeIn, [0, 1], [0, 1]),
-            whiteSpace: "nowrap",
           }}
         >
-          ★ X-35 &gt; X-32 (2001)
+          ★ X-35 venceu Boeing X-32 (2001)
         </div>
       </div>
 
-      {/* Palco central com 02-f35-variantes (objectFit: contain, escala segura sem encostar no título nem legenda) */}
+      {/* Palco central: imagem vertical sem faixa escura + 3 cards dentro da safe zone */}
       <div
         style={{
           position: "relative",
           width: "100%",
-          height: 820,
-          marginTop: 14,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          height: 870,
+          marginTop: 18,
         }}
       >
-        {/* Imagem vertical das 3 variantes alinhada à esquerda */}
+        {/* Imagem real 02-f35-variantes com blend screen e máscara lateral suave */}
         <div
           style={{
-            position: "relative",
-            width: 490,
-            height: 800,
-            marginLeft: -12,
+            position: "absolute",
+            left: -28,
+            top: 0,
+            width: 470,
+            height: 850,
             opacity: interpolate(imgIn, [0, 1], [0, 1]),
-            transform: `perspective(1200px) rotateX(4deg) rotateY(${rotY}deg) scale(${interpolate(
-              imgIn,
-              [0, 1],
-              [0.94, 1]
-            )})`,
-            maskImage: RADIAL_WIDE_MASK,
-            WebkitMaskImage: RADIAL_WIDE_MASK,
+            transform: `scale(${interpolate(imgIn, [0, 1], [0.95, 1])})`,
+            maskImage: VARIANTS_EDGE_MASK,
+            WebkitMaskImage: VARIANTS_EDGE_MASK,
+            overflow: "hidden",
           }}
         >
           <Img
@@ -150,65 +114,20 @@ export const Scene2: React.FC = () => {
               height: "100%",
               objectFit: "contain",
               objectPosition: "center center",
-              mixBlendMode: "screen",
-              filter: "contrast(1.16) brightness(1.08) saturate(1.14)",
+              mixBlendMode: "lighten",
+              filter: "contrast(1.22) brightness(1.06) saturate(1.16)",
             }}
           />
         </div>
 
-        {/* Linhas de chamada SVG conectando topo/meio/baixo aos 3 labels */}
-        <svg
-          viewBox="0 0 869 820"
-          fill="none"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            pointerEvents: "none",
-          }}
-        >
-          {CALLOUTS.map((c) => {
-            const p = interpolate(frame, [c.startFrame, c.startFrame + 24], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            });
-            const dashLen = 190;
-            return (
-              <g key={c.code} opacity={p > 0.02 ? 1 : 0}>
-                <line
-                  x1={c.dotX}
-                  y1={c.dotY}
-                  x2={505}
-                  y2={c.dotY}
-                  stroke={c.accent}
-                  strokeWidth="2.4"
-                  strokeDasharray={dashLen}
-                  strokeDashoffset={dashLen * (1 - p)}
-                />
-                <circle cx={c.dotX} cy={c.dotY} r="6" fill={c.accent} opacity={p} />
-                <circle
-                  cx={c.dotX}
-                  cy={c.dotY}
-                  r={12 + p * 6}
-                  fill="none"
-                  stroke={c.accent}
-                  strokeWidth="1.5"
-                  opacity={p * 0.55}
-                />
-              </g>
-            );
-          })}
-        </svg>
-
-        {/* Coluna de badges sincronizados com a voz */}
+        {/* 3 cards à direita respeitando rigidamente SAFE.right (150px) */}
         <div
           style={{
             position: "absolute",
             right: 0,
             top: 0,
-            width: 360,
-            height: 820,
+            width: 446,
+            height: 850,
           }}
         >
           {CALLOUTS.map((c) => {
@@ -220,22 +139,22 @@ export const Scene2: React.FC = () => {
                   position: "absolute",
                   top: c.yTop,
                   right: 0,
-                  width: 356,
-                  padding: "16px 18px",
+                  width: 446,
+                  padding: "18px 20px",
                   backgroundColor: PALETTE.panelStrong,
                   border: `1.5px solid ${c.accent}`,
-                  borderLeft: `5px solid ${c.accent}`,
-                  borderRadius: 6,
+                  borderLeft: `6px solid ${c.accent}`,
+                  borderRadius: 8,
                   opacity: interpolate(p, [0, 1], [0, 1]),
-                  transform: `translateX(${interpolate(p, [0, 1], [26, 0])}px)`,
-                  boxShadow: "0 10px 24px rgba(0,0,0,0.42)",
+                  transform: `translateX(${interpolate(p, [0, 1], [24, 0])}px)`,
+                  boxShadow: "0 10px 24px rgba(0,0,0,0.48)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span
                     style={{
                       fontFamily: FONT_DISPLAY,
-                      fontSize: 34,
+                      fontSize: 38,
                       fontWeight: 700,
                       color: PALETTE.text,
                       lineHeight: 1,
@@ -245,13 +164,13 @@ export const Scene2: React.FC = () => {
                   </span>
                   <span
                     style={{
-                      padding: "3px 8px",
-                      fontFamily: FONT_MONO,
-                      fontSize: 14,
+                      padding: "4px 10px",
+                      fontFamily: FONT_DISPLAY,
+                      fontSize: 18,
                       fontWeight: 700,
                       color: PALETTE.bg,
                       backgroundColor: c.accent,
-                      borderRadius: 3,
+                      borderRadius: 4,
                     }}
                   >
                     {c.badge}
@@ -259,14 +178,15 @@ export const Scene2: React.FC = () => {
                 </div>
                 <div
                   style={{
-                    marginTop: 6,
-                    fontFamily: FONT_MONO,
-                    fontSize: 18,
-                    color: PALETTE.textMuted,
-                    lineHeight: 1.25,
+                    marginTop: 8,
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 24,
+                    fontWeight: 500,
+                    color: PALETTE.textSoft,
+                    lineHeight: 1.28,
                   }}
                 >
-                  {c.label} {c.sub}
+                  {c.label}
                 </div>
               </div>
             );
@@ -274,18 +194,21 @@ export const Scene2: React.FC = () => {
         </div>
       </div>
 
-      {/* Rodapé substituição (acima das legendas) */}
+      {/* Rodapé substituição: aparece cedo (~170f globais = 50f locais) com >=24px */}
       <div
         style={{
-          marginTop: 6,
-          padding: "11px 16px",
-          backgroundColor: "rgba(56,189,248,0.08)",
-          border: `1px dashed ${PALETTE.cyanLine}`,
-          borderRadius: 4,
-          fontFamily: FONT_MONO,
-          fontSize: 18,
+          marginTop: 8,
+          padding: "16px 20px",
+          backgroundColor: PALETTE.panelStrong,
+          border: `1.5px solid ${PALETTE.cyanLine}`,
+          borderLeft: `6px solid ${PALETTE.cyan}`,
+          borderRadius: 8,
+          fontFamily: FONT_DISPLAY,
+          fontSize: 24,
+          fontWeight: 600,
           color: PALETTE.text,
           opacity: interpolate(footerIn, [0, 1], [0, 1]),
+          transform: `translateY(${interpolate(footerIn, [0, 1], [12, 0])}px)`,
         }}
       >
         <span style={{ color: PALETTE.cyan, fontWeight: 700 }}>SUBSTITUI: </span>

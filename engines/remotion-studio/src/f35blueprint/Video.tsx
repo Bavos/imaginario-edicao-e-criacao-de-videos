@@ -20,8 +20,8 @@ export const F35BlueprintVideo: React.FC<F35BlueprintVideoProps> = ({
 }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
-      {/* Narração masculina pt-BR (normalizada para -14 LUFS no GitHub Actions) */}
-      <Audio src={staticFile(AUDIO_FILE)} volume={1} />
+      {/* Narração masculina pt-BR (pico bruto -1.51 dBFS, atenuada para 0.72 na mixagem + alimiter/loudnorm no CI) */}
+      <Audio src={staticFile(AUDIO_FILE)} volume={0.72} />
 
       <Sequence from={SCENES.scene1.from} durationInFrames={SCENES.scene1.duration}>
         <Scene1 />

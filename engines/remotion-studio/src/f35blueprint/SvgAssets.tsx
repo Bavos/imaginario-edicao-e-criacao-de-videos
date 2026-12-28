@@ -2,7 +2,8 @@ import React from "react";
 import { PALETTE } from "./constants";
 
 /**
- * Overlays técnicos puros em SVG (sem silhuetas de caça ou motor — agora usamos as 4 imagens blueprint reais).
+ * Overlays técnicos puros em SVG + máscaras suaves que dissolvem
+ * 12–16% das bordas das imagens blueprint diretamente no fundo #071A2F.
  */
 export const ReticleOverlay: React.FC<{
   size?: number;
@@ -10,7 +11,7 @@ export const ReticleOverlay: React.FC<{
   opacity?: number;
   rotation?: number;
   style?: React.CSSProperties;
-}> = ({ size = 340, accent = PALETTE.cyan, opacity = 0.35, rotation = 0, style }) => (
+}> = ({ size = 340, accent = PALETTE.cyan, opacity = 0.28, rotation = 0, style }) => (
   <svg
     viewBox="0 0 240 240"
     fill="none"
@@ -34,8 +35,10 @@ export const ReticleOverlay: React.FC<{
   </svg>
 );
 
+// Máscara radial suave que dissolve bordas retangulares em perspectivas 2.5D
 export const RADIAL_BLUEPRINT_MASK =
-  "radial-gradient(ellipse 76% 74% at 50% 50%, #000 54%, rgba(0,0,0,0.65) 76%, transparent 100%)";
+  "radial-gradient(ellipse 68% 66% at 50% 50%, #000 44%, rgba(0,0,0,0.68) 66%, rgba(0,0,0,0.18) 84%, transparent 100%)";
 
-export const RADIAL_WIDE_MASK =
-  "radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, rgba(0,0,0,0.72) 82%, transparent 100%)";
+// Máscara vertical/horizontal para a imagem alta das 3 variantes (sem faixa escura nas bordas)
+export const VARIANTS_EDGE_MASK =
+  "linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%)";
