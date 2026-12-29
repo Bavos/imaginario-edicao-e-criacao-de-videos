@@ -6,12 +6,12 @@ on:
       composition_id:
         description: "ID da composição Remotion"
         required: false
-        default: "SwarmAntigravity"
+        default: "AssistenteYoutubeBlockbuster45s"
         type: string
       output_name:
         description: "Nome do arquivo de saída (sem extensão)"
         required: false
-        default: "swarm-antigravity-iamazing"
+        default: "assistente-youtube-blockbuster-45s"
         type: string
 
 permissions:
@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      COMPOSITION_ID: ${{ inputs.composition_id || 'SwarmAntigravity' }}
-      OUTPUT_NAME: ${{ inputs.output_name || 'swarm-antigravity-iamazing' }}
+      COMPOSITION_ID: ${{ inputs.composition_id || 'AssistenteYoutubeBlockbuster45s' }}
+      OUTPUT_NAME: ${{ inputs.output_name || 'assistente-youtube-blockbuster-45s' }}
     defaults:
       run:
         shell: bash

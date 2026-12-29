@@ -108,6 +108,14 @@ import {
   TOTAL_FRAMES as F35_ISO_FRAMES,
   W as F35_ISO_W,
 } from "./f35iso/constants";
+import { AssistenteYoutubeVideo } from "./assistenteyoutube/Video";
+import {
+  COMPOSITION_ID as YT_ID,
+  FPS as YT_FPS,
+  H as YT_H,
+  TOTAL_FRAMES as YT_FRAMES,
+  W as YT_W,
+} from "./assistenteyoutube/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -261,6 +269,14 @@ export const RemotionRoot: React.FC = () => {
         fps={F35_ISO_FPS}
         width={F35_ISO_W}
         height={F35_ISO_H}
+      />
+      <Composition
+        id={YT_ID}
+        component={AssistenteYoutubeVideo}
+        durationInFrames={YT_FRAMES}
+        fps={YT_FPS}
+        width={YT_W}
+        height={YT_H}
       />
     </>
   );

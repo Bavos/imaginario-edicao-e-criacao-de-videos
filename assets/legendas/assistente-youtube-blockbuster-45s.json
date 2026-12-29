@@ -1,0 +1,574 @@
+{
+  "project": "assistente-youtube-blockbuster-45s",
+  "audio": "assets/audio/assistente-youtube-blockbuster-45s.wav",
+  "language": "pt",
+  "duration": 45.0,
+  "voice_end": 44.038,
+  "voice_model": "gemini-3.8-flash-tts",
+  "voice_name": "Puck",
+  "method": "síntese por cena (Gemini TTS Puck / gemini-3.8-flash-tts pt-BR) + gemini-transcribe-1 word_timestamps",
+  "raw_peak_dbfs": -1.22,
+  "raw_clipped_samples": 0,
+  "raw_clips_stats": [
+    {
+      "scene_id": "scene1_hook",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "channels": 1,
+      "sample_rate": 24000,
+      "frames": 128160,
+      "duration_s": 5.34,
+      "peak_lin": 0.8692,
+      "peak_dbfs": -1.22,
+      "rms_dbfs": -16.0,
+      "clipped_samples": 0
+    },
+    {
+      "scene_id": "scene2_problema",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "channels": 1,
+      "sample_rate": 24000,
+      "frames": 117120,
+      "duration_s": 4.88,
+      "peak_lin": 0.84564,
+      "peak_dbfs": -1.46,
+      "rms_dbfs": -15.14,
+      "clipped_samples": 0
+    },
+    {
+      "scene_id": "scene3_solucao",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "channels": 1,
+      "sample_rate": 24000,
+      "frames": 118080,
+      "duration_s": 4.92,
+      "peak_lin": 0.85718,
+      "peak_dbfs": -1.34,
+      "rms_dbfs": -15.76,
+      "clipped_samples": 0
+    },
+    {
+      "scene_id": "scene4_pesquisa",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "channels": 1,
+      "sample_rate": 24000,
+      "frames": 128160,
+      "duration_s": 5.34,
+      "peak_lin": 0.84781,
+      "peak_dbfs": -1.43,
+      "rms_dbfs": -16.53,
+      "clipped_samples": 0
+    },
+    {
+      "scene_id": "scene5_seguranca",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "channels": 1,
+      "sample_rate": 24000,
+      "frames": 132960,
+      "duration_s": 5.54,
+      "peak_lin": 0.86777,
+      "peak_dbfs": -1.23,
+      "rms_dbfs": -16.59,
+      "clipped_samples": 0
+    },
+    {
+      "scene_id": "scene6_cta",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "channels": 1,
+      "sample_rate": 24000,
+      "frames": 144720,
+      "duration_s": 6.03,
+      "peak_lin": 0.77011,
+      "peak_dbfs": -2.27,
+      "rms_dbfs": -17.53,
+      "clipped_samples": 0
+    }
+  ],
+  "final_wav_stats": {
+    "channels": 1,
+    "sample_rate": 48000,
+    "frames": 2160000,
+    "duration_s": 45.0,
+    "peak_lin": 0.70792,
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -19.86,
+    "clipped_samples": 0
+  },
+  "text": "Cansado de perder tempo postando vídeos? E se um robô fizesse quase tudo por você? Ferramentas prontas cobram caro e têm limite. Quando a cota acaba, seu trabalho trava. Criamos nosso próprio agente inteligente. Ele usa o navegador já logado, como um humano. Antes de postar, ele pesquisa termos, horários e referências. Sem adivinhação. Ele sobe o arquivo, escreve título e descrição e salva como Não listado para você aprovar. Um único comando. Seu próprio assistente. Mais tempo para criar. Menos trabalho repetitivo.",
+  "segments": [
+    {
+      "id": 0,
+      "scene_id": "scene1_hook",
+      "start": 0.36,
+      "end": 5.7,
+      "text": "Cansado de perder tempo postando vídeos? E se um robô fizesse quase tudo por você?",
+      "words": [
+        {
+          "word": "Cansado",
+          "start": 0.44,
+          "end": 0.88
+        },
+        {
+          "word": "de",
+          "start": 0.88,
+          "end": 1.04
+        },
+        {
+          "word": "perder",
+          "start": 1.04,
+          "end": 1.52
+        },
+        {
+          "word": "tempo",
+          "start": 1.52,
+          "end": 1.88
+        },
+        {
+          "word": "postando",
+          "start": 1.88,
+          "end": 2.24
+        },
+        {
+          "word": "vídeos?",
+          "start": 2.24,
+          "end": 2.84
+        },
+        {
+          "word": "E",
+          "start": 2.84,
+          "end": 2.96
+        },
+        {
+          "word": "se",
+          "start": 2.96,
+          "end": 3.12
+        },
+        {
+          "word": "um",
+          "start": 3.12,
+          "end": 3.28
+        },
+        {
+          "word": "robô",
+          "start": 3.28,
+          "end": 3.8
+        },
+        {
+          "word": "fizesse",
+          "start": 3.8,
+          "end": 4.4
+        },
+        {
+          "word": "quase",
+          "start": 4.4,
+          "end": 4.92
+        },
+        {
+          "word": "tudo",
+          "start": 4.92,
+          "end": 5.2
+        },
+        {
+          "word": "por",
+          "start": 5.2,
+          "end": 5.36
+        },
+        {
+          "word": "você?",
+          "start": 5.36,
+          "end": 5.56
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "scene_id": "scene2_problema",
+      "start": 7.36,
+      "end": 12.24,
+      "text": "Ferramentas prontas cobram caro e têm limite. Quando a cota acaba, seu trabalho trava.",
+      "words": [
+        {
+          "word": "Ferramentas",
+          "start": 7.48,
+          "end": 8.08
+        },
+        {
+          "word": "prontas",
+          "start": 8.08,
+          "end": 8.44
+        },
+        {
+          "word": "cobram",
+          "start": 8.44,
+          "end": 8.8
+        },
+        {
+          "word": "caro",
+          "start": 8.8,
+          "end": 9.08
+        },
+        {
+          "word": "e",
+          "start": 9.08,
+          "end": 9.16
+        },
+        {
+          "word": "têm",
+          "start": 9.16,
+          "end": 9.32
+        },
+        {
+          "word": "limite.",
+          "start": 9.32,
+          "end": 9.96
+        },
+        {
+          "word": "Quando",
+          "start": 9.96,
+          "end": 10.16
+        },
+        {
+          "word": "a",
+          "start": 10.16,
+          "end": 10.32
+        },
+        {
+          "word": "cota",
+          "start": 10.32,
+          "end": 10.56
+        },
+        {
+          "word": "acaba,",
+          "start": 10.56,
+          "end": 11.12
+        },
+        {
+          "word": "seu",
+          "start": 11.12,
+          "end": 11.36
+        },
+        {
+          "word": "trabalho",
+          "start": 11.36,
+          "end": 11.84
+        },
+        {
+          "word": "trava.",
+          "start": 11.84,
+          "end": 12.12
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scene_id": "scene3_solucao",
+      "start": 14.36,
+      "end": 19.28,
+      "text": "Criamos nosso próprio agente inteligente. Ele usa o navegador já logado, como um humano.",
+      "words": [
+        {
+          "word": "Criamos",
+          "start": 14.44,
+          "end": 14.84
+        },
+        {
+          "word": "nosso",
+          "start": 14.84,
+          "end": 15.08
+        },
+        {
+          "word": "próprio",
+          "start": 15.08,
+          "end": 15.56
+        },
+        {
+          "word": "agente",
+          "start": 15.56,
+          "end": 15.96
+        },
+        {
+          "word": "inteligente.",
+          "start": 15.96,
+          "end": 16.76
+        },
+        {
+          "word": "Ele",
+          "start": 16.76,
+          "end": 16.96
+        },
+        {
+          "word": "usa",
+          "start": 16.96,
+          "end": 17.12
+        },
+        {
+          "word": "o",
+          "start": 17.12,
+          "end": 17.24
+        },
+        {
+          "word": "navegador",
+          "start": 17.24,
+          "end": 17.84
+        },
+        {
+          "word": "já",
+          "start": 17.84,
+          "end": 18.08
+        },
+        {
+          "word": "logado,",
+          "start": 18.08,
+          "end": 18.6
+        },
+        {
+          "word": "como",
+          "start": 18.6,
+          "end": 18.8
+        },
+        {
+          "word": "um",
+          "start": 18.8,
+          "end": 18.92
+        },
+        {
+          "word": "humano.",
+          "start": 18.92,
+          "end": 19.16
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scene_id": "scene4_pesquisa",
+      "start": 22.36,
+      "end": 27.7,
+      "text": "Antes de postar, ele pesquisa termos, horários e referências. Sem adivinhação.",
+      "words": [
+        {
+          "word": "Antes",
+          "start": 22.48,
+          "end": 22.76
+        },
+        {
+          "word": "de",
+          "start": 22.76,
+          "end": 22.96
+        },
+        {
+          "word": "postar,",
+          "start": 22.96,
+          "end": 23.48
+        },
+        {
+          "word": "ele",
+          "start": 23.48,
+          "end": 23.72
+        },
+        {
+          "word": "pesquisa",
+          "start": 23.72,
+          "end": 24.36
+        },
+        {
+          "word": "termos,",
+          "start": 24.36,
+          "end": 25.0
+        },
+        {
+          "word": "horários",
+          "start": 25.0,
+          "end": 25.6
+        },
+        {
+          "word": "e",
+          "start": 25.6,
+          "end": 25.76
+        },
+        {
+          "word": "referências.",
+          "start": 25.76,
+          "end": 26.76
+        },
+        {
+          "word": "Sem",
+          "start": 26.76,
+          "end": 27.04
+        },
+        {
+          "word": "adivinhação.",
+          "start": 27.04,
+          "end": 27.56
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scene_id": "scene5_seguranca",
+      "start": 30.36,
+      "end": 35.895,
+      "text": "Ele sobe o arquivo, escreve título e descrição e salva como Não listado para você aprovar.",
+      "words": [
+        {
+          "word": "Ele",
+          "start": 30.4,
+          "end": 30.56
+        },
+        {
+          "word": "sobe",
+          "start": 30.56,
+          "end": 30.84
+        },
+        {
+          "word": "o",
+          "start": 30.84,
+          "end": 30.92
+        },
+        {
+          "word": "arquivo,",
+          "start": 30.92,
+          "end": 31.56
+        },
+        {
+          "word": "escreve",
+          "start": 31.56,
+          "end": 32.16
+        },
+        {
+          "word": "título",
+          "start": 32.16,
+          "end": 32.52
+        },
+        {
+          "word": "e",
+          "start": 32.52,
+          "end": 32.64
+        },
+        {
+          "word": "descrição",
+          "start": 32.64,
+          "end": 33.48
+        },
+        {
+          "word": "e",
+          "start": 33.48,
+          "end": 33.72
+        },
+        {
+          "word": "salva",
+          "start": 33.72,
+          "end": 34.12
+        },
+        {
+          "word": "como",
+          "start": 34.12,
+          "end": 34.36
+        },
+        {
+          "word": "Não",
+          "start": 34.36,
+          "end": 34.64
+        },
+        {
+          "word": "listado",
+          "start": 34.64,
+          "end": 35.08
+        },
+        {
+          "word": "para",
+          "start": 35.08,
+          "end": 35.24
+        },
+        {
+          "word": "você",
+          "start": 35.24,
+          "end": 35.48
+        },
+        {
+          "word": "aprovar.",
+          "start": 35.48,
+          "end": 35.76
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scene_id": "scene6_cta",
+      "start": 38.22,
+      "end": 44.038,
+      "text": "Um único comando. Seu próprio assistente. Mais tempo para criar. Menos trabalho repetitivo.",
+      "words": [
+        {
+          "word": "Um",
+          "start": 38.34,
+          "end": 38.46
+        },
+        {
+          "word": "único",
+          "start": 38.46,
+          "end": 38.94
+        },
+        {
+          "word": "comando.",
+          "start": 38.94,
+          "end": 39.58
+        },
+        {
+          "word": "Seu",
+          "start": 39.58,
+          "end": 39.86
+        },
+        {
+          "word": "próprio",
+          "start": 39.86,
+          "end": 40.3
+        },
+        {
+          "word": "assistente.",
+          "start": 40.3,
+          "end": 41.3
+        },
+        {
+          "word": "Mais",
+          "start": 41.3,
+          "end": 41.62
+        },
+        {
+          "word": "tempo",
+          "start": 41.62,
+          "end": 41.9
+        },
+        {
+          "word": "para",
+          "start": 41.9,
+          "end": 42.06
+        },
+        {
+          "word": "criar.",
+          "start": 42.06,
+          "end": 42.7
+        },
+        {
+          "word": "Menos",
+          "start": 42.7,
+          "end": 43.06
+        },
+        {
+          "word": "trabalho",
+          "start": 43.06,
+          "end": 43.42
+        },
+        {
+          "word": "repetitivo.",
+          "start": 43.42,
+          "end": 43.9
+        }
+      ]
+    }
+  ]
+}
