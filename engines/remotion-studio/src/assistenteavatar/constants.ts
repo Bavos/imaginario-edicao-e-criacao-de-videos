@@ -4,7 +4,7 @@ export const OUTPUT_NAME = "assistente-youtube-avatar-explainer-45s";
 export const W = 1080;
 export const H = 1920;
 export const FPS = 30;
-export const TOTAL_FRAMES = 1350; // 45s exatos @ 30fps
+export const TOTAL_FRAMES = 1470; // 45s conteúdo + 4s CTA final Iamazing School = 49s @ 30fps
 
 // Safe Zones mobile rígidas (px)
 export const SAFE = {
@@ -34,14 +34,15 @@ export const PALETTE = {
 export const FONT_DISPLAY = '"Montserrat", "Inter", system-ui, sans-serif';
 export const FONT_BODY = '"Inter", "Montserrat", system-ui, sans-serif';
 
-// Cenas exatas — soma = 1350 frames (45s @ 30fps)
+// Cenas exatas — soma = 1470 frames (49s @ 30fps)
 export const SCENES = {
-  scene1: { from: 0, duration: 210 },   // 00:00–00:07 (Hook)
-  scene2: { from: 210, duration: 210 }, // 00:07–00:14 (O Problema)
-  scene3: { from: 420, duration: 240 }, // 00:14–00:22 (A Solução)
-  scene4: { from: 660, duration: 240 }, // 00:22–00:30 (Pesquisa & Estratégia)
-  scene5: { from: 900, duration: 240 }, // 00:30–00:38 (Segurança & Controle)
-  scene6: { from: 1140, duration: 210 }, // 00:38–00:45 (Fechamento / CTA)
+  scene1: { from: 0, duration: 210 },    // 00:00–00:07 (Hook)
+  scene2: { from: 210, duration: 210 },  // 00:07–00:14 (O Problema)
+  scene3: { from: 420, duration: 240 },  // 00:14–00:22 (A Solução)
+  scene4: { from: 660, duration: 240 },  // 00:22–00:30 (Pesquisa & Estratégia)
+  scene5: { from: 900, duration: 240 },  // 00:30–00:38 (Segurança & Controle)
+  scene6: { from: 1140, duration: 210 }, // 00:38–00:45 (Fechamento)
+  scene7: { from: 1350, duration: 120 }, // 00:45–00:49 (CTA Iamazing School)
 } as const;
 
 // 6 sprites RGBA reais em assets/assistente-youtube-avatar/ (espelhados no CI)
@@ -130,4 +131,7 @@ export const SFX_CUES: SfxCue[] = [
   { frame: 1168, file: "pop-blockbuster.wav", volume: 0.17, durationInFrames: 16 },
   { frame: 1239, file: "chime-aprovacao.wav", volume: 0.18, durationInFrames: 20 },
   { frame: 1281, file: "pop-blockbuster.wav", volume: 0.17, durationInFrames: 16 },
+  { frame: 1350, file: "whoosh-80s.wav", volume: 0.18, durationInFrames: 22 },
+  { frame: 1366, file: "chime-aprovacao.wav", volume: 0.19, durationInFrames: 20 },
+  { frame: 1390, file: "pop-blockbuster.wav", volume: 0.16, durationInFrames: 16 },
 ];

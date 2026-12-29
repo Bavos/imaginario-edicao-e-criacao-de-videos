@@ -15,6 +15,7 @@ import { Scene3 } from "./Scene3";
 import { Scene4 } from "./Scene4";
 import { Scene5 } from "./Scene5";
 import { Scene6 } from "./Scene6";
+import { Scene7Cta } from "./Scene7Cta";
 
 export const AssistenteYoutubeAvatarVideo: React.FC = () => {
   return (
@@ -44,6 +45,10 @@ export const AssistenteYoutubeAvatarVideo: React.FC = () => {
 
       <Sequence from={SCENES.scene6.from} durationInFrames={SCENES.scene6.duration}>
         <Scene6 />
+      </Sequence>
+
+      <Sequence from={SCENES.scene7.from} durationInFrames={SCENES.scene7.duration}>
+        <Scene7Cta />
       </Sequence>
 
       {/* Legendas em bottom: 380px dentro da área segura */}
