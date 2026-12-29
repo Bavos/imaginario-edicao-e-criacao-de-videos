@@ -116,6 +116,14 @@ import {
   TOTAL_FRAMES as YT_FRAMES,
   W as YT_W,
 } from "./assistenteyoutube/constants";
+import { AssistenteYoutubeAvatarVideo } from "./assistenteavatar/Video";
+import {
+  COMPOSITION_ID as YT_AVATAR_ID,
+  FPS as YT_AVATAR_FPS,
+  H as YT_AVATAR_H,
+  TOTAL_FRAMES as YT_AVATAR_FRAMES,
+  W as YT_AVATAR_W,
+} from "./assistenteavatar/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -277,6 +285,14 @@ export const RemotionRoot: React.FC = () => {
         fps={YT_FPS}
         width={YT_W}
         height={YT_H}
+      />
+      <Composition
+        id={YT_AVATAR_ID}
+        component={AssistenteYoutubeAvatarVideo}
+        durationInFrames={YT_AVATAR_FRAMES}
+        fps={YT_AVATAR_FPS}
+        width={YT_AVATAR_W}
+        height={YT_AVATAR_H}
       />
     </>
   );

@@ -6,12 +6,12 @@ on:
       composition_id:
         description: "ID da composição Remotion"
         required: false
-        default: "AssistenteYoutubeBlockbuster45s"
+        default: "AssistenteYoutubeAvatarExplainer45s"
         type: string
       output_name:
         description: "Nome do arquivo de saída (sem extensão)"
         required: false
-        default: "assistente-youtube-blockbuster-45s"
+        default: "assistente-youtube-avatar-explainer-45s"
         type: string
 
 permissions:
@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      COMPOSITION_ID: ${{ inputs.composition_id || 'AssistenteYoutubeBlockbuster45s' }}
-      OUTPUT_NAME: ${{ inputs.output_name || 'assistente-youtube-blockbuster-45s' }}
+      COMPOSITION_ID: ${{ inputs.composition_id || 'AssistenteYoutubeAvatarExplainer45s' }}
+      OUTPUT_NAME: ${{ inputs.output_name || 'assistente-youtube-avatar-explainer-45s' }}
     defaults:
       run:
         shell: bash
@@ -118,6 +118,16 @@ jobs:
             cp -v "${SRC_DIR}"/*.jpeg "${DST_DIR}/" 2>/dev/null || true
             cp -v "${SRC_DIR}"/*.jpg "${DST_DIR}/" 2>/dev/null || true
             cp -v "${SRC_DIR}"/*.png "${DST_DIR}/" 2>/dev/null || true
+            ls -lh "${DST_DIR}/"
+          fi
+
+      - name: Espelhar sprites do avatar (assistente-youtube-avatar -> assets/)
+        run: |
+          SRC_DIR="engines/remotion-studio/public/assets/assistente-youtube-avatar"
+          DST_DIR="assets/assistente-youtube-avatar"
+          if [ -d "$SRC_DIR" ]; then
+            mkdir -p "$DST_DIR"
+            cp -v "${SRC_DIR}"/* "${DST_DIR}/" 2>/dev/null || true
             ls -lh "${DST_DIR}/"
           fi
 
