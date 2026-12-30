@@ -124,6 +124,14 @@ import {
   TOTAL_FRAMES as YT_AVATAR_FRAMES,
   W as YT_AVATAR_W,
 } from "./assistenteavatar/constants";
+import { GeminiHackVideo } from "./geminihack/Video";
+import {
+  COMPOSITION_ID as HACK_ID,
+  FPS as HACK_FPS,
+  H as HACK_H,
+  TOTAL_FRAMES as HACK_FRAMES,
+  W as HACK_W,
+} from "./geminihack/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -293,6 +301,14 @@ export const RemotionRoot: React.FC = () => {
         fps={YT_AVATAR_FPS}
         width={YT_AVATAR_W}
         height={YT_AVATAR_H}
+      />
+      <Composition
+        id={HACK_ID}
+        component={GeminiHackVideo}
+        durationInFrames={HACK_FRAMES}
+        fps={HACK_FPS}
+        width={HACK_W}
+        height={HACK_H}
       />
     </>
   );

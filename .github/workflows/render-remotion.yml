@@ -6,12 +6,12 @@ on:
       composition_id:
         description: "ID da composição Remotion"
         required: false
-        default: "AssistenteYoutubeAvatarExplainer45s"
+        default: "GeminiHackHudTatico30s"
         type: string
       output_name:
         description: "Nome do arquivo de saída (sem extensão)"
         required: false
-        default: "assistente-youtube-avatar-explainer-45s"
+        default: "gemini-hack-hud-tatico-30s"
         type: string
 
 permissions:
@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      COMPOSITION_ID: ${{ inputs.composition_id || 'AssistenteYoutubeAvatarExplainer45s' }}
-      OUTPUT_NAME: ${{ inputs.output_name || 'assistente-youtube-avatar-explainer-45s' }}
+      COMPOSITION_ID: ${{ inputs.composition_id || 'GeminiHackHudTatico30s' }}
+      OUTPUT_NAME: ${{ inputs.output_name || 'gemini-hack-hud-tatico-30s' }}
     defaults:
       run:
         shell: bash

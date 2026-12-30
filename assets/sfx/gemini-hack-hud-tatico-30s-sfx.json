@@ -1,0 +1,102 @@
+{
+  "project": "gemini-hack-hud-tatico-30s",
+  "fps": 30,
+  "volume_sfx_range": [
+    0.14,
+    0.2
+  ],
+  "voz": {
+    "arquivo": "assets/audio/gemini-hack-hud-tatico-30s.wav",
+    "volume_remotion": 0.75,
+    "raw_peak_dbfs": -1.43,
+    "raw_clipped_samples": 0,
+    "final_peak_dbfs": -3.0,
+    "voice_end": 29.076
+  },
+  "sfx": [
+    {
+      "frame": 2,
+      "tipo": "impact",
+      "arquivo": "impact-80s.wav",
+      "volume": 0.16,
+      "durationInFrames": 22
+    },
+    {
+      "frame": 24,
+      "tipo": "beep",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.14,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 120,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 152,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 14
+    },
+    {
+      "frame": 205,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.15,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 285,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 345,
+      "tipo": "beep",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.15,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 510,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 556,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 14
+    },
+    {
+      "frame": 750,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.18,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 790,
+      "tipo": "riser",
+      "arquivo": "riser-blockbuster.wav",
+      "volume": 0.14,
+      "durationInFrames": 24
+    },
+    {
+      "frame": 815,
+      "tipo": "impact",
+      "arquivo": "impact-80s.wav",
+      "volume": 0.16,
+      "durationInFrames": 20
+    }
+  ]
+}
