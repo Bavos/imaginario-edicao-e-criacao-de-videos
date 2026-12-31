@@ -6,12 +6,12 @@ on:
       composition_id:
         description: "ID da composição Remotion"
         required: false
-        default: "GeminiHackHudTatico30s"
+        default: "ImaginarioStudio45s"
         type: string
       output_name:
         description: "Nome do arquivo de saída (sem extensão)"
         required: false
-        default: "gemini-hack-hud-tatico-30s"
+        default: "imaginario-studio-45s"
         type: string
 
 permissions:
@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      COMPOSITION_ID: ${{ inputs.composition_id || 'GeminiHackHudTatico30s' }}
-      OUTPUT_NAME: ${{ inputs.output_name || 'gemini-hack-hud-tatico-30s' }}
+      COMPOSITION_ID: ${{ inputs.composition_id || 'ImaginarioStudio45s' }}
+      OUTPUT_NAME: ${{ inputs.output_name || 'imaginario-studio-45s' }}
     defaults:
       run:
         shell: bash
@@ -125,6 +125,16 @@ jobs:
         run: |
           SRC_DIR="engines/remotion-studio/public/assets/assistente-youtube-avatar"
           DST_DIR="assets/assistente-youtube-avatar"
+          if [ -d "$SRC_DIR" ]; then
+            mkdir -p "$DST_DIR"
+            cp -v "${SRC_DIR}"/* "${DST_DIR}/" 2>/dev/null || true
+            ls -lh "${DST_DIR}/"
+          fi
+
+      - name: Espelhar visuais Nano Banana 3 (imaginario-studio-45s -> assets/)
+        run: |
+          SRC_DIR="engines/remotion-studio/public/assets/imaginario-studio-45s"
+          DST_DIR="assets/imaginario-studio-45s"
           if [ -d "$SRC_DIR" ]; then
             mkdir -p "$DST_DIR"
             cp -v "${SRC_DIR}"/* "${DST_DIR}/" 2>/dev/null || true

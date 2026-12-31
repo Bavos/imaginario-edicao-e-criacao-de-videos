@@ -132,6 +132,14 @@ import {
   TOTAL_FRAMES as HACK_FRAMES,
   W as HACK_W,
 } from "./geminihack/constants";
+import { ImaginarioStudioVideo } from "./imaginariostudio/Video";
+import {
+  COMPOSITION_ID as IMAG_ID,
+  FPS as IMAG_FPS,
+  H as IMAG_H,
+  TOTAL_FRAMES as IMAG_FRAMES,
+  W as IMAG_W,
+} from "./imaginariostudio/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -309,6 +317,14 @@ export const RemotionRoot: React.FC = () => {
         fps={HACK_FPS}
         width={HACK_W}
         height={HACK_H}
+      />
+      <Composition
+        id={IMAG_ID}
+        component={ImaginarioStudioVideo}
+        durationInFrames={IMAG_FRAMES}
+        fps={IMAG_FPS}
+        width={IMAG_W}
+        height={IMAG_H}
       />
     </>
   );

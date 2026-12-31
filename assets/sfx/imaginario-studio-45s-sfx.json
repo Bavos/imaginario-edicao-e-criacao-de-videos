@@ -1,0 +1,137 @@
+{
+  "project": "imaginario-studio-45s",
+  "fps": 30,
+  "volume_sfx_range": [
+    0.14,
+    0.2
+  ],
+  "voz": {
+    "arquivo": "assets/audio/imaginario-studio-45s.wav",
+    "volume_remotion": 0.75,
+    "raw_peak_dbfs": -1.66,
+    "raw_clipped_samples": 0,
+    "final_peak_dbfs": -3.0,
+    "voice_end": 44.098
+  },
+  "sfx": [
+    {
+      "frame": 10,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.14,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 206,
+      "tipo": "riser",
+      "arquivo": "riser-blockbuster.wav",
+      "volume": 0.15,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 212,
+      "tipo": "impact",
+      "arquivo": "impact-80s.wav",
+      "volume": 0.15,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 390,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 440,
+      "tipo": "pop",
+      "arquivo": "pop-blockbuster.wav",
+      "volume": 0.14,
+      "durationInFrames": 14
+    },
+    {
+      "frame": 495,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 12
+    },
+    {
+      "frame": 555,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 12
+    },
+    {
+      "frame": 620,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 12
+    },
+    {
+      "frame": 680,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.15,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 750,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 840,
+      "tipo": "pop",
+      "arquivo": "pop-blockbuster.wav",
+      "volume": 0.15,
+      "durationInFrames": 14
+    },
+    {
+      "frame": 910,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.16,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 1020,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 1090,
+      "tipo": "impact",
+      "arquivo": "impact-80s.wav",
+      "volume": 0.14,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 1145,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.16,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 1196,
+      "tipo": "riser",
+      "arquivo": "riser-blockbuster.wav",
+      "volume": 0.15,
+      "durationInFrames": 22
+    },
+    {
+      "frame": 1218,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.18,
+      "durationInFrames": 24
+    }
+  ]
+}
