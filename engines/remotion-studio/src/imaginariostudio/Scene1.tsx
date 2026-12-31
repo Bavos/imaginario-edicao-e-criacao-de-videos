@@ -130,8 +130,8 @@ export const Scene1: React.FC = () => {
         <Img
           src={staticFile(IMAGES.ideiaFaisca)}
           style={{
-            width: 650,
-            height: 650,
+            width: 560,
+            height: 560,
             objectFit: "contain",
             opacity: imgIn,
             transform: `translateY(${floatY + (1 - imgIn) * 60}px) rotateZ(${tilt}deg) scale(${0.84 + imgIn * 0.16})`,
@@ -143,7 +143,7 @@ export const Scene1: React.FC = () => {
       {/* Card de tensão emocional */}
       <div
         style={{
-          marginBottom: 42,
+          marginBottom: 16,
           padding: "20px 28px",
           borderRadius: 22,
           backgroundColor: PALETTE.nightCard,

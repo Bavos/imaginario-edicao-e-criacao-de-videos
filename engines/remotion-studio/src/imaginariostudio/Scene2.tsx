@@ -116,8 +116,8 @@ export const Scene2: React.FC = () => {
         <Img
           src={staticFile(IMAGES.claqueteEstudio)}
           style={{
-            width: 660,
-            height: 660,
+            width: 560,
+            height: 560,
             objectFit: "contain",
             opacity: imgIn,
             transform: `translateY(${floatY + (1 - imgIn) * 70}px) rotateZ(${rotZ}deg) scale(${0.82 + imgIn * 0.18})`,
@@ -129,7 +129,7 @@ export const Scene2: React.FC = () => {
       {/* Card de posicionamento */}
       <div
         style={{
-          marginBottom: 42,
+          marginBottom: 16,
           padding: "24px 30px",
           borderRadius: 24,
           backgroundColor: PALETTE.white,

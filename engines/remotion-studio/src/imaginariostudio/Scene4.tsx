@@ -132,7 +132,7 @@ export const Scene4: React.FC = () => {
           boxShadow: "0 18px 40px rgba(15, 23, 42, 0.24)",
           opacity: nbIn,
           transform: `translateY(${(1 - nbIn) * 55}px) scale(${0.9 + nbIn * 0.1})`,
-          marginBottom: 28,
+          marginBottom: 12,
         }}
       >
         <div
@@ -156,8 +156,8 @@ export const Scene4: React.FC = () => {
         <Img
           src={staticFile(IMAGES.vitrineNanoBanana)}
           style={{
-            width: 470,
-            height: 470,
+            width: 380,
+            height: 380,
             objectFit: "contain",
             transform: `translateY(${floatY}px) rotateZ(${tilt}deg)`,
             filter: "drop-shadow(0 18px 26px rgba(0, 0, 0, 0.5))",

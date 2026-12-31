@@ -133,14 +133,14 @@ export const SceneShell: React.FC<SceneShellProps> = ({
         );
       })}
 
-      {/* Área segura do palco (Respeita 150px topo, 380px base, 56px esq, 150px dir) */}
+      {/* Área segura do palco (reserva 140px na base para as legendas nunca sobreporem os cards) */}
       <div
         style={{
           position: "absolute",
           left: SAFE.left,
           top: SAFE.top,
           width: SAFE_W,
-          height: SAFE_H,
+          height: SAFE_H - 140,
           display: "flex",
           flexDirection: "column",
           opacity: enterOpacity,

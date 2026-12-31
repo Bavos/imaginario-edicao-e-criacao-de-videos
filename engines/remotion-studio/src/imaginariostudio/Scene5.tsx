@@ -54,7 +54,7 @@ export const Scene5: React.FC = () => {
         style={{
           marginTop: 14,
           position: "relative",
-          height: 440,
+          height: 380,
           borderRadius: 28,
           overflow: "hidden",
           border: `3px solid ${PALETTE.ink}`,
