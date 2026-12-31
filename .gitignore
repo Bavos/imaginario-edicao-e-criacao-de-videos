@@ -4,9 +4,27 @@ dist/
 !.agents/plugins/agy-fast/dist/
 !.agents/plugins/agy-fast/dist/**
 build/
+out/
 .remotion/
 .cache/
 *.tsbuildinfo
+
+# Segredos e credenciais (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+service-account*.json
+*-credentials.json
+
+# Mídia pessoal / privada (mantida apenas localmente)
+assets/audio/ola-imaginario.m4a
+assets/assistente-youtube-avatar/
+engines/remotion-studio/public/assets/assistente-youtube-avatar/
 
 # Logs e sistema
 *.log

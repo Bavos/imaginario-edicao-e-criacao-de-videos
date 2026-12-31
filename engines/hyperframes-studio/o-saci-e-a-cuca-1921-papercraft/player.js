@@ -246,7 +246,12 @@
       if (activeCard) {
         const fin = clamp((t - activeCard.start) / 0.15, 0, 1);
         const fout = clamp((activeCard.end - t) / 0.15, 0, 1);
-        subBox.innerHTML = activeCard.text.replace(/\n/g, "<br>");
+        const lines = String(activeCard.text ?? "").split("\n");
+        subBox.replaceChildren();
+        lines.forEach((line, idx) => {
+          if (idx > 0) subBox.appendChild(document.createElement("br"));
+          subBox.appendChild(document.createTextNode(line));
+        });
         subWrap.style.opacity = Math.min(fin, fout).toFixed(3);
       } else {
         subWrap.style.opacity = "0";

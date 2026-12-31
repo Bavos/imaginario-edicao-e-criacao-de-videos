@@ -20,7 +20,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     env:
       COMPOSITION_ID: ${{ inputs.composition_id || 'ImaginarioStudio45s' }}
       OUTPUT_NAME: ${{ inputs.output_name || 'imaginario-studio-45s' }}
@@ -30,11 +30,13 @@ jobs:
     steps:
       - name: Validar entradas
         run: |
-          [[ "$COMPOSITION_ID" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "composition_id inválido"; exit 1; }
-          [[ "$OUTPUT_NAME" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "output_name inválido"; exit 1; }
+          [[ "$COMPOSITION_ID" =~ ^[A-Za-z0-9_-]{1,80}$ ]] || { echo "composition_id inválido"; exit 1; }
+          [[ "$OUTPUT_NAME" =~ ^[A-Za-z0-9_-]{1,80}$ ]] || { echo "output_name inválido"; exit 1; }
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Detectar package-lock.json
         id: lock
@@ -47,7 +49,7 @@ jobs:
 
       - name: Setup Node.js 20 (com cache de npm)
         if: steps.lock.outputs.exists == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
@@ -55,9 +57,15 @@ jobs:
 
       - name: Setup Node.js 20 (sem cache, lockfile ausente)
         if: steps.lock.outputs.exists != 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
+
+      - name: Validar render-target.json (allowlist e path traversal)
+        run: |
+          if [ -f scripts/security-check.mjs ]; then
+            node scripts/security-check.mjs --render-target-only
+          fi
 
       - name: Dependências do sistema (Chromium/Remotion, emoji, ffmpeg, poppler)
         run: |
@@ -73,7 +81,7 @@ jobs:
           HQ_DIR="engines/remotion-studio/public/assets/hercules-hq"
           HQ_PUBLIC="assets/hercules-hq"
           HQ_PDF="${HQ_DIR}/hercules-12-trabalhos-hq.pdf"
-          if [ -f "$HQ_PDF" ]; then
+          if [ -f "$HQ_PDF" ] && [ ! -L "$HQ_PDF" ]; then
             mkdir -p "$HQ_PUBLIC"
             if [ ! -f "${HQ_DIR}/01-capa.png" ]; then
               pdftoppm -png -r 200 "$HQ_PDF" "${HQ_DIR}/page"
@@ -83,63 +91,44 @@ jobs:
               mv "${HQ_DIR}/page-4.png" "${HQ_DIR}/04-parte3-alem.png"
               mv "${HQ_DIR}/page-5.png" "${HQ_DIR}/05-conclusao-cta.png"
             fi
-            cp "${HQ_DIR}"/*.png "${HQ_PUBLIC}/"
+            find "$HQ_DIR" -maxdepth 1 -type f ! -type l -name '*.png' -exec cp -v -- {} "$HQ_PUBLIC/" \;
             ls -lh "${HQ_PUBLIC}"/*.png
           fi
 
-      - name: Espelhar clipes híbridos (iamazing-comercial-60s -> assets/)
+      - name: Espelhar assets estáticos com segurança (sem symlinks e confinado à pasta public/assets)
         run: |
-          SRC_DIR="engines/remotion-studio/public/assets/iamazing-comercial-60s"
-          DST_DIR="assets/iamazing-comercial-60s"
-          if compgen -G "${SRC_DIR}/*.mp4" > /dev/null; then
-            mkdir -p "$DST_DIR"
-            cp "${SRC_DIR}"/*.mp4 "${DST_DIR}/"
-            ls -lh "${DST_DIR}"/*.mp4
-          fi
-
-      - name: Espelhar imagens blueprint (f35-blueprint-30s -> assets/)
-        run: |
-          SRC_DIR="engines/remotion-studio/public/assets/f35-blueprint-30s"
-          DST_DIR="assets/f35-blueprint-30s"
-          if [ -d "$SRC_DIR" ]; then
-            mkdir -p "$DST_DIR"
-            cp -v "${SRC_DIR}"/*.jpeg "${DST_DIR}/" 2>/dev/null || true
-            cp -v "${SRC_DIR}"/*.jpg "${DST_DIR}/" 2>/dev/null || true
-            cp -v "${SRC_DIR}"/*.png "${DST_DIR}/" 2>/dev/null || true
-            ls -lh "${DST_DIR}/"
-          fi
-
-      - name: Espelhar imagens isométricas (f35-iso-30s -> assets/)
-        run: |
-          SRC_DIR="engines/remotion-studio/public/assets/f35-iso-30s"
-          DST_DIR="assets/f35-iso-30s"
-          if [ -d "$SRC_DIR" ]; then
-            mkdir -p "$DST_DIR"
-            cp -v "${SRC_DIR}"/*.jpeg "${DST_DIR}/" 2>/dev/null || true
-            cp -v "${SRC_DIR}"/*.jpg "${DST_DIR}/" 2>/dev/null || true
-            cp -v "${SRC_DIR}"/*.png "${DST_DIR}/" 2>/dev/null || true
-            ls -lh "${DST_DIR}/"
-          fi
-
-      - name: Espelhar sprites do avatar (assistente-youtube-avatar -> assets/)
-        run: |
-          SRC_DIR="engines/remotion-studio/public/assets/assistente-youtube-avatar"
-          DST_DIR="assets/assistente-youtube-avatar"
-          if [ -d "$SRC_DIR" ]; then
-            mkdir -p "$DST_DIR"
-            cp -v "${SRC_DIR}"/* "${DST_DIR}/" 2>/dev/null || true
-            ls -lh "${DST_DIR}/"
-          fi
-
-      - name: Espelhar visuais Nano Banana 3 (imaginario-studio-45s -> assets/)
-        run: |
-          SRC_DIR="engines/remotion-studio/public/assets/imaginario-studio-45s"
-          DST_DIR="assets/imaginario-studio-45s"
-          if [ -d "$SRC_DIR" ]; then
-            mkdir -p "$DST_DIR"
-            cp -v "${SRC_DIR}"/* "${DST_DIR}/" 2>/dev/null || true
-            ls -lh "${DST_DIR}/"
-          fi
+          BASE_REAL="$(realpath -m engines/remotion-studio/public/assets)"
+          mirror_dir() {
+            local sub="$1"
+            local ext_re="$2"
+            [[ "$sub" =~ ^[A-Za-z0-9_-]{1,80}$ ]] || { echo "Subpasta inválida: $sub"; exit 1; }
+            local src="engines/remotion-studio/public/assets/${sub}"
+            local dst="assets/${sub}"
+            [ -d "$src" ] || return 0
+            [ ! -L "$src" ] || { echo "Recusado symlink de diretório: $src"; exit 1; }
+            local src_real
+            src_real="$(realpath "$src")"
+            case "$src_real" in
+              "${BASE_REAL}/"*) ;;
+              *) echo "Caminho fora de public/assets recusado: $src_real"; exit 1 ;;
+            esac
+            mkdir -p "$dst"
+            while IFS= read -r -d '' f; do
+              local f_real
+              f_real="$(realpath "$f")"
+              case "$f_real" in
+                "${src_real}/"*) ;;
+                *) echo "Symlink/caminho fora do escopo recusado: $f"; exit 1 ;;
+              esac
+              cp -v -- "$f" "$dst/"
+            done < <(find "$src" -maxdepth 1 -type f ! -type l -regextype posix-extended -regex ".*\.(${ext_re})$" -print0)
+            ls -lh "$dst/" 2>/dev/null || true
+          }
+          mirror_dir "iamazing-comercial-60s" "mp4"
+          mirror_dir "f35-blueprint-30s" "jpeg|jpg|png"
+          mirror_dir "f35-iso-30s" "jpeg|jpg|png"
+          mirror_dir "assistente-youtube-avatar" "png|webp|jpg|jpeg"
+          mirror_dir "imaginario-studio-45s" "png|webp|jpg|jpeg"
 
       - name: npm install
         working-directory: engines/remotion-studio
@@ -183,7 +172,7 @@ jobs:
             -show_entries format=duration -of default=nw=1 "exportacao/${OUTPUT_NAME}.mp4"
 
       - name: Upload do MP4 final
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ env.OUTPUT_NAME }}
           path: exportacao/${{ env.OUTPUT_NAME }}.mp4

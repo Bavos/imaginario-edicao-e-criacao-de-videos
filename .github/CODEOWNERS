@@ -1,0 +1,12 @@
+# Proteção de arquivos críticos do repositório — revisão obrigatória do proprietário
+/.github/                                  @Bavos
+/.agent/                                   @Bavos
+/.agents/                                  @Bavos
+/scripts/                                  @Bavos
+/render-target.json                        @Bavos
+/referencia-de-estilo/estilo.md            @Bavos
+/engines/remotion-studio/remotion.config.ts @Bavos
+/engines/remotion-studio/package.json      @Bavos
+/engines/remotion-studio/package-lock.json @Bavos
+/SECURITY.md                               @Bavos
+/.gitignore                                @Bavos

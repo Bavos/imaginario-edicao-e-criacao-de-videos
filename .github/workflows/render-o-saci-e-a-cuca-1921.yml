@@ -17,13 +17,15 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
@@ -34,9 +36,9 @@ jobs:
             ffmpeg fonts-inter fonts-dejavu-core fonts-noto-color-emoji \
             curl unzip || true
           mkdir -p ~/.local/share/fonts
-          curl -sL "https://github.com/googlefonts/atkinson-hyperlegible/raw/main/fonts/ttf/AtkinsonHyperlegible-Bold.ttf" \
+          curl --proto '=https' --tlsv1.2 -fsSL "https://github.com/googlefonts/atkinson-hyperlegible/raw/main/fonts/ttf/AtkinsonHyperlegible-Bold.ttf" \
             -o ~/.local/share/fonts/AtkinsonHyperlegible-Bold.ttf || true
-          curl -sL "https://github.com/googlefonts/atkinson-hyperlegible/raw/main/fonts/ttf/AtkinsonHyperlegible-Regular.ttf" \
+          curl --proto '=https' --tlsv1.2 -fsSL "https://github.com/googlefonts/atkinson-hyperlegible/raw/main/fonts/ttf/AtkinsonHyperlegible-Regular.ttf" \
             -o ~/.local/share/fonts/AtkinsonHyperlegible-Regular.ttf || true
           fc-cache -f || true
 
@@ -60,7 +62,7 @@ jobs:
                  exportacao/pacote-publicacao-saci-cuca.md
 
       - name: Upload dos artifacts MP4 + PNG + MD
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: o-saci-e-a-cuca-1921-papercraft-pacote
           path: |
