@@ -30,7 +30,7 @@ Consulte e obedeça integralmente:
 - **Antes de executar qualquer passo**, o agente responsável **DEVE** verificar todas as skills já instaladas no Google Antigravity:
   - **Globais:** `~/.gemini/skills/`, `~/.gemini/config/skills/` e skills de plugins ativos;
   - **Locais do workspace:** `.agent/skills/` e `.agents/skills/`.
-- Sempre que existir uma skill compatível com a fase atual (por exemplo: **Remotion**, **HyperFrames**, **Edge TTS**, **Whisper**, **FFmpeg**, **YouTube/Explainer**, **Web/Motion**), o agente **DEVE** acioná-la e seguir suas instruções nativas em vez de criar scripts ou implementações do zero.
+- Sempre que existir uma skill compatível com a fase atual (por exemplo: **Remotion**, **HyperFrames**, **Nano Banana 3 / `generate_image`** para ícones, ilustrações, sprites transparentes, capas e UI visuals com hex exatos e fontes nomeadas, **Edge TTS**, **Whisper**, **FFmpeg**, **YouTube/Explainer**, **Web/Motion**), o agente **DEVE** acioná-la e seguir suas instruções nativas em vez de criar scripts ou implementações do zero.
 - **Obrigatoriedade no Passo 1:** antes de gerar `briefing.json`, o `@diretor` **DEVE listar brevemente ao usuário quais skills instaladas serão usadas naquele vídeo** e registrar a lista no campo `skills_selecionadas` do `briefing.json`.
 
 ### 2. Comunicação por Artefatos & Exclusividade de Escrita

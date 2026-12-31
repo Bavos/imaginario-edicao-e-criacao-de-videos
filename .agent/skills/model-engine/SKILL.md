@@ -18,6 +18,7 @@ Esta skill estende o pipeline `/video` do workspace **`meu-estudio`** (**Imagin�
 - No **Passo 2 (`@roteirista`)**, para gerar prompts ópticos auto-contidos por cena em `roteiro.md`.
 - No **Passo 3 (`@audio-sync`)**, quando houver fallback de áudio `.wav` do **Gemini TTS** por indisponibilidade de Edge TTS ou FFmpeg no sandbox.
 - No **Passo 4 (`@dev-motion`)**, ao importar e editar clipes de IA dentro de composições determinísticas no Remotion (`<OffthreadVideo>` / `<Video>`) ou na linha de montagem FFmpeg.
+- **Ativos de imagem estática / sprites / ícones / UI visuals (Nano Banana 3):** sempre que o projeto precisar de ilustrações, ícones customizados, sprites de avatar com fundo transparente, capas ou elementos de UI (sem necessidade de vídeo `.mp4` do Google Flow), acione a skill **`nano-banana-3`** (`.agent/skills/nano-banana-3/SKILL.md`) via subagente nativo `generate_image` — usando **fundos transparentes nativos, códigos hex exatos e fontes nomeadas** diretamente no Antigravity, sem exigir pausa de upload externo.
 
 ---
 

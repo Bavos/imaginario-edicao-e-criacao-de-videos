@@ -1,7 +1,7 @@
 ---
 name: thumbnail
 description: >-
-  Gera capas/thumbnails de alto impacto alinhadas ao vídeo do workspace meu-estudio, tanto via componente Remotion <Still> (1280x720 para 16:9 ou 1080x1920 para 9:16) quanto via prompt otimizado de geração de imagem. Use esta skill quando o usuário pedir uma thumbnail, capa de vídeo, frame de destaque ou arte de prévia para YouTube, Reels, TikTok ou LinkedIn.
+  Gera capas/thumbnails de alto impacto alinhadas ao vídeo do workspace meu-estudio, tanto via componente Remotion <Still> (1280x720 para 16:9 ou 1080x1920 para 9:16) quanto nativamente via subagente generate_image com Nano Banana 3 (códigos hex exatos, fontes nomeadas e fundos transparentes). Use esta skill quando o usuário pedir uma thumbnail, capa de vídeo, frame de destaque ou arte de prévia para YouTube, Reels, TikTok ou LinkedIn.
 ---
 
 # Skill `thumbnail` — Capa e Thumbnail Alinhada ao Vídeo
@@ -96,28 +96,35 @@ export const Thumbnail: React.FC = () => {
 
 ---
 
-## 4. Fluxo B — Via Prompt Otimizado de Imagem
+## 4. Fluxo B — Via Nano Banana 3 (`generate_image` Nativo do Antigravity)
 
-Use quando a capa for gerada externamente (ex.: gerador de imagens / Google Flow / Imagen / Canva) para depois receber texto final nítido ou sair pré-composta.
+Use como fluxo padrão para gerar capas e thumbnails de nível de produção diretamente no Antigravity usando o subagente nativo **`generate_image`** (alimentado pelo **Nano Banana 3** em contas pessoais — consulte `.agent/skills/nano-banana-3/SKILL.md`).
+
+### Diferenciais obrigatórios do Nano Banana 3 no prompt
+1. **Códigos Hex exatos:** informe literalmente os tokens de cor do projeto (`#090E1A`, `#FACC15`, `#2563EB`, `#EF4444`, etc.) em vez de descrições vagas de cor.
+2. **Fontes nomeadas:** quando o texto for renderizado diretamente na capa pelo Nano Banana 3, declare o nome exato da fonte e peso (ex.: `Montserrat ExtraBold`, `Space Grotesk Bold`, `Inter Black`, `Playfair Display Bold`).
+3. **Fundos transparentes nativos:** quando quiser compor o personagem/ícone em camadas separadas sobre um `<Still>` do Remotion ou HTML do HyperFrames, gere o sujeito com `isolated on a true transparent background (alpha channel PNG), no solid backdrop`.
+4. **Trava de consistência (`ImagePaths`):** passe até 3 imagens de referência (ex.: frame do vídeo, sprite do avatar ou *Reference Lock* de `assets/biblioteca/`) em `ImagePaths` para manter identidade visual idêntica.
+5. **AspectRatio exato:** `16:9` (YouTube/LinkedIn) ou `9:16` (Reels/TikTok/Shorts).
 
 ### Estrutura obrigatória do prompt
-1. **Entregue sempre:**
-   - **Prompt em inglês** (alta aderência visual);
+1. **Entregue sempre (quando apresentar ao usuário ou documentar):**
+   - **Prompt em inglês** (alta aderência visual, hex exatos e fonte nomeada);
    - **Tradução em PT-BR** (revisão rápida pelo usuário);
-   - **Texto sugerido para sobreposição** (máximo **3–4 palavras** com indicação de cor da palavra de destaque).
+   - **Texto da capa** (máximo **3–4 palavras** com indicação do Hex da palavra de destaque).
 2. **Elementos obrigatórios no prompt:**
-   - Sujeito principal + expressão facial/ação clara + consistência com o *Reference Lock* do vídeo;
+   - Sujeito principal + expressão facial/ação clara + consistência via `ImagePaths` com o *Reference Lock* do vídeo;
    - Regra dos terços (`subject positioned on the right third, clean negative space on the left third for bold headline text`);
-   - Estilo visual idêntico ao `estilo_base` do vídeo (incluindo paleta de cores Hex aproximada);
-   - Iluminação de alto contraste (`dramatic rim light, high contrast foreground-background separation, crisp focus`);
-   - Exclusão de ruído (`no watermarks, no small unreadable text, no cluttered background`).
+   - Estilo visual idêntico ao `estilo_base` do vídeo com **códigos Hex exatos**;
+   - Tipografia em **fonte nomeada** (ou `NO text, NO letters` se a tipografia for aplicada depois via código);
+   - Iluminação de alto contraste (`dramatic rim light, high contrast foreground-background separation, crisp focus`) e exclusão de ruído (`no watermarks, no small unreadable text, no cluttered background`).
 
-### Template
+### Template (`generate_image` — Nano Banana 3)
 
 ```markdown
-- **Formato:** `1280x720` (16:9) | `1080x1920` (9:16)
-- **Texto sugerido (máx. 3–4 palavras):** `"<FRASE CURTA>"` (destaque em `<cor Hex>`)
-- **Prompt (EN):** `<Estilo visual exato do vídeo>, <personagem/objeto com traços do Reference Lock e expressão forte> positioned on the right third following the rule of thirds. Clean dark/contrasting negative space on the left third reserved for headline text. High contrast lighting with strong rim light, vibrant focal accent color (<cor destaque>), shallow depth of field, ultra-sharp focal subject, clean uncluttered background. No watermarks, no blurry artifacts, no embedded small text.`
+- **Ferramenta:** `generate_image` (Nano Banana 3) | **AspectRatio:** `16:9` ou `9:16` | **ImagePaths:** `[<referência opcional>]`
+- **Texto sugerido (máx. 3–4 palavras):** `"<FRASE CURTA>"` (fonte `<Nome da Fonte + Peso>`, destaque em `<#HEX>`)
+- **Prompt (EN):** `<Estilo visual exato do vídeo>, <personagem/objeto consistente com a referência e expressão forte> positioned on the right third following the rule of thirds. Bold headline "<FRASE CURTA>" on the left third set in <Nome da Fonte + Peso> (#FFFFFF with key word in <#HEX_DESTAQUE>, crisp drop shadow <#HEX_SOMBRA>). Background <#HEX_FUNDO> with vibrant focal accent <#HEX_ACENTO>, dramatic rim light, high contrast foreground-background separation, ultra-sharp focal subject, clean uncluttered background. No watermarks, no blurry artifacts, no small unreadable micro-text.`
 - **Tradução (PT-BR):** `<tradução fiel do prompt acima>`
 ```
 

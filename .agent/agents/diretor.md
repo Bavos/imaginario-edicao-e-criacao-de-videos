@@ -28,7 +28,7 @@ Antes de iniciar o **Passo 1** (antes mesmo da entrevista final ou de gerar `bri
 2. **Domínios a mapear para todas as fases do `/video`:**
    - **Roteiro e estrutura editorial (`@roteirista`):** YouTube, Explainer, storytelling, copywriting;
    - **Locução, transcrição e pós-áudio (`@audio-sync`):** Edge TTS, Whisper, FFmpeg;
-   - **Engenharia de vídeo e motion (`@dev-motion`):** Remotion, HyperFrames, web/CSS/SVG motion;
+   - **Engenharia de vídeo, motion e visuais (`@dev-motion`):** Remotion, HyperFrames, **Nano Banana 3 (`nano-banana-3` / `generate_image`)** para ícones customizados, ilustrações, sprites com fundo transparente, capas e visuais de UI com códigos hex exatos e fontes nomeadas, além de web/CSS/SVG motion;
    - **Auditoria, preview e renderização (`@qa-render`):** FFmpeg, Remotion, HyperFrames, QA/inspeção de preview.
 3. **Obrigação no Passo 1 (antes de gravar `briefing.json`):**
    - Você **DEVE listar brevemente ao usuário quais skills instaladas serão usadas naquele vídeo** (por fase/agente) **antes** de gerar `briefing.json`.

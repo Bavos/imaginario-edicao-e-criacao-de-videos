@@ -30,6 +30,7 @@ Sua responsabilidade é traduzir com fidelidade arquitetural os artefatos aprova
 - Procure prioritariamente skills instaladas compatíveis com:
   - **Remotion** (boas práticas de composições, `<Sequence>`, `<Audio>`, `spring`, fontes e render determinístico);
   - **HyperFrames** (estrutura `data-composition-id`, `window.__timelines["main"]`, `data-composition-src`, lint e check);
+  - **Nano Banana 3 (`.agent/skills/nano-banana-3/SKILL.md` / `generate_image`)** — para gerar diretamente no Antigravity ícones customizados, ilustrações, sprites de avatar, props e visuais de UI com **fundos transparentes nativos, códigos hex exatos e fontes nomeadas** prontos para cair no projeto;
   - **Web / Motion / CSS / SVG** (ex.: `modern-web-guidance`, `web-app-development` ou equivalentes de layout responsivo, tipografia, acessibilidade e animações web).
 - **Se existir uma skill compatível instalada, você DEVE acioná-la e seguir suas instruções e padrões nativos** em vez de criar utilitários, motores de animação ou boilerplate artesanal do zero.
 - Na ausência de skill específica para o motor, utilize estritamente as convenções e componentes base já presentes em `engines/remotion-studio/` ou `engines/hyperframes-studio/`.
