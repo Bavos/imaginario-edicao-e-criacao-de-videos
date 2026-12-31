@@ -1,6 +1,33 @@
 # 🎬 Imaginário — Estúdio de Vídeos Programáticos (Swarm)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D%2020-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Remotion 4](https://img.shields.io/badge/Remotion-4.x-0B84F3)](https://www.remotion.dev/)
+
 Produtora audiovisual automatizada operando no **Google Antigravity** com arquitetura **Multi-Agente (Swarm)**, combinando código determinístico (**Remotion** e **HyperFrames**), produção híbrida (**Google Flow**), narração/legendas sincronizadas (**Edge TTS / Gemini TTS + Whisper**) e renderização em nuvem via **GitHub Actions**.
+
+## ⚡ Início Rápido
+
+### Pré-requisitos
+- **Node.js `>= 20`**
+- **Git**
+- *(Opcional, para uso local)* **Python 3**, **FFmpeg**, **`edge-tts`** e **`whisper`** (para renderização em nuvem via GitHub Actions, não é necessário instalar FFmpeg/Whisper localmente)
+
+### Como usar este repositório
+1. Clique em **Use this template** (ou faça um clone/fork):
+   ```bash
+   git clone https://github.com/Bavos/imaginario-edicao-e-criacao-de-videos.git
+   cd imaginario-edicao-e-criacao-de-videos
+   ```
+2. Instale as dependências **apenas** do motor que for utilizar:
+   ```bash
+   # Remotion (2D, 3D, explicativos e Modo Híbrido)
+   cd engines/remotion-studio && npm install
+
+   # ou HyperFrames (Reels/Shorts rápidos)
+   cd engines/hyperframes-studio && npm install
+   ```
+3. Abra o projeto no **Google Antigravity** e digite `/video` (ou use um dos exemplos de **Modo Direto** abaixo).
 
 ---
 
@@ -187,3 +214,20 @@ Quando o sandbox do Antigravity estiver sem internet, o Swarm atualiza o `render
 ### 6. Personalizar seu padrão visual
 - Edite `referencia-de-estilo/estilo.md` para mudar suas cores, fontes, ritmo e voz padrão (a trava `PRECISO DE VOCÊ` impede qualquer agente de sobrescrever esse arquivo sem sua autorização).
 - Salve personagens, cenários e objetos recorrentes em `assets/biblioteca/` para manter consistência visual em séries e canais *faceless*.
+
+---
+
+## 🤝 Como Contribuir
+
+Contribuições são muito bem-vindas! Leia [`CONTRIBUTING.md`](./CONTRIBUTING.md) para o fluxo de PRs e regras técnicas (determinismo 100%, Safe Zones e `-14 LUFS`), e o [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
+
+## 🔐 Segurança
+
+Para reportar vulnerabilidades com responsabilidade, consulte [`SECURITY.md`](./SECURITY.md).
+
+## 📄 Licença
+
+Este projeto é distribuído sob a licença **[MIT](./LICENSE)** — Copyright (c) 2026 **Imaginário Estúdio de Vídeos**.
+
+> **Nota sobre terceiros:** o código, workflows e skills autorais do Imaginário são MIT, mas dependências externas como o **Remotion** possuem licença própria. Consulte [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) para os detalhes sobre Remotion, HyperFrames, `agy-fast` e `.agent/skills/vendor/`.
+
