@@ -1,0 +1,81 @@
+{
+  "project": "light-copacabana-lowpoly-30s",
+  "fps": 30,
+  "voz": {
+    "arquivo": "assets/audio/light-copacabana-lowpoly-30s.wav",
+    "volume_remotion": 0.75,
+    "voice_end": 29.12
+  },
+  "sfx": [
+    {
+      "frame": 2,
+      "tipo": "alert",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.15,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 150,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 225,
+      "tipo": "pop",
+      "arquivo": "pop-blockbuster.wav",
+      "volume": 0.15,
+      "durationInFrames": 14
+    },
+    {
+      "frame": 330,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.16,
+      "durationInFrames": 18
+    },
+    {
+      "frame": 395,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 12
+    },
+    {
+      "frame": 495,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 560,
+      "tipo": "alert",
+      "arquivo": "radar-beep.wav",
+      "volume": 0.15,
+      "durationInFrames": 16
+    },
+    {
+      "frame": 660,
+      "tipo": "whoosh",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.17,
+      "durationInFrames": 20
+    },
+    {
+      "frame": 730,
+      "tipo": "click",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.14,
+      "durationInFrames": 12
+    },
+    {
+      "frame": 830,
+      "tipo": "chime",
+      "arquivo": "chime-aprovacao.wav",
+      "volume": 0.16,
+      "durationInFrames": 20
+    }
+  ]
+}

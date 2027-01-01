@@ -6,12 +6,12 @@ on:
       composition_id:
         description: "ID da composição Remotion"
         required: false
-        default: "ImaginarioStudio45s"
+        default: "LightCopacabanaLowPoly30s"
         type: string
       output_name:
         description: "Nome do arquivo de saída (sem extensão)"
         required: false
-        default: "imaginario-studio-45s"
+        default: "light-copacabana-lowpoly-30s"
         type: string
 
 permissions:
@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      COMPOSITION_ID: ${{ inputs.composition_id || 'ImaginarioStudio45s' }}
-      OUTPUT_NAME: ${{ inputs.output_name || 'imaginario-studio-45s' }}
+      COMPOSITION_ID: ${{ inputs.composition_id || 'LightCopacabanaLowPoly30s' }}
+      OUTPUT_NAME: ${{ inputs.output_name || 'light-copacabana-lowpoly-30s' }}
     defaults:
       run:
         shell: bash

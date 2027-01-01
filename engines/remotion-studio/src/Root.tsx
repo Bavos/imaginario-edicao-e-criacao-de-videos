@@ -140,6 +140,14 @@ import {
   TOTAL_FRAMES as IMAG_FRAMES,
   W as IMAG_W,
 } from "./imaginariostudio/constants";
+import { LightCopacabanaLowPolyVideo } from "./lightlowpoly/Video";
+import {
+  COMPOSITION_ID as LIGHT3D_ID,
+  FPS as LIGHT3D_FPS,
+  H as LIGHT3D_H,
+  TOTAL_FRAMES as LIGHT3D_FRAMES,
+  W as LIGHT3D_W,
+} from "./lightlowpoly/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -325,6 +333,14 @@ export const RemotionRoot: React.FC = () => {
         fps={IMAG_FPS}
         width={IMAG_W}
         height={IMAG_H}
+      />
+      <Composition
+        id={LIGHT3D_ID}
+        component={LightCopacabanaLowPolyVideo}
+        durationInFrames={LIGHT3D_FRAMES}
+        fps={LIGHT3D_FPS}
+        width={LIGHT3D_W}
+        height={LIGHT3D_H}
       />
     </>
   );
