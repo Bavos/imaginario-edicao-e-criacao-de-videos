@@ -1,0 +1,36 @@
+{
+  "project": "espero-que-senhor-menino-collage-65s",
+  "fps": 30,
+  "voz": {
+    "arquivo": "assets/audio/espero-que-senhor-menino-collage-65s.wav",
+    "volume_remotion": 0.75,
+    "voice_end": 61.614
+  },
+  "piano": {
+    "arquivo": "assets/audio/piano-espero-que.wav",
+    "volume_remotion": 0.17
+  },
+  "sfx": [
+    {
+      "frame": 195,
+      "tipo": "papel",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.1,
+      "durationInFrames": 16
+    },
+    {
+      "frame": 540,
+      "tipo": "pagina",
+      "arquivo": "clique-neon.wav",
+      "volume": 0.09,
+      "durationInFrames": 10
+    },
+    {
+      "frame": 1275,
+      "tipo": "papel",
+      "arquivo": "whoosh-80s.wav",
+      "volume": 0.1,
+      "durationInFrames": 16
+    }
+  ]
+}

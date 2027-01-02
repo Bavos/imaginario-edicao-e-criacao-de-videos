@@ -148,6 +148,14 @@ import {
   TOTAL_FRAMES as LIGHT3D_FRAMES,
   W as LIGHT3D_W,
 } from "./lightlowpoly/constants";
+import { EsperoQueCollageVideo } from "./esperoquecollage/Video";
+import {
+  COMPOSITION_ID as ESPERO_ID,
+  FPS as ESPERO_FPS,
+  H as ESPERO_H,
+  TOTAL_FRAMES as ESPERO_FRAMES,
+  W as ESPERO_W,
+} from "./esperoquecollage/constants";
 
 const defaultProps: StarterWhiteboardProps = {
   titulo: "Imaginário",
@@ -341,6 +349,14 @@ export const RemotionRoot: React.FC = () => {
         fps={LIGHT3D_FPS}
         width={LIGHT3D_W}
         height={LIGHT3D_H}
+      />
+      <Composition
+        id={ESPERO_ID}
+        component={EsperoQueCollageVideo}
+        durationInFrames={ESPERO_FRAMES}
+        fps={ESPERO_FPS}
+        width={ESPERO_W}
+        height={ESPERO_H}
       />
     </>
   );
